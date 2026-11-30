@@ -81,10 +81,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
   return (
     <div
       onClick={handleCardClick}
-      className="group cursor-pointer rounded-2xl border border-gray-100 bg-white p-3 shadow-card-soft hover:shadow-md hover:border-teal-100 transition-all active:scale-[0.99] flex gap-3"
+      className="group cursor-pointer rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-3 shadow-card-soft hover:shadow-md hover:border-[#0F766E]/40 transition-all active:scale-[0.99] flex gap-3"
     >
       {/* 1. Square Thumbnail Image */}
-      <div className="relative h-32 w-28 flex-shrink-0 overflow-hidden rounded-xl bg-gray-100 flex items-center justify-center">
+      <div className="relative h-32 w-28 flex-shrink-0 overflow-hidden rounded-xl bg-slate-100 dark:bg-[#1F2937] flex items-center justify-center">
         {coverPhoto ? (
           <img
             src={coverPhoto}

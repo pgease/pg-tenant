@@ -33,6 +33,10 @@ export function applyTheme(pref: ThemePreference): ResolvedTheme {
     root.setAttribute('data-theme', resolved);
     root.style.colorScheme = resolved;
     root.style.backgroundColor = isDark ? '#0B1220' : '#F8FAFC';
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.content = isDark ? '#111827' : '#FFFFFF';
+    }
   }
   try {
     localStorage.setItem(STORAGE_KEY, pref);

@@ -23,24 +23,29 @@ export const DocumentsPage: React.FC = () => {
   const [agreements, setAgreements] = useState<any[]>([]);
   const [kycData, setKycData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const pullStartYRef = React.useRef<number | null>(null);
+
+  const loadDocuments = async (isSoftRefresh = false) => {
+    if (isSoftRefresh) setRefreshing(true);
+    else setLoading(true);
+    try {
+      const [agrs, kyc] = await Promise.all([
+        tenantService.getAgreements().catch(() => []),
+        tenantService.getKycStatus().catch(() => null),
+      ]);
+      setAgreements(Array.isArray(agrs) ? agrs : []);
+      setKycData(kyc);
+    } catch {
+      // Fallback
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchDocs = async () => {
-      setLoading(true);
-      try {
-        const [agrs, kyc] = await Promise.all([
-          tenantService.getAgreements().catch(() => []),
-          tenantService.getKycStatus().catch(() => null),
-        ]);
-        setAgreements(Array.isArray(agrs) ? agrs : []);
-        setKycData(kyc);
-      } catch {
-        // Fallback
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchDocs();
+    void loadDocuments(false);
   }, []);
 
   // Determine true KYC Status (TW-03, TW-11)
@@ -66,7 +71,22 @@ export const DocumentsPage: React.FC = () => {
     'Resident';
 
   return (
-    <div className="space-y-4 pt-1 pb-6 animate-fade-in">
+    <div
+      className="space-y-4 pt-1 pb-6 animate-fade-in"
+      onTouchStart={(e) => {
+        if (window.scrollY <= 2) {
+          pullStartYRef.current = e.touches[0]?.clientY ?? null;
+        }
+      }}
+      onTouchEnd={(e) => {
+        const startY = pullStartYRef.current;
+        pullStartYRef.current = null;
+        const endY = e.changedTouches[0]?.clientY;
+        if (startY !== null && endY !== undefined && endY - startY > 75 && !refreshing) {
+          void loadDocuments(true);
+        }
+      }}
+    >
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
@@ -182,10 +202,11 @@ export const DocumentsPage: React.FC = () => {
                     </span>
                     <button
                       type="button"
-                      onClick={() => window.location.reload()}
-                      className="rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#1F2937] px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100/50 cursor-pointer"
+                      disabled={refreshing}
+                      onClick={() => void loadDocuments(true)}
+                      className="rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-[#1F2937] px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-100/50 disabled:opacity-60 cursor-pointer"
                     >
-                      Refresh
+                      {refreshing ? 'Refreshing...' : 'Refresh'}
                     </button>
                   </div>
                   <p className="text-[11px] text-amber-700 dark:text-amber-200/80">

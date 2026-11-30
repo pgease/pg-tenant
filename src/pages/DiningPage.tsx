@@ -301,13 +301,42 @@ export const DiningPage: React.FC = () => {
           {mealSlots.map((slot) => {
             const hasItems = slot.slot.items.length > 0;
             const Icon = slot.icon;
+            const isServingNow = (() => {
+              const now = new Date();
+              const nowMins = now.getHours() * 60 + now.getMinutes();
+              const parseTime = (t: string): number | null => {
+                const m = t.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+                if (!m) return null;
+                let h = parseInt(m[1], 10);
+                const min = parseInt(m[2] || '0', 10);
+                const mer = (m[3] || '').toUpperCase();
+                if (mer === 'PM' && h < 12) h += 12;
+                if (mer === 'AM' && h === 12) h = 0;
+                return h * 60 + min;
+              };
+              const parts = String(slot.slot.timeRange || '').split(/\s*[-–to]+\s*/i);
+              if (parts.length === 2) {
+                const start = parseTime(parts[0]);
+                const end = parseTime(parts[1]);
+                if (start !== null && end !== null) {
+                  return nowMins >= start && nowMins <= end;
+                }
+              }
+              if (slot.type === 'Breakfast') return nowMins >= 7 * 60 && nowMins < 10 * 60 + 30;
+              if (slot.type === 'Lunch') return nowMins >= 12 * 60 && nowMins < 15 * 60;
+              return nowMins >= 19 * 60 && nowMins <= 22 * 60;
+            })();
 
             return (
               <div
                 key={slot.type}
-                className="rounded-2xl border border-gray-100 bg-white p-4 shadow-xs space-y-2.5 transition-all hover:border-gray-200"
+                className={`rounded-2xl border p-4 shadow-xs space-y-2.5 transition-all ${
+                  isServingNow
+                    ? 'border-[#0F766E] dark:border-[#2DD4BF] bg-[#F0FDFA]/60 dark:bg-[#0F766E]/15 ring-1 ring-[#0F766E]/20 dark:ring-[#2DD4BF]/25'
+                    : 'border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] hover:border-slate-300 dark:hover:border-slate-600'
+                }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
                       className={`rounded-xl px-2.5 py-1 text-xs font-bold flex items-center gap-1.5 border ${slot.color}`}
@@ -315,6 +344,11 @@ export const DiningPage: React.FC = () => {
                       <Icon className="h-3.5 w-3.5" />
                       {slot.type}
                     </span>
+                    {isServingNow && (
+                      <span className="rounded-full bg-[#0F766E] dark:bg-[#2DD4BF] px-2 py-0.5 text-[10px] font-bold text-white dark:text-[#0B1220]">
+                        Serving now
+                      </span>
+                    )}
                   </div>
                   <span className="flex items-center gap-1 text-[11px] text-gray-500 font-medium">
                     <Clock className="h-3 w-3 text-gray-400" />

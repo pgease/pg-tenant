@@ -145,29 +145,39 @@ export const MyPgPage: React.FC = () => {
     ? propertyDetails.staff.filter((s: any) => !s.isMainOwner)
     : [];
 
-  // Amenities list (TW-12) — case-insensitive & substring deduplication
-  const rawAmenities = [
+  // Amenities list (TW-12) — case-insensitive exact deduplication + alias map
+  const rawAmenities: any[] = [
     ...(Array.isArray(propertyDetails?.amenities) ? propertyDetails.amenities : []),
     ...(Array.isArray(propertyDetails?.facilities) ? propertyDetails.facilities : []),
   ];
   const displayAmenities = (() => {
-    const cleaned = rawAmenities
-      .map((item: any) => String(typeof item === 'string' ? item : item?.name || item?.label || '').trim())
-      .filter((name) => name.length >= 2 && !/^(test|dummy|saksham|asdf|na|n\/a)$/i.test(name));
-    const unique: string[] = [];
-    for (const item of cleaned) {
-      const lower = item.toLowerCase();
-      const existingIdx = unique.findIndex((u) => {
-        const uLower = u.toLowerCase();
-        return uLower === lower || uLower.includes(lower) || lower.includes(uLower);
-      });
-      if (existingIdx === -1) {
-        unique.push(item);
-      } else if (item.length > unique[existingIdx].length) {
-        unique[existingIdx] = item;
+    const ALIAS_MAP: Record<string, string> = {
+      'cctv surveillance': 'CCTV',
+      'cctv cameras': 'CCTV',
+      'cctv camera': 'CCTV',
+      'wi-fi': 'WiFi',
+      'high speed wifi': 'WiFi',
+      'high-speed wifi': 'WiFi',
+      'air conditioning': 'AC',
+      'air conditioner': 'AC',
+      'power back up': 'Power Backup',
+      'power backup': 'Power Backup',
+      'ro water': 'RO Drinking Water',
+      'drinking water': 'RO Drinking Water',
+    };
+    const seen = new Set<string>();
+    const result: string[] = [];
+    for (const raw of rawAmenities) {
+      const text = String(typeof raw === 'string' ? raw : raw?.name || raw?.label || '').trim();
+      if (text.length < 2 || /^(test|dummy|asdf|na|n\/a)$/i.test(text)) continue;
+      const canonical = ALIAS_MAP[text.toLowerCase()] || text;
+      const key = canonical.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        result.push(canonical);
       }
     }
-    return unique;
+    return result;
   })();
 
   // Wi-Fi details (TW-09)

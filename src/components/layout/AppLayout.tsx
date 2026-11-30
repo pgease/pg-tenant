@@ -124,7 +124,7 @@ export const AppLayout: React.FC = () => {
     : desktopNavItems.filter((item) => item.group === 'home' || item.group === 'explore');
 
   return (
-    <div className="min-h-dvh w-full bg-[#F8FAFC] flex flex-col lg:flex-row selection:bg-[#008080] selection:text-white">
+    <div className="min-h-dvh w-full bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col lg:flex-row selection:bg-[#0F766E] selection:text-white">
       {/* Offline Screen Overlay */}
       {!isOnline && <OfflineScreen onRetry={checkConnection} />}
 
@@ -140,7 +140,7 @@ export const AppLayout: React.FC = () => {
 
       {/* Desktop Left Sidebar Navigation */}
       {!hideTabBar && (
-        <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:border-r lg:border-gray-100 lg:bg-white p-5 min-h-dvh justify-between overflow-hidden">
+        <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 lg:border-r lg:border-[#E2E8F0] dark:lg:border-[#273244] lg:bg-white dark:lg:bg-[#111827] p-5 min-h-dvh justify-between overflow-hidden">
             <div className="space-y-6 flex-1 min-h-0 overflow-y-auto">
               {/* Brand Logo */}
               <div

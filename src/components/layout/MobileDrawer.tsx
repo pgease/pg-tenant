@@ -147,9 +147,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
         onClick={onClose}
       />
 
-      <aside className="absolute inset-y-0 left-0 flex w-[min(85vw,320px)] flex-col bg-white shadow-2xl pt-safe pb-safe z-50">
+      <aside className="absolute inset-y-0 left-0 flex w-[min(85vw,320px)] flex-col bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] shadow-2xl pt-safe pb-safe z-50">
         {/* Drawer Header Brand & Close */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3 shrink-0">
+        <div className="flex items-center justify-between border-b border-[#E2E8F0] dark:border-[#273244] px-4 py-3 shrink-0">
           <img
             src="/assets/pgease-full-brand-logo.png"
             alt="PG Ease"
@@ -158,7 +158,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[#64748B] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-[#1F2937]"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />

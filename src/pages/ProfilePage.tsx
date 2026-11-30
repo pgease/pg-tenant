@@ -1256,7 +1256,9 @@ export const ProfilePage: React.FC = () => {
               </div>
               <div className="flex items-center justify-between py-2 border-b border-gray-100">
                 <span className="font-semibold text-brandText">Theme</span>
-                <span className="text-gray-500">Light Mode (Default)</span>
+                <span className="text-[#64748B] dark:text-[#94A3B8] capitalize">
+                  {themePref === 'system' ? 'System (Auto)' : `${themePref} Mode`}
+                </span>
               </div>
             </div>
 

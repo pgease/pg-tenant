@@ -34,6 +34,8 @@
           document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
           document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
           document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#F8FAFC';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#111827' : '#FFFFFF');
         } catch (e) {}
       })();
     </script>

@@ -437,7 +437,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         {/* Content Container */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           {/* Amount Due Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-teal-500/10 via-emerald-50/40 to-white p-4 border border-teal-200/80 shadow-xs flex items-center justify-between">
+          <div className="rounded-2xl bg-gradient-to-br from-teal-500/10 via-emerald-50/40 to-white dark:from-teal-500/15 dark:via-[#1F2937] dark:to-[#111827] p-4 border border-teal-200/80 dark:border-teal-800/50 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-[11px] font-bold text-teal-800 uppercase tracking-wider">
                 Total Selected Payable

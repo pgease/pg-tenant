@@ -299,9 +299,9 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[100dvh] bg-[#FFFFFF] flex flex-col justify-between overflow-x-hidden overflow-y-auto font-poppins select-none" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
-      {/* Top 320dp Soft Gradient from #E6F3F3 to #FFFFFF */}
-      <div className="absolute top-0 inset-x-0 h-[320px] bg-gradient-to-b from-[#E6F3F3] to-[#FFFFFF] pointer-events-none" />
+    <div className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col justify-between overflow-x-hidden overflow-y-auto font-poppins select-none" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
+      {/* Top 320dp Soft Gradient */}
+      <div className="absolute top-0 inset-x-0 h-[320px] bg-gradient-to-b from-[#E6F3F3] to-[#FFFFFF] dark:from-[#0F766E]/20 dark:to-[#0B1220] pointer-events-none" />
 
       {/* Top Navigation Row: Back Button and Skip */}
       <div

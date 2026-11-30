@@ -71,7 +71,7 @@ export const TransactionHistoryPage: React.FC = () => {
       const approvedSum = list
         .filter((t) => {
           const st = (t.status || '').toUpperCase();
-          return st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED';
+          return st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED' || st === 'PARTIAL';
         })
         .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
       setTotalPaid(list.length > 0 ? approvedSum : Number(res.totalAmountPaid || 0));
@@ -109,11 +109,11 @@ export const TransactionHistoryPage: React.FC = () => {
 
       // Status filter
       if (statusFilter === 'success') {
-        if (st !== 'SUCCESS' && st !== 'PAID' && st !== 'APPROVED') return false;
+        if (st !== 'SUCCESS' && st !== 'PAID' && st !== 'APPROVED' && st !== 'PARTIAL') return false;
       } else if (statusFilter === 'verification') {
-        if (st !== 'PENDING_VERIFICATION' && st !== 'UNDER_VERIFICATION') return false;
+        if (st !== 'PENDING_VERIFICATION' && st !== 'UNDER_VERIFICATION' && st !== 'PENDING') return false;
       } else if (statusFilter === 'rejected') {
-        if (st !== 'REJECTED') return false;
+        if (st !== 'REJECTED' && st !== 'FAILED') return false;
       }
 
       // Month filter
@@ -139,9 +139,9 @@ export const TransactionHistoryPage: React.FC = () => {
     let rejected = 0;
     transactions.forEach((t) => {
       const st = (t.status || '').toUpperCase();
-      if (st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED') success++;
-      else if (st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION') verification++;
-      else if (st === 'REJECTED') rejected++;
+      if (st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED' || st === 'PARTIAL') success++;
+      else if (st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING') verification++;
+      else if (st === 'REJECTED' || st === 'FAILED') rejected++;
     });
     return { all: transactions.length, success, verification, rejected };
   }, [transactions]);
@@ -286,24 +286,40 @@ export const TransactionHistoryPage: React.FC = () => {
         ) : (
           filteredTransactions.map((tx) => {
             const st = (tx.status || '').toUpperCase();
-            const isSuccess = st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED';
-            const isUnderReview = st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION';
-            const isRejected = st === 'REJECTED';
+            const isSuccess = st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED' || st === 'PARTIAL';
+            const isUnderReview = st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING';
+            const isRejected = st === 'REJECTED' || st === 'FAILED';
 
             const statusBadgeConfig = isSuccess
-              ? { label: 'Paid', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+              ? {
+                  label: st === 'PARTIAL' ? 'Partial Paid' : 'Paid',
+                  badgeClass:
+                    'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                }
               : isUnderReview
-              ? { label: 'Under Verification', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' }
+              ? {
+                  label: 'Under Verification',
+                  badgeClass:
+                    'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                }
               : isRejected
-              ? { label: 'Rejected', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' }
-              : { label: st || 'Pending', badgeClass: 'bg-gray-100 text-gray-700 border-gray-200' };
+              ? {
+                  label: st === 'FAILED' ? 'Failed' : 'Rejected',
+                  badgeClass:
+                    'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+                }
+              : {
+                  label: st || 'Pending',
+                  badgeClass:
+                    'bg-slate-100 dark:bg-[#1F2937] text-[#334155] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#273244]',
+                };
 
             const displayUtr = tx.utr || tx.transactionId;
 
             return (
               <div
                 key={tx.id}
-                className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3 transition-all hover:border-teal-100"
+                className="rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-sm space-y-3 transition-all hover:border-[#0F766E]/40"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
