@@ -12,8 +12,8 @@ import { tenantService } from '../../services/tenantService';
 import { desktopNavItems, rootTabPaths } from '../../navigation/appMenu';
 import { ArrowLeft, Bell, LogOut, Menu } from 'lucide-react';
 import { Toaster } from '../ui/toaster';
-import { setAppStatusBar } from '../../utils/statusBar';
-import { hydrateTheme } from '../../utils/theme';
+import { setAppStatusBar, hideNativeSplash } from '../../utils/statusBar';
+import { hydrateTheme, subscribeSystemTheme } from '../../utils/theme';
 
 export const AppLayout: React.FC = () => {
   const { isOnline, checkConnection } = useNetworkStatus();
@@ -32,11 +32,26 @@ export const AppLayout: React.FC = () => {
   });
   const [hasUnread, setHasUnread] = useState<boolean>(false);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    setAppStatusBar(true);
-    void hydrateTheme();
+    void hydrateTheme().then(() => {
+      setAppStatusBar(false);
+    });
+    hideNativeSplash();
+    const unsubTheme = subscribeSystemTheme(() => {
+      setAppStatusBar(false);
+    });
+    const onScroll = () => {
+      const y = window.scrollY || mainRef.current?.scrollTop || 0;
+      setIsScrolled(y > 6);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      unsubTheme();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -239,12 +254,12 @@ export const AppLayout: React.FC = () => {
         <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
         {/* Content Container */}
-        <div className="flex-1 min-w-0 flex flex-col min-h-dvh">
+        <div className="flex-1 min-w-0 flex flex-col min-h-dvh bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9]">
           {showAppBar && (
             <header
-              className={`sticky top-0 z-20 items-center gap-1 border-b border-gray-100/80 dark:border-slate-800 bg-white/95 dark:bg-[#1F2937]/95 px-3 backdrop-blur-md pt-safe min-h-14 ${
-                isHome ? 'flex lg:hidden' : 'flex'
-              }`}
+              className={`sticky top-0 z-20 items-center gap-2 border-b border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] px-3 pt-safe min-h-[56px] transition-shadow ${
+                isScrolled ? 'shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)]' : ''
+              } ${isHome ? 'flex lg:hidden' : 'flex'}`}
             >
               {showBack ? (
                 <button
@@ -253,7 +268,7 @@ export const AppLayout: React.FC = () => {
                     if (window.history.length > 1) navigate(-1);
                     else navigate('/');
                   }}
-                  className="flex h-11 shrink-0 items-center gap-1 rounded-full px-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1 rounded-xl px-2 text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-100 dark:hover:bg-[#1F2937]"
                   aria-label="Back"
                 >
                   <ArrowLeft className="h-5 w-5" />
@@ -263,8 +278,8 @@ export const AppLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gray-700 hover:bg-gray-100 lg:hidden"
-                  aria-label="All services"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-100 dark:hover:bg-[#1F2937] lg:hidden"
+                  aria-label="Open menu"
                 >
                   <Menu className="h-5 w-5" />
                 </button>
@@ -275,7 +290,7 @@ export const AppLayout: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigate('/')}
-                    className="flex h-11 min-w-0 items-center gap-2"
+                    className="flex min-h-[44px] min-w-0 items-center gap-2"
                     aria-label="PG Ease"
                   >
                     <img
@@ -284,7 +299,7 @@ export const AppLayout: React.FC = () => {
                       className="h-6 w-auto shrink-0 object-contain"
                     />
                     {isAuthenticated && propertyDetails?.property?.name && (
-                      <span className="truncate text-xs font-semibold text-gray-600 dark:text-slate-300 border-l border-gray-200 dark:border-slate-700 pl-2">
+                      <span className="truncate text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] border-l border-[#E2E8F0] dark:border-[#273244] pl-2">
                         {propertyDetails.property.name}
                       </span>
                     )}
@@ -303,7 +318,7 @@ export const AppLayout: React.FC = () => {
                         className="h-6 w-6 object-contain rounded-md"
                       />
                     </button>
-                    <h1 className="min-w-0 truncate text-base font-bold text-brandText">
+                    <h1 className="min-w-0 truncate text-[20px] font-semibold leading-tight text-[#0F172A] dark:text-[#F1F5F9]">
                       {getHeaderTitle()}
                     </h1>
                   </div>
@@ -313,13 +328,13 @@ export const AppLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/notifications')}
-                className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-brandText"
+                className="relative flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-100 dark:hover:bg-[#1F2937]"
                 title="Notifications"
                 aria-label="Notifications"
               >
-                <Bell className="h-5 w-5" strokeWidth={1.8} />
+                <Bell className="h-5 w-5" strokeWidth={1.9} />
                 {hasUnread && (
-                  <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
+                  <span className="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#111827]" />
                 )}
               </button>
             </header>

@@ -23,7 +23,6 @@ import {
   FileCheck,
   ChevronRight,
   LogIn,
-  Info,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -309,52 +308,54 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                 })}
               </div>
 
-              <p className="px-2 pt-3 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1F2937]/60">
+              <p className="px-2 pt-3 pb-0.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                 SUPPORT & LEGAL
               </p>
               <div className="space-y-0.5">
                 <button
                   type="button"
                   onClick={() => setShowSupportModal(true)}
-                  className="w-full flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#1F2937] hover:bg-gray-50 text-left"
+                  className="w-full flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937] text-left"
                 >
                   <div className="flex items-center gap-3">
-                    <HelpCircle className="h-5 w-5 text-[#008080] shrink-0" strokeWidth={1.8} />
+                    <HelpCircle className="h-5 w-5 text-[#0F766E] dark:text-[#2DD4BF] shrink-0" strokeWidth={1.8} />
                     <span>Help & Support</span>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-gray-300" />
+                  <ChevronRight className="h-4 w-4 text-slate-400" />
                 </button>
 
-                <div className="flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#1F2937] hover:bg-gray-50 cursor-pointer">
+                <a
+                  href="https://pgease.com/refund-policy/tenants"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937]"
+                >
                   <div className="flex items-center gap-3">
-                    <Info className="h-5 w-5 text-[#008080] shrink-0" strokeWidth={1.8} />
-                    <span>About PG Ease</span>
+                    <FileCheck className="h-5 w-5 text-[#0F766E] dark:text-[#2DD4BF] shrink-0" strokeWidth={1.8} />
+                    <span>Refund Policy</span>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-gray-300" />
-                </div>
+                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                </a>
 
-                <div className="flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#1F2937] hover:bg-gray-50 cursor-pointer">
+                <a
+                  href="https://pgease.com/privacy-policy/tenants"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937]"
+                >
                   <div className="flex items-center gap-3">
-                    <FileCheck className="h-5 w-5 text-[#008080] shrink-0" strokeWidth={1.8} />
-                    <span>Terms & Conditions</span>
-                  </div>
-                  <ChevronRight className="h-4 w-4 text-gray-300" />
-                </div>
-
-                <div className="flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold text-[#1F2937] hover:bg-gray-50 cursor-pointer">
-                  <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-[#008080] shrink-0" strokeWidth={1.8} />
+                    <ShieldCheck className="h-5 w-5 text-[#0F766E] dark:text-[#2DD4BF] shrink-0" strokeWidth={1.8} />
                     <span>Privacy Policy</span>
                   </div>
-                  <ChevronRight className="h-4 w-4 text-gray-300" />
-                </div>
+                  <ChevronRight className="h-4 w-4 text-slate-400" />
+                </a>
               </div>
             </div>
           )}
         </nav>
 
-        {/* Drawer Bottom Actions */}
-        <div className="border-t border-gray-100 p-3 shrink-0">
+        {/* Sticky Drawer Bottom Actions */}
+        <div className="sticky bottom-0 bg-white dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#273244] p-3 pb-safe shrink-0">
           {isAuthenticated ? (
             <button
               type="button"
@@ -365,9 +366,9 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                   navigate('/login');
                 }
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white py-2.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-white dark:bg-[#1F2937] py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
             >
-              <LogOut className="h-4 w-4 text-rose-600" />
+              <LogOut className="h-4 w-4" />
               <span>Log Out</span>
             </button>
           ) : (
@@ -377,7 +378,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                 onClose();
                 navigate('/login');
               }}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#008080] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#005F5F] transition-colors"
+              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0F766E] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#115E59] transition-colors"
             >
               <LogIn className="h-4 w-4" />
               <span>Sign In with OTP</span>

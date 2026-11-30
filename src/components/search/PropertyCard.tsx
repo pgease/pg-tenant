@@ -162,17 +162,16 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
 
         {/* Price & Action Row */}
-        <div className="flex items-center justify-between border-t border-gray-50 pt-2 mt-1 gap-2">
-          <div className="flex items-baseline gap-0.5 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-t border-[#E2E8F0] dark:border-[#273244] pt-2.5 mt-1 gap-2">
+          <div className="flex items-baseline min-w-0">
             {startingPrice > 0 ? (
-              <>
-                <span className="text-xs sm:text-sm font-black text-brandText truncate">
-                  ₹{startingPrice.toLocaleString('en-IN')}
-                </span>
-                <span className="text-[10px] text-gray-400 font-medium">/mo</span>
-              </>
+              <span className="text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap tabular-nums">
+                ₹{startingPrice.toLocaleString('en-IN')}/mo
+              </span>
             ) : (
-              <span className="text-xs font-bold text-gray-500">Contact for rent</span>
+              <span className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
+                Price on request
+              </span>
             )}
           </div>
 
@@ -185,7 +184,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                     e.stopPropagation();
                     void searchService.recordContactClick(property.id, 'call');
                   }}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 active:scale-95 transition-all"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/40 text-[#0F766E] dark:text-[#2DD4BF] hover:bg-teal-100 active:scale-95 transition-all"
                   title="Call PG Owner"
                 >
                   <Phone className="h-3.5 w-3.5" />
@@ -198,7 +197,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
                     e.stopPropagation();
                     void searchService.recordContactClick(property.id, 'whatsapp');
                   }}
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 active:scale-95 transition-all"
+                  className="flex h-8 w-8 items-center justify-center rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 active:scale-95 transition-all"
                   title="WhatsApp Enquiry"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
@@ -209,7 +208,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             <button
               type="button"
               onClick={handleCardClick}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-1 text-xs font-bold text-brandText shadow-xs hover:border-primary hover:text-primary active:scale-95 transition-all"
+              className="flex-1 sm:flex-initial rounded-xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#1F2937] px-3 py-1.5 text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] shadow-xs hover:border-[#0F766E] hover:text-[#0F766E] dark:hover:text-[#2DD4BF] active:scale-95 transition-all whitespace-nowrap"
             >
               Details
             </button>

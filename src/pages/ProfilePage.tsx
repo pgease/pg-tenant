@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
+import { applyTheme, getThemePreference, type ThemePreference } from '../utils/theme';
 import {
   LogOut,
   ChevronRight,
@@ -72,6 +73,8 @@ export const ProfilePage: React.FC = () => {
       setImgError(false);
     }
   }, [tenant]);
+
+  const [themePref, setThemePref] = useState<ThemePreference>(() => getThemePreference());
 
   const rawPhoto =
     tenant?.profilePhotoUrl ||
@@ -836,6 +839,35 @@ export const ProfilePage: React.FC = () => {
             </div>
             <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
           </button>
+        </div>
+      </div>
+
+      {/* App Settings -> Appearance */}
+      <div className="space-y-2">
+        <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+          App Settings · Appearance
+        </p>
+        <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-2 grid grid-cols-3 gap-1.5">
+          {(['system', 'light', 'dark'] as ThemePreference[]).map((mode) => {
+            const active = themePref === mode;
+            return (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => {
+                  applyTheme(mode);
+                  setThemePref(mode);
+                }}
+                className={`min-h-[44px] rounded-xl text-xs font-semibold capitalize transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-[#0F766E] text-white shadow-xs'
+                    : 'text-[#64748B] dark:text-[#94A3B8] hover:bg-slate-100 dark:hover:bg-[#1F2937]'
+                }`}
+              >
+                {mode === 'system' ? 'System' : mode}
+              </button>
+            );
+          })}
         </div>
       </div>
 

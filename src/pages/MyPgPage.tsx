@@ -145,14 +145,30 @@ export const MyPgPage: React.FC = () => {
     ? propertyDetails.staff.filter((s: any) => !s.isMainOwner)
     : [];
 
-  // Amenities list (TW-12)
+  // Amenities list (TW-12) — case-insensitive & substring deduplication
   const rawAmenities = [
     ...(Array.isArray(propertyDetails?.amenities) ? propertyDetails.amenities : []),
     ...(Array.isArray(propertyDetails?.facilities) ? propertyDetails.facilities : []),
   ];
-  const displayAmenities = rawAmenities
-    .map((item: any) => (typeof item === 'string' ? item : item?.name || item?.label || ''))
-    .filter(Boolean);
+  const displayAmenities = (() => {
+    const cleaned = rawAmenities
+      .map((item: any) => String(typeof item === 'string' ? item : item?.name || item?.label || '').trim())
+      .filter((name) => name.length >= 2 && !/^(test|dummy|saksham|asdf|na|n\/a)$/i.test(name));
+    const unique: string[] = [];
+    for (const item of cleaned) {
+      const lower = item.toLowerCase();
+      const existingIdx = unique.findIndex((u) => {
+        const uLower = u.toLowerCase();
+        return uLower === lower || uLower.includes(lower) || lower.includes(uLower);
+      });
+      if (existingIdx === -1) {
+        unique.push(item);
+      } else if (item.length > unique[existingIdx].length) {
+        unique[existingIdx] = item;
+      }
+    }
+    return unique;
+  })();
 
   // Wi-Fi details (TW-09)
   const wifi = propertyDetails?.wifi || null;

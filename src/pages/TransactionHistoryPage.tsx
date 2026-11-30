@@ -68,15 +68,13 @@ export const TransactionHistoryPage: React.FC = () => {
       const res = await tenantService.getRentHistory(1, 50);
       const list: TransactionItem[] = res.transactions || res.history || (Array.isArray(res) ? res : []);
       setTransactions(list);
-      setTotalPaid(
-        res.totalAmountPaid ||
-          list
-            .filter((t) => {
-              const st = (t.status || '').toUpperCase();
-              return st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED';
-            })
-            .reduce((sum, t) => sum + (Number(t.amount) || 0), 0),
-      );
+      const approvedSum = list
+        .filter((t) => {
+          const st = (t.status || '').toUpperCase();
+          return st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED';
+        })
+        .reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+      setTotalPaid(list.length > 0 ? approvedSum : Number(res.totalAmountPaid || 0));
     } catch (err: any) {
       console.error('Failed to load transaction history:', err);
       setError('Could not load payment history. Please try again.');
@@ -206,16 +204,51 @@ export const TransactionHistoryPage: React.FC = () => {
         </div>
       )}
 
-      {/* Swipeable Status Tabs + Transactions List */}
+      {/* Horizontally Scrollable Status Segmented Control + Transactions List */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-1">
+        {[
+          { id: 'all', label: 'All', count: statusCounts.all },
+          { id: 'success', label: 'Paid', count: statusCounts.success },
+          { id: 'verification', label: 'Under review', count: statusCounts.verification },
+          { id: 'rejected', label: 'Rejected', count: statusCounts.rejected },
+        ].map((tab) => {
+          const active = statusFilter === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id as typeof statusFilter)}
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                active
+                  ? 'bg-[#0F766E] text-white'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                  active
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-[#1F2937] text-[#64748B] dark:text-[#94A3B8]'
+                }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <SwipeTabs
         tabs={[
           { id: 'all', label: 'All', badge: statusCounts.all },
           { id: 'success', label: 'Paid', badge: statusCounts.success },
-          { id: 'verification', label: 'Review', badge: statusCounts.verification },
-          ...(statusCounts.rejected > 0 ? [{ id: 'rejected', label: 'Rejected', badge: statusCounts.rejected }] : []),
+          { id: 'verification', label: 'Under review', badge: statusCounts.verification },
+          { id: 'rejected', label: 'Rejected', badge: statusCounts.rejected },
         ]}
         value={statusFilter}
         onChange={(v) => setStatusFilter(v as typeof statusFilter)}
+        className="hidden"
       >
       <div className="space-y-3">
         {error ? (
@@ -300,12 +333,20 @@ export const TransactionHistoryPage: React.FC = () => {
                       <h4 className="text-xs sm:text-sm font-bold text-brandText truncate">
                         {tx.title || 'Rent Payment'}
                       </h4>
-                      <p className="text-[11px] text-gray-500 flex items-center gap-1.5 mt-0.5">
-                        <span className="font-medium text-gray-700">{formatDDMMYYYY(tx.date)}</span>
+                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1.5 mt-0.5">
+                        <span className="font-medium text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap">
+                          {tx.date
+                            ? new Date(tx.date).toLocaleDateString('en-GB', {
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric',
+                              })
+                            : formatDDMMYYYY(tx.date)}
+                        </span>
                         {tx.period ? (
                           <>
-                            <span className="text-gray-300">•</span>
-                            <span className="text-gray-500">{tx.period}</span>
+                            <span className="text-slate-300 dark:text-slate-600">•</span>
+                            <span className="truncate">{tx.period}</span>
                           </>
                         ) : null}
                       </p>

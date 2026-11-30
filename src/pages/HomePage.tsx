@@ -22,8 +22,10 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 import { tenantService, type RentCollectionDetails } from '../services/tenantService';
-import { PgExplorerSection } from '../components/search/PgExplorerSection';
+import { searchService } from '../services/searchService';
+import { PropertyCard } from '../components/search/PropertyCard';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
+import { Search } from 'lucide-react';
 
 function getTimeGreeting(): string {
   const hour = new Date().getHours();
@@ -55,6 +57,23 @@ export const HomePage: React.FC = () => {
   const [kycData, setKycData] = useState<any | null>(null);
   const [showPayModal, setShowPayModal] = useState<boolean>(false);
   const [loadingData, setLoadingData] = useState<boolean>(true);
+  const [guestQuery, setGuestQuery] = useState<string>('');
+  const [featuredPgs, setFeaturedPgs] = useState<any[]>([]);
+  const [loadingFeatured, setLoadingFeatured] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isLinkedTenant) {
+      setLoadingFeatured(true);
+      searchService
+        .searchPgs({ limit: 3 })
+        .then((res: { properties?: any[] }) => {
+          const list = Array.isArray(res?.properties) ? res.properties : [];
+          setFeaturedPgs(list.slice(0, 3));
+        })
+        .catch(() => setFeaturedPgs([]))
+        .finally(() => setLoadingFeatured(false));
+    }
+  }, [isLinkedTenant]);
 
   const loadData = async () => {
     setLoadingData(true);
@@ -192,35 +211,94 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* Discovery Hero Banner (Clean, mascot-free) */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#006666] via-[#004d4d] to-[#003333] p-4 sm:p-5 text-white shadow-xl shadow-teal-900/15">
-          <div className="flex items-center justify-between gap-3 sm:gap-4">
-            <div className="space-y-1.5 flex-1 min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
-                PG Ease Verified Stays
-              </span>
-              <h2 className="text-base sm:text-lg font-black tracking-tight leading-snug">
-                Find Your Perfect PG & Hostel
-              </h2>
-              <p className="text-[11px] sm:text-xs text-white/80 leading-relaxed line-clamp-2">
-                Zero brokerage, verified amenities & direct PG owner connect.
-              </p>
+        {/* Guest Landing Hero */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F766E] to-[#115E59] p-5 text-white shadow-lg">
+          <div className="space-y-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-teal-50">
+              Free for PG &amp; Hostel Residents
+            </span>
+            <h2 className="text-xl font-semibold tracking-tight leading-snug">
+              Find Your PG &amp; Manage Your Stay
+            </h2>
+            <p className="text-xs sm:text-sm text-teal-50/90 leading-relaxed max-w-md">
+              Browse verified PGs with zero brokerage, or sign in with OTP to view your rent, receipts, Aadhaar KYC, and food menu.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {!isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0F766E] shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
+                >
+                  <span>Sign in with OTP</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
               <button
+                type="button"
                 onClick={() => navigate('/search')}
-                className="mt-2 inline-flex items-center gap-1 rounded-xl bg-white px-3.5 py-1.5 text-xs font-bold text-[#008080] shadow-md hover:bg-gray-50 active:scale-95 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 active:scale-95 transition-all"
               >
-                <span>Explore Verified PGs</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Browse All PGs</span>
               </button>
-            </div>
-            <div className="flex-shrink-0 flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-white/10 border border-white/20 text-white backdrop-blur-md">
-              <Building2 className="w-7 h-7 sm:w-10 sm:h-10 text-teal-200" />
             </div>
           </div>
         </div>
 
-        {/* Full Explorer Section */}
-        <PgExplorerSection />
+        {/* Quick Search Bar */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            navigate(guestQuery.trim() ? `/search?q=${encodeURIComponent(guestQuery.trim())}` : '/search');
+          }}
+          className="flex items-center gap-2 rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-2 shadow-xs"
+        >
+          <Search className="h-4 w-4 text-[#64748B] dark:text-[#94A3B8] ml-2 shrink-0" />
+          <input
+            type="text"
+            value={guestQuery}
+            onChange={(e) => setGuestQuery(e.target.value)}
+            placeholder="Search by city, locality, or PG name..."
+            className="flex-1 min-w-0 bg-transparent text-sm text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] outline-none"
+          />
+          <button
+            type="submit"
+            className="rounded-xl bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#115E59] shrink-0"
+          >
+            Search
+          </button>
+        </form>
+
+        {/* 3 Featured PGs */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-semibold text-[#0F172A] dark:text-[#F1F5F9]">Featured PGs</h3>
+            <button
+              type="button"
+              onClick={() => navigate('/search')}
+              className="text-xs font-semibold text-[#0F766E] dark:text-[#2DD4BF] hover:underline"
+            >
+              View all →
+            </button>
+          </div>
+          {loadingFeatured ? (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="h-52 rounded-2xl bg-slate-200 dark:bg-[#1F2937] animate-pulse" />
+              ))}
+            </div>
+          ) : featuredPgs.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {featuredPgs.map((pg: any) => (
+                <PropertyCard key={pg.id} property={pg} />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-6 text-center text-xs text-[#64748B] dark:text-[#94A3B8]">
+              Explore verified PGs in the PG Search tab.
+            </div>
+          )}
+        </div>
       </div>
     );
   }

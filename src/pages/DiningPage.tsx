@@ -8,6 +8,7 @@ import {
   Coffee,
   Sun,
   Moon,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
@@ -337,9 +338,12 @@ export const DiningPage: React.FC = () => {
                     {slot.slot.menuText}
                   </p>
                 ) : (
-                  <p className="text-[11px] text-gray-400 italic pt-1">
-                    Menu not added yet for {currentDayOption.dayName} by PG manager.
-                  </p>
+                  <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#273244] bg-[#F8FAFC] dark:bg-[#1F2937]/60 px-3 py-2.5">
+                    <UtensilsCrossed className="h-4 w-4 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
+                    <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">
+                      Menu not added yet
+                    </span>
+                  </div>
                 )}
               </div>
             );
