@@ -178,6 +178,18 @@ export const DocumentsPage: React.FC = () => {
                   Verification link is being synced. Pull to refresh or ask your PG owner to share the link.
                 </p>
               )}
+              <p className="text-[11px] text-gray-500">
+                Your Aadhaar KYC data is handled securely as described in our{' '}
+                <a
+                  href="https://pgease.com/privacy-policy/tenants"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#008080] underline"
+                >
+                  Privacy Policy
+                </a>
+                .
+              </p>
             </div>
           ) : isInProgress ? (
             <div className="border-t border-gray-50 pt-2.5 text-xs text-blue-700">

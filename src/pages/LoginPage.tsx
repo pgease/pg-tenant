@@ -730,26 +730,26 @@ export const LoginPage: React.FC = () => {
           )}
         </div>
 
-        {/* Footer Terms & Conditions */}
+        {/* Footer Legal Links */}
         <div className="py-6 text-center space-y-3">
           <p className="text-[11px] text-gray-400 leading-relaxed px-4">
             By signing in, you agree to our{' '}
             <a
-              href="https://pgease.com/terms"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#008080] underline font-medium hover:text-[#006060]"
-            >
-              Terms & Conditions
-            </a>{' '}
-            and{' '}
-            <a
-              href="https://pgease.com/privacy"
+              href="https://pgease.com/privacy-policy/tenants"
               target="_blank"
               rel="noreferrer"
               className="text-[#008080] underline font-medium hover:text-[#006060]"
             >
               Privacy Policy
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://pgease.com/refund-policy/tenants"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[#008080] underline font-medium hover:text-[#006060]"
+            >
+              Refund Policy
             </a>
           </p>
         </div>

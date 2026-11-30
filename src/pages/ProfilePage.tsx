@@ -839,6 +839,27 @@ export const ProfilePage: React.FC = () => {
         </div>
       </div>
 
+      {/* Legal & Policies */}
+      <div className="space-y-2">
+        <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+          Legal &amp; Policies
+        </p>
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-xs flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
+          <a href="https://pgease.com/privacy-policy/tenants" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Privacy Policy
+          </a>
+          <a href="https://pgease.com/refund-policy/tenants" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Refund Policy
+          </a>
+          <a href="https://pgease.com/delete-account" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Delete Account
+          </a>
+          <a href="https://pgease.com/contact" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Contact &amp; Support
+          </a>
+        </div>
+      </div>
+
       {/* T8: Logout Button (Red, destructive, confirm dialog) */}
       <div className="pt-2">
         <button

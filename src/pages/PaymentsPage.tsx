@@ -282,6 +282,18 @@ export const PaymentsPage: React.FC = () => {
         </div>
       </div>
 
+      <p className="px-1 text-[11px] text-gray-500">
+        Rent is paid to your PG Owner. PG Ease does not hold your money.{' '}
+        <a
+          href="https://pgease.com/refund-policy/tenants"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-[#008080] underline"
+        >
+          Refund Policy
+        </a>
+      </p>
+
       {/* ==================================================================== */}
       {/* 2. ITEMISED DUES LIST (T5: Rent, Electricity, Maint, Deposit)        */}
       {/* ==================================================================== */}
