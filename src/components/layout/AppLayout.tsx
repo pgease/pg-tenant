@@ -255,7 +255,7 @@ export const AppLayout: React.FC = () => {
           onConfirm={async () => {
             setLogoutModalOpen(false);
             await logout();
-            navigate('/login');
+            navigate('/login', { replace: true });
           }}
         />
 

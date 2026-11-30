@@ -422,11 +422,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
       <LogoutConfirmModal
         open={showLogoutConfirm}
         onCancel={() => setShowLogoutConfirm(false)}
-        onConfirm={() => {
+        onConfirm={async () => {
           setShowLogoutConfirm(false);
           onClose();
-          logout();
-          navigate('/login');
+          await logout();
+          navigate('/login', { replace: true });
         }}
       />
     </div>

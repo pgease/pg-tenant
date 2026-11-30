@@ -915,9 +915,10 @@ export const ProfilePage: React.FC = () => {
       <LogoutConfirmModal
         open={showLogoutModal}
         onCancel={() => setShowLogoutModal(false)}
-        onConfirm={() => {
+        onConfirm={async () => {
           setShowLogoutModal(false);
-          logout();
+          await logout();
+          navigate('/login', { replace: true });
         }}
       />
 
