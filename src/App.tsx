@@ -179,6 +179,10 @@ function App() {
             <Route path="pg/:idOrSlug" element={<PgDetailPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="wa/*" element={<WhatsAppRedirectPage />} />
+            <Route path="kyc" element={<Navigate to="/documents" replace />} />
+            <Route path="pay" element={<Navigate to="/payments" replace />} />
+            <Route path="checkout" element={<Navigate to="/payments/history" replace />} />
+            <Route path="check-guest-details" element={<Navigate to="/guests" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
