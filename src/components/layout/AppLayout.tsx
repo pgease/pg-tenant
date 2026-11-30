@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, useNavigate, useLocation, NavLink } from 'react-router-dom';
 import { BottomTabBar } from './BottomTabBar';
 import { MobileDrawer } from './MobileDrawer';
+import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
 import { SplashScreen } from '../common/SplashScreen';
 import { OnboardingCarousel } from '../common/OnboardingCarousel';
 import { OfflineScreen } from '../common/OfflineScreen';
@@ -32,6 +33,7 @@ export const AppLayout: React.FC = () => {
   });
   const [hasUnread, setHasUnread] = useState<boolean>(false);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const mainRef = useRef<HTMLElement | null>(null);
 
@@ -222,16 +224,11 @@ export const AppLayout: React.FC = () => {
 
             {/* Bottom Actions */}
             {isAuthenticated ? (
-              <div className="pt-4 border-t border-gray-100">
+              <div className="pt-4 border-t border-gray-100 dark:border-[#273244]">
                 <button
                   type="button"
-                  onClick={async () => {
-                    if (window.confirm('Are you sure you want to log out?')) {
-                      await logout();
-                      navigate('/login');
-                    }
-                  }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
+                  onClick={() => setLogoutModalOpen(true)}
+                  className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                 >
                   <LogOut className="h-4 w-4 shrink-0" />
                   <span>Log Out ({maskedPhone || 'Resident'})</span>
@@ -252,6 +249,15 @@ export const AppLayout: React.FC = () => {
         )}
 
         <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+        <LogoutConfirmModal
+          open={logoutModalOpen}
+          onCancel={() => setLogoutModalOpen(false)}
+          onConfirm={async () => {
+            setLogoutModalOpen(false);
+            await logout();
+            navigate('/login');
+          }}
+        />
 
         {/* Content Container */}
         <div className="flex-1 min-w-0 flex flex-col min-h-dvh bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9]">

@@ -25,6 +25,7 @@ import {
   LogIn,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
 
 interface MobileDrawerProps {
   open: boolean;
@@ -36,6 +37,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
   const navigate = useNavigate();
   const [imgError, setImgError] = useState(false);
   const [showSupportModal, setShowSupportModal] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -359,13 +361,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
           {isAuthenticated ? (
             <button
               type="button"
-              onClick={() => {
-                if (window.confirm('Are you sure you want to log out of PG Ease?')) {
-                  onClose();
-                  logout();
-                  navigate('/login');
-                }
-              }}
+              onClick={() => setShowLogoutConfirm(true)}
               className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-white dark:bg-[#1F2937] py-2.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
             >
               <LogOut className="h-4 w-4" />
@@ -423,6 +419,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
           </div>
         </div>
       )}
+      <LogoutConfirmModal
+        open={showLogoutConfirm}
+        onCancel={() => setShowLogoutConfirm(false)}
+        onConfirm={() => {
+          setShowLogoutConfirm(false);
+          onClose();
+          logout();
+          navigate('/login');
+        }}
+      />
     </div>
   );
 };

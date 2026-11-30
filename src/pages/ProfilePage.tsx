@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
 import { applyTheme, getThemePreference, type ThemePreference } from '../utils/theme';
+import { LogoutConfirmModal } from '../components/common/LogoutConfirmModal';
 import {
   LogOut,
   ChevronRight,
@@ -75,6 +76,7 @@ export const ProfilePage: React.FC = () => {
   }, [tenant]);
 
   const [themePref, setThemePref] = useState<ThemePreference>(() => getThemePreference());
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   const rawPhoto =
     tenant?.profilePhotoUrl ||
@@ -898,19 +900,26 @@ export const ProfilePage: React.FC = () => {
           type="button"
           onClick={() => {
             if (isAuthenticated) {
-              if (window.confirm('Are you sure you want to log out of PG Ease?')) {
-                logout();
-              }
+              setShowLogoutModal(true);
             } else {
               navigate('/login');
             }
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 bg-white py-3.5 text-sm font-semibold text-red-600 shadow-sm hover:bg-red-50 active:scale-98 transition-all"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border border-red-200 dark:border-rose-900/50 bg-white dark:bg-[#111827] py-3.5 text-sm font-semibold text-red-600 dark:text-rose-400 shadow-sm hover:bg-red-50 dark:hover:bg-rose-950/30 active:scale-98 transition-all"
         >
-          <LogOut className="h-4 w-4 text-red-600" />
+          <LogOut className="h-4 w-4 text-red-600 dark:text-rose-400" />
           <span>{isAuthenticated ? 'Log Out' : 'Sign In with OTP'}</span>
         </button>
       </div>
+
+      <LogoutConfirmModal
+        open={showLogoutModal}
+        onCancel={() => setShowLogoutModal(false)}
+        onConfirm={() => {
+          setShowLogoutModal(false);
+          logout();
+        }}
+      />
 
       {/* Footer Branding */}
       <p className="text-center text-[11px] text-gray-400 font-medium">
