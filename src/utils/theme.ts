@@ -6,14 +6,14 @@ export type ResolvedTheme = 'light' | 'dark';
 const STORAGE_KEY = 'pgease_theme';
 
 export function getThemePreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'light';
   try {
     const val = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('theme');
     if (val === 'light' || val === 'dark' || val === 'system') return val;
   } catch {
     // ignore
   }
-  return 'system';
+  return 'light';
 }
 
 export function resolveTheme(pref: ThemePreference): ResolvedTheme {

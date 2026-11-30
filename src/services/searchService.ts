@@ -224,15 +224,65 @@ export const searchService = {
    * Get comprehensive public details of a property
    */
   async getPropertyDetails(idOrSlug: string): Promise<any> {
+    let raw: any = null;
     try {
-      const { data } = await apiClient.get(`/properties/public/${idOrSlug}`);
-      if (data?.data) return data.data;
-      if (data?.property) return data.property;
-      return data;
+      const { data } = await apiClient.get(`/properties/${idOrSlug}`);
+      raw = data?.data || data?.property || data;
     } catch {
-      const { data } = await apiClient.get(`/tenants/properties/${idOrSlug}`);
-      return data;
+      try {
+        const { data } = await apiClient.get(`/properties/public/${idOrSlug}`);
+        raw = data?.data || data?.property || data;
+      } catch {
+        const { data } = await apiClient.get(`/tenants/properties/${idOrSlug}`);
+        raw = data?.data || data?.property || data;
+      }
     }
+
+    if (!raw) return null;
+    const listing = raw.publicListingDetails || {};
+    const mergedAmenities = [
+      ...(Array.isArray(raw.amenities) ? raw.amenities : []),
+      ...(Array.isArray(raw.facilities) ? raw.facilities : []),
+      ...(Array.isArray(listing.amenities) ? listing.amenities : []),
+      ...(Array.isArray(listing.facilities) ? listing.facilities : []),
+    ]
+      .map((item: any) => (typeof item === 'string' ? item.trim() : String(item?.name || item?.label || '').trim()))
+      .filter((name: string, idx: number, arr: string[]) => name.length > 0 && arr.findIndex((x) => x.toLowerCase() === name.toLowerCase()) === idx);
+
+    const mergedRules = [
+      ...(Array.isArray(raw.houseRules) ? raw.houseRules : []),
+      ...(Array.isArray(raw.restrictions) ? raw.restrictions : []),
+      ...(Array.isArray(listing.houseRules) ? listing.houseRules : []),
+      ...(Array.isArray(listing.restrictions) ? listing.restrictions : []),
+    ]
+      .map((r: any) => (typeof r === 'string' ? r.trim() : String(r?.name || r?.title || r?.rule || '').trim()))
+      .filter((r: string, idx: number, arr: string[]) => r.length > 0 && arr.findIndex((x) => x.toLowerCase() === r.toLowerCase()) === idx);
+
+    const mergedPhotos = [
+      ...(Array.isArray(raw.photos) ? raw.photos : []),
+      ...(Array.isArray(raw.images) ? raw.images : []),
+      ...(Array.isArray(listing.photos) ? listing.photos : []),
+      raw.coverImageUrl,
+      raw.coverPhotoUrl,
+    ].filter((u: any, idx: number, arr: any[]) => typeof u === 'string' && u.trim().length > 0 && arr.indexOf(u) === idx);
+
+    return {
+      ...raw,
+      amenities: mergedAmenities,
+      facilities: mergedAmenities,
+      houseRules: mergedRules.length > 0 ? mergedRules : raw.houseRules,
+      photos: mergedPhotos,
+      gateClosingTime: raw.gateClosingTime || listing.gateClosingTime || null,
+      description: raw.description || listing.description || '',
+      pricing: raw.pricing || {
+        singleSharing: raw.singleSharingPrice,
+        doubleSharing: raw.doubleSharingPrice,
+        tripleSharing: raw.tripleSharingPrice,
+        fourSharing: raw.fourSharingPrice,
+      },
+      ownerPhone: raw.ownerPhone || raw.contactNumber || raw.mobileContactNumber || listing.contactNumber,
+      whatsappNumber: raw.whatsappNumber || raw.contactNumber || raw.mobileContactNumber || listing.whatsappNumber,
+    };
   },
 
   /**

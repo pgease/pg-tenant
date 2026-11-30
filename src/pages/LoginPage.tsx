@@ -2,9 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
+import { applyTheme, resolveTheme, getThemePreference } from '../utils/theme';
 import {
   ArrowLeft,
   ArrowRight,
+  Sun,
+  Moon,
   Smartphone,
   RotateCcw,
   AlertCircle,
@@ -298,32 +301,51 @@ export const LoginPage: React.FC = () => {
     }
   };
 
+  const [isDarkLogin, setIsDarkLogin] = useState<boolean>(() => resolveTheme(getThemePreference()) === 'dark');
+
+  const toggleLoginTheme = () => {
+    const next = isDarkLogin ? 'light' : 'dark';
+    applyTheme(next);
+    setIsDarkLogin(next === 'dark');
+  };
+
   return (
     <div className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col justify-between overflow-x-hidden overflow-y-auto font-poppins select-none" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
       {/* Top 320dp Soft Gradient */}
       <div className="absolute top-0 inset-x-0 h-[320px] bg-gradient-to-b from-[#E6F3F3] to-[#FFFFFF] dark:from-[#0F766E]/20 dark:to-[#0B1220] pointer-events-none" />
 
-      {/* Top Navigation Row: Back Button and Skip */}
+      {/* Top Navigation Row: Back Button, Theme Toggle, and Skip */}
       <div
         className="relative z-20 flex items-center justify-between px-6 pt-4 pb-2"
         style={{ paddingTop: 'max(1.25rem, env(safe-area-inset-top))' }}
       >
-        <button
-          type="button"
-          onClick={() => {
-            if (step === 'onboarding') {
-              setStep('otp');
-            } else if (step === 'otp') {
-              setStep('phone');
-            } else {
-              handleSkipLogin();
-            }
-          }}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-gray-700 shadow-xs border border-gray-200/60 hover:bg-white active:scale-95 transition-all"
-          title="Go Back"
-        >
-          <ArrowLeft className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              if (step === 'onboarding') {
+                setStep('otp');
+              } else if (step === 'otp') {
+                setStep('phone');
+              } else {
+                handleSkipLogin();
+              }
+            }}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/80 dark:bg-[#1F2937] text-gray-700 dark:text-[#F1F5F9] shadow-xs border border-gray-200/60 dark:border-[#273244] hover:bg-white active:scale-95 transition-all"
+            title="Go Back"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={toggleLoginTheme}
+            className="flex h-10 items-center gap-1.5 rounded-full bg-white/80 dark:bg-[#1F2937] px-3 text-xs font-semibold text-gray-700 dark:text-[#F1F5F9] shadow-xs border border-gray-200/60 dark:border-[#273244] active:scale-95 transition-all"
+            title={isDarkLogin ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {isDarkLogin ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-[#0F766E]" />}
+            <span>{isDarkLogin ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
 
         <button
           type="button"
