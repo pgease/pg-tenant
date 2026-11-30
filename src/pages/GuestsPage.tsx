@@ -231,7 +231,7 @@ export const GuestsPage: React.FC = () => {
       )}
 
       {/* Tenancy & Information Banner */}
-      <div className="rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white p-4 shadow-sm flex items-center justify-between">
+      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div className="min-w-0 flex-1 pr-2">
           <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
             Visitor Management

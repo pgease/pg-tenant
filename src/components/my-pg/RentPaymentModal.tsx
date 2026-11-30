@@ -788,12 +788,14 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
                     {/* QR Code Display */}
                     {Boolean(qrDisplayUrl) && (
-                      <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 border border-gray-200/80">
-                        <img
-                          src={qrDisplayUrl!}
-                          alt="Owner UPI QR Code"
-                          className="h-44 w-44 object-contain rounded-xl border border-white shadow-sm"
-                        />
+                      <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 dark:bg-[#1F2937] border border-gray-200/80 dark:border-[#273244]">
+                        <div className="p-2 rounded-xl shadow-sm" style={{ backgroundColor: '#FFFFFF' }}>
+                          <img
+                            src={qrDisplayUrl!}
+                            alt="Owner UPI QR Code"
+                            className="h-44 w-44 object-contain rounded-lg"
+                          />
+                        </div>
                         <p className="text-[10px] text-gray-500 mt-1.5 font-medium">Scan using any UPI app (GPay, PhonePe, Paytm)</p>
                       </div>
                     )}

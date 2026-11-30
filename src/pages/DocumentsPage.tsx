@@ -46,6 +46,18 @@ export const DocumentsPage: React.FC = () => {
 
   useEffect(() => {
     void loadDocuments(false);
+    try {
+      (window as any).PGEaseShell?.setPullEnabled?.(false);
+    } catch {
+      // ignore
+    }
+    return () => {
+      try {
+        (window as any).PGEaseShell?.setPullEnabled?.(true);
+      } catch {
+        // ignore
+      }
+    };
   }, []);
 
   // Determine true KYC Status (TW-03, TW-11)
@@ -74,7 +86,9 @@ export const DocumentsPage: React.FC = () => {
     <div
       className="space-y-4 pt-1 pb-6 animate-fade-in"
       onTouchStart={(e) => {
-        if (window.scrollY <= 2) {
+        const scrollContainer = e.currentTarget.closest('main');
+        const scrollTop = scrollContainer ? scrollContainer.scrollTop : window.scrollY;
+        if (scrollTop <= 2) {
           pullStartYRef.current = e.touches[0]?.clientY ?? null;
         }
       }}

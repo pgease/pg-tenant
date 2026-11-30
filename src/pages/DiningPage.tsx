@@ -319,7 +319,9 @@ export const DiningPage: React.FC = () => {
                 const start = parseTime(parts[0]);
                 const end = parseTime(parts[1]);
                 if (start !== null && end !== null) {
-                  return nowMins >= start && nowMins <= end;
+                  return end < start
+                    ? nowMins >= start || nowMins <= end
+                    : nowMins >= start && nowMins <= end;
                 }
               }
               if (slot.type === 'Breakfast') return nowMins >= 7 * 60 && nowMins < 10 * 60 + 30;

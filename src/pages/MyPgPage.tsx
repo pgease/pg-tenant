@@ -463,7 +463,7 @@ export const MyPgPage: React.FC = () => {
           {/* Agreements & KYC Legal Card */}
           <div
             onClick={() => setShowAgreementsKycModal(true)}
-            className="rounded-3xl border border-indigo-100 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/40 p-4 flex items-center justify-between cursor-pointer hover:border-indigo-300 shadow-xs active:scale-[0.99] transition-all"
+            className="rounded-3xl border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/40 dark:from-indigo-950/40 dark:via-[#111827] dark:to-purple-950/30 p-4 flex items-center justify-between cursor-pointer hover:border-indigo-300 shadow-xs active:scale-[0.99] transition-all"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-xs">
@@ -487,7 +487,7 @@ export const MyPgPage: React.FC = () => {
           {/* Move-In Inventory Handover Banner Card */}
           <div
             onClick={() => setShowInventoryModal(true)}
-            className="rounded-3xl border border-teal-200/90 bg-gradient-to-r from-teal-50/90 via-emerald-50/50 to-teal-50/70 p-4 flex items-center justify-between cursor-pointer hover:border-teal-300 shadow-xs active:scale-[0.99] transition-all"
+            className="rounded-3xl border border-teal-200/90 dark:border-teal-800/50 bg-gradient-to-r from-teal-50/90 via-emerald-50/50 to-teal-50/70 dark:from-[#0F766E]/25 dark:via-[#111827] dark:to-[#111827] p-4 flex items-center justify-between cursor-pointer hover:border-teal-300 shadow-xs active:scale-[0.99] transition-all"
           >
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#008080] text-white shadow-md shadow-[#008080]/20">

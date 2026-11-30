@@ -169,7 +169,7 @@ export const TransactionHistoryPage: React.FC = () => {
       </div>
 
       {/* Total Paid Summary Card */}
-      <div className="rounded-2xl border border-teal-100 bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white p-4 shadow-sm flex items-center justify-between">
+      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div>
           <span className="text-[11px] font-semibold text-gray-500">Total Rent Paid to Date</span>
           <p className="text-xl font-black text-brandText mt-0.5">
