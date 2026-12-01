@@ -10,6 +10,9 @@ import {
   XCircle,
   Calendar,
   Filter,
+  Printer,
+  ExternalLink,
+  X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
@@ -17,7 +20,6 @@ import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
-import { toast, toastError } from '../components/ui/use-toast';
 import { SwipeTabs } from '../components/common/SwipeTabs';
 
 interface TransactionItem {
@@ -47,6 +49,7 @@ function formatDDMMYYYY(dateVal: string | Date | null | undefined): string {
 export const TransactionHistoryPage: React.FC = () => {
   const navigate = useNavigate();
   const { isAuthenticated, isLinkedTenant, propertyDetails } = useAuth();
+  const [selectedReceipt, setSelectedReceipt] = useState<TransactionItem | null>(null);
 
   const [transactions, setTransactions] = useState<TransactionItem[]>([]);
   const [totalPaid, setTotalPaid] = useState<number>(0);
@@ -421,24 +424,20 @@ export const TransactionHistoryPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={async () => {
-                          if (tx.receiptUrl) {
-                            window.open(tx.receiptUrl, '_blank', 'noopener');
-                          } else {
+                          if (!tx.receiptUrl) {
                             try {
                               const receipt = await tenantService.getPaymentReceipt(tx.id);
-                              if (receipt?.receiptUrl || receipt?.url) {
-                                window.open(receipt.receiptUrl || receipt.url, '_blank', 'noopener');
-                              } else {
-                                toast({
-                                  title: 'Receipt Generated',
-                                  description: `Receipt #${receipt?.receiptNumber || tx.receiptNumber || tx.id.slice(0, 8)} is generated.`,
-                                  variant: 'success',
-                                });
-                              }
-                            } catch (err: any) {
-                              toastError(err, 'Could not download receipt at this time.');
+                              setSelectedReceipt({
+                                ...tx,
+                                receiptNumber: receipt?.receiptNumber || tx.receiptNumber,
+                                receiptUrl: receipt?.receiptUrl || receipt?.url || tx.receiptUrl,
+                              });
+                              return;
+                            } catch {
+                              // Fall back to in-app receipt view with available transaction details
                             }
                           }
+                          setSelectedReceipt(tx);
                         }}
                         className="inline-flex items-center gap-1 font-bold text-primary hover:underline text-[11px] tap-target"
                       >
@@ -454,6 +453,106 @@ export const TransactionHistoryPage: React.FC = () => {
         )}
       </div>
       </SwipeTabs>
+
+      {/* In-App Official Payment Receipt Modal */}
+      {selectedReceipt && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          onClick={() => setSelectedReceipt(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-gray-200 bg-white text-gray-900 shadow-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between bg-[#008080] px-5 py-4 text-white">
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-white/80 font-semibold">PG Ease Payment Receipt</p>
+                <h3 className="text-base font-bold">
+                  #{selectedReceipt.receiptNumber || `RCP_${selectedReceipt.id.slice(0, 8).toUpperCase()}`}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedReceipt(null)}
+                className="rounded-full p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
+                aria-label="Close receipt"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 text-xs">
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between">
+                <span className="font-semibold text-emerald-900">Amount Paid</span>
+                <span className="text-lg font-extrabold text-emerald-700 tabular-nums">
+                  ₹{Number(selectedReceipt.amount || 0).toLocaleString('en-IN')}
+                </span>
+              </div>
+
+              <div className="divide-y divide-gray-100">
+                <div className="py-2 flex justify-between gap-3">
+                  <span className="text-gray-500">Description</span>
+                  <span className="font-semibold text-gray-900 text-right">{selectedReceipt.title || 'Rent Payment'}</span>
+                </div>
+                {(selectedReceipt.subtitle || propertyDetails?.property?.name) && (
+                  <div className="py-2 flex justify-between gap-3">
+                    <span className="text-gray-500">PG / Room</span>
+                    <span className="font-medium text-gray-900 text-right">
+                      {selectedReceipt.subtitle || propertyDetails?.property?.name}
+                    </span>
+                  </div>
+                )}
+                <div className="py-2 flex justify-between gap-3">
+                  <span className="text-gray-500">Period</span>
+                  <span className="font-medium text-gray-900">{selectedReceipt.period || '—'}</span>
+                </div>
+                <div className="py-2 flex justify-between gap-3">
+                  <span className="text-gray-500">Date</span>
+                  <span className="font-medium text-gray-900">{formatDDMMYYYY(selectedReceipt.date)}</span>
+                </div>
+                <div className="py-2 flex justify-between gap-3">
+                  <span className="text-gray-500">Payment Mode</span>
+                  <span className="font-medium text-gray-900">{selectedReceipt.paymentMethod || 'Online'}</span>
+                </div>
+                {(selectedReceipt.utr || selectedReceipt.transactionId) && (
+                  <div className="py-2 flex justify-between gap-3">
+                    <span className="text-gray-500">UTR / Ref</span>
+                    <span className="font-mono text-gray-800 text-right break-all">
+                      {selectedReceipt.utr || selectedReceipt.transactionId}
+                    </span>
+                  </div>
+                )}
+                <div className="py-2 flex justify-between gap-3">
+                  <span className="text-gray-500">Status</span>
+                  <span className="font-bold text-emerald-700">{selectedReceipt.status}</span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#008080] px-3 py-2.5 text-xs font-semibold text-white hover:bg-[#006666]"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  Print / Save PDF
+                </button>
+                {selectedReceipt.receiptUrl && (
+                  <a
+                    href={selectedReceipt.receiptUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Web Link
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
