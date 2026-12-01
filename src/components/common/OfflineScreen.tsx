@@ -7,31 +7,19 @@ interface OfflineScreenProps {
 
 export const OfflineScreen: React.FC<OfflineScreenProps> = ({ onRetry }) => {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 text-center">
-      <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-primary-50 text-primary">
-        <WifiOff className="h-12 w-12 text-primary" strokeWidth={1.8} />
-        <span className="absolute -top-1 -right-1 flex h-4 w-4">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75"></span>
-          <span className="relative inline-flex h-4 w-4 rounded-full bg-red-500"></span>
-        </span>
+    <div className="sticky top-0 z-50 w-full bg-amber-50 dark:bg-amber-950/90 border-b border-amber-200 dark:border-amber-800 px-4 py-2 text-xs text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2">
+      <div className="flex items-center gap-2 min-w-0">
+        <WifiOff className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+        <span className="truncate font-medium">You&apos;re offline — showing cached data</span>
       </div>
-
-      <h2 className="text-2xl font-bold text-brandText">No Internet Connection</h2>
-      <p className="mt-2 max-w-xs text-sm text-brandText-muted">
-        It looks like you're offline. Please check your network connection and try again.
-      </p>
-
       <button
+        type="button"
         onClick={onRetry}
-        className="mt-8 flex items-center justify-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-base font-semibold text-white shadow-md transition-all active:scale-95 hover:bg-primary-dark tap-target"
+        className="inline-flex items-center gap-1 rounded-lg bg-amber-100 dark:bg-amber-900 px-2.5 py-1 text-[11px] font-semibold text-amber-900 dark:text-amber-100 shrink-0"
       >
-        <RotateCw className="h-5 w-5" />
-        Retry Connection
+        <RotateCw className="h-3 w-3" />
+        Retry
       </button>
-
-      <p className="mt-6 text-xs text-brandText-light">
-        PG Ease • Offline Mode
-      </p>
     </div>
   );
 };

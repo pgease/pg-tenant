@@ -198,14 +198,18 @@ export const PgDetailPage: React.FC = () => {
         {/* Thumbnail Selector */}
         {photos.length > 1 && (
           <div className="absolute bottom-3 left-3 flex gap-1.5 overflow-x-auto max-w-[70%] no-scrollbar">
-            {photos.map((_item: string, idx: number) => (
+            {photos.map((item: string, idx: number) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setActivePhotoIndex(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  idx === activePhotoIndex ? 'w-6 bg-white' : 'w-2 bg-white/60'
+                className={`h-9 w-9 shrink-0 rounded-lg overflow-hidden border-2 transition-all ${
+                  idx === activePhotoIndex ? 'border-white scale-105 shadow-md' : 'border-white/50 opacity-80'
                 }`}
-              />
+                aria-label={`View photo ${idx + 1}`}
+              >
+                <img src={item} alt="" className="h-full w-full object-cover" />
+              </button>
             ))}
           </div>
         )}

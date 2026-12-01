@@ -84,7 +84,6 @@ export const searchService = {
       }
 
       if (filters.search && filters.search.trim()) {
-        params.append('name', filters.search.trim());
         params.append('query', filters.search.trim());
       }
       if (filters.minPrice !== undefined && filters.minPrice > 0) {

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from '../ui/use-toast';
 import {
   MapPin,
   Star,
@@ -28,21 +29,29 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
 
   const coverPhoto = property.photos && property.photos.length > 0 ? property.photos[0] : null;
 
+  const sharingPrices = [
+    property.fourSharingPrice,
+    property.tripleSharingPrice,
+    property.doubleSharingPrice,
+    property.singleSharingPrice,
+  ]
+    .map((v) => Number(v))
+    .filter((v) => Number.isFinite(v) && v > 0);
+
   const startingPrice =
-    property.minPrice ||
-    property.startingRent ||
-    property.tripleSharingPrice ||
-    property.doubleSharingPrice ||
-    property.singleSharingPrice ||
-    0;
+    sharingPrices.length > 0
+      ? Math.min(...sharingPrices)
+      : property.minPrice || property.startingRent || 0;
 
   const handleToggleBookmark = async (e: React.MouseEvent) => {
     e.stopPropagation();
 
     if (!isAuthenticated) {
-      if (window.confirm('Please sign in to save your favorite PGs. Go to Login?')) {
-        navigate('/login');
-      }
+      toast({
+        title: 'Sign in to save PGs',
+        description: 'Log in with your mobile number to bookmark favorite PGs.',
+      });
+      navigate('/login');
       return;
     }
 
@@ -142,7 +151,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           <p className="flex items-center gap-1 text-[11px] text-gray-500 truncate mt-1">
             <MapPin className="h-3 w-3 flex-shrink-0 text-gray-400" />
             <span className="truncate">
-              {property.locality || property.cityName || property.city || property.address || ''}
+              {[property.locality, property.cityName || property.city]
+                .filter(Boolean)
+                .join(', ') || property.address || ''}
             </span>
           </p>
 
@@ -162,7 +173,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
         </div>
 
         {/* Price & Action Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between border-t border-[#E2E8F0] dark:border-[#273244] pt-2.5 mt-1 gap-2">
+        <div className="flex flex-wrap items-center justify-between border-t border-[#E2E8F0] dark:border-[#273244] pt-2.5 mt-1 gap-2">
           <div className="flex items-baseline min-w-0">
             {startingPrice > 0 ? (
               <span className="text-sm font-bold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap tabular-nums">

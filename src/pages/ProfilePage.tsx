@@ -293,7 +293,7 @@ export const ProfilePage: React.FC = () => {
 
         {/* Dynamic Stay Info Strip (Only for logged-in resident, hidden for guest) */}
         {isAuthenticated && (
-          <div className="mt-4 grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100 pt-3 text-center">
+          <div className="mt-4 grid grid-cols-3 divide-x divide-gray-100 dark:divide-slate-800 border-t border-gray-100 dark:border-slate-800 pt-3 text-center">
             <div>
               <span className="block text-xs font-bold text-[#008080] leading-tight line-clamp-1 px-1">
                 {isLinkedTenant ? propertyDetails?.property?.name || 'Linked' : 'Not Linked'}
@@ -745,7 +745,7 @@ export const ProfilePage: React.FC = () => {
           {/* Support WhatsApp */}
           <button
             type="button"
-            onClick={() => window.open('https://wa.me/918126749964', '_blank')}
+            onClick={() => window.open('https://wa.me/917701953356', '_blank')}
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
@@ -755,7 +755,7 @@ export const ProfilePage: React.FC = () => {
               <div className="min-w-0">
                 <span className="block text-sm font-semibold text-brandText">Support WhatsApp</span>
                 <span className="block text-xs text-gray-500 truncate">
-                  Chat directly with the PG Ease team (+91 81267 49964)
+                  Chat directly with the PG Ease team (+91 77019 53356)
                 </span>
               </div>
             </div>
@@ -878,7 +878,10 @@ export const ProfilePage: React.FC = () => {
         <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">
           Legal &amp; Policies
         </p>
-        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-xs flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
+        <div className="rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 shadow-xs flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
+          <a href="https://pgease.com/terms-conditions" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Terms of Use
+          </a>
           <a href="https://pgease.com/privacy-policy/tenants" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
             Privacy Policy
           </a>
@@ -924,7 +927,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Footer Branding */}
       <p className="text-center text-[11px] text-gray-400 font-medium">
-        PG Ease v1.0.5 • Made with ❤️ in India
+        PG Ease v1.0.13 • Made with ❤️ in India
       </p>
 
       {/* MODALS */}
@@ -1262,7 +1265,7 @@ export const ProfilePage: React.FC = () => {
               </div>
               <div className="flex items-center justify-between py-2 border-b border-gray-100">
                 <span className="font-semibold text-brandText">App Version</span>
-                <span className="text-[#008080] font-semibold">v1.0.5 (Build 6)</span>
+                <span className="text-[#008080] font-semibold">v1.0.13</span>
               </div>
               <div className="flex items-center justify-between py-2 border-b border-gray-100">
                 <span className="font-semibold text-brandText">Theme</span>

@@ -250,6 +250,7 @@ export const LoginPage: React.FC = () => {
       );
 
       if (isFirstTime) {
+        setSuccessMessage(null);
         setPendingDestination(destination);
         setStep('onboarding');
       } else {

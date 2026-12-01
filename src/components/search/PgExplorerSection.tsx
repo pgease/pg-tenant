@@ -79,42 +79,72 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
   }, [loadProperties]);
 
   // Handle Geolocation Near Me
-  const handleNearMeToggle = () => {
-    if (!navigator.geolocation) {
-      toast({
-        title: 'Geolocation Unavailable',
-        description: 'Geolocation is not supported by your browser.',
-        variant: 'warning',
-      });
-      return;
-    }
-
-    if (!isNearMe) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setIsNearMe(true);
-          setFilters((prev) => ({
-            ...prev,
-            latitude: pos.coords.latitude,
-            longitude: pos.coords.longitude,
-          }));
-        },
-        () => {
-          toast({
-            title: 'Location Access',
-            description: 'Could not access current location. Please check browser permissions.',
-            variant: 'warning',
-          });
-        }
-      );
-    } else {
+  const handleNearMeToggle = async () => {
+    if (isNearMe) {
       setIsNearMe(false);
       setFilters((prev) => ({
         ...prev,
         latitude: undefined,
         longitude: undefined,
       }));
+      return;
     }
+
+    const capGeo = (window as any)?.Capacitor?.Plugins?.Geolocation;
+    if (capGeo) {
+      try {
+        let perm = await capGeo.checkPermissions?.();
+        if (perm && perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
+          perm = await capGeo.requestPermissions?.();
+        }
+        if (perm && perm.location !== 'granted' && perm.coarseLocation !== 'granted') {
+          toast({
+            title: 'Location permission needed',
+            description: 'Allow location access or select a city chip below.',
+            variant: 'warning',
+          });
+          return;
+        }
+        const pos = await capGeo.getCurrentPosition({ enableHighAccuracy: true, timeout: 12000 });
+        setIsNearMe(true);
+        setFilters((prev) => ({
+          ...prev,
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+        }));
+        return;
+      } catch {
+        // Fall through to navigator.geolocation
+      }
+    }
+
+    if (!navigator.geolocation) {
+      toast({
+        title: 'Location unavailable',
+        description: 'Tap a city chip below to browse PGs.',
+        variant: 'warning',
+      });
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setIsNearMe(true);
+        setFilters((prev) => ({
+          ...prev,
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+        }));
+      },
+      () => {
+        toast({
+          title: 'Location permission denied',
+          description: 'Please allow location access or select a city chip below.',
+          variant: 'warning',
+        });
+      },
+      { enableHighAccuracy: true, timeout: 12000 }
+    );
   };
 
   return (
