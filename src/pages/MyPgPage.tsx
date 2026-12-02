@@ -5,7 +5,6 @@ import {
   FileText,
   Utensils,
   Phone,
-  QrCode,
   Globe,
   Star,
   Bed,
@@ -840,25 +839,24 @@ export const MyPgPage: React.FC = () => {
                 No Active PG Stay
               </h2>
               <p className="mt-2 text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
-                You are not associated with any PG property yet. Join your PG by scanning the property QR code or exploring available PGs.
+                Ask your PG owner to add you as a tenant in their PG Ease Manager app using your registered mobile number.
               </p>
             </div>
 
             <div className="space-y-2.5 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  if (!isAuthenticated) {
-                    navigate('/login', { state: { from: { pathname: '/my-pg' } } });
-                  } else {
-                    setShowInviteModal(true);
-                  }
-                }}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3.5 text-xs font-bold text-white shadow-md shadow-[#008080]/20 hover:bg-[#006b6b] active:scale-[0.98] transition-all tap-target"
-              >
-                <QrCode className="h-4 w-4" />
-                <span>Enter PG Invite Code</span>
-              </button>
+              {!isAuthenticated ? (
+                <button
+                  type="button"
+                  onClick={() => navigate('/login', { state: { from: { pathname: '/my-pg' } } })}
+                  className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3.5 text-xs font-bold text-white shadow-md shadow-[#008080]/20 hover:bg-[#006b6b] active:scale-[0.98] transition-all tap-target"
+                >
+                  <span>Sign In to View Your PG</span>
+                </button>
+              ) : (
+                <div className="rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs font-semibold text-teal-900 leading-relaxed">
+                  Ask your PG owner to add you as a tenant in their PG Ease Manager app.
+                </div>
+              )}
 
               <button
                 type="button"
