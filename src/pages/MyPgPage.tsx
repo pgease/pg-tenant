@@ -19,21 +19,17 @@ import {
   Package,
   ChevronRight,
   ExternalLink,
-  MessageCircle,
   Moon,
   BellRing,
-  Copy,
-  Check,
-  Eye,
-  EyeOff,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Clock,
+  UserCheck,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { AmenitiesModal } from '../components/my-pg/AmenitiesModal';
+import { StaffModal } from '../components/my-pg/StaffModal';
 import { TenantInventoryModal } from '../components/inventory/TenantInventoryModal';
 import { AgreementsKycModal } from '../components/my-pg/AgreementsKycModal';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
@@ -49,6 +45,7 @@ export const MyPgPage: React.FC = () => {
   } = useAuth();
 
   const [showSecurityModal, setShowSecurityModal] = useState(false);
+  const [showStaffModal, setShowStaffModal] = useState(false);
   const [showInventoryModal, setShowInventoryModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [showAgreementsKycModal, setShowAgreementsKycModal] = useState(false);
@@ -57,10 +54,6 @@ export const MyPgPage: React.FC = () => {
   const [inviteCode, setInviteCode] = useState('');
   const [linking, setLinking] = useState(false);
   const [inviteError, setInviteError] = useState<string | null>(null);
-
-  // Wi-Fi card state
-  const [showWifiPassword, setShowWifiPassword] = useState(false);
-  const [wifiCopied, setWifiCopied] = useState(false);
 
   const fetchDues = () => {
     if (isLinkedTenant) {
@@ -137,59 +130,11 @@ export const MyPgPage: React.FC = () => {
     phone: propertyDetails?.property?.contactNumber,
   };
   const rawOwnerPhone = owner?.phone || owner?.mobileContactNumber || propertyDetails?.property?.contactNumber;
-  const cleanOwnerPhone = rawOwnerPhone ? String(rawOwnerPhone).replace(/[^0-9]/g, '').slice(-10) : '';
 
   // Staff list (TW-12)
   const staffList = Array.isArray(propertyDetails?.staff)
     ? propertyDetails.staff.filter((s: any) => !s.isMainOwner)
     : [];
-
-  // Amenities list (TW-12) — case-insensitive exact deduplication + alias map
-  const rawAmenities: any[] = [
-    ...(Array.isArray(propertyDetails?.amenities) ? propertyDetails.amenities : []),
-    ...(Array.isArray(propertyDetails?.facilities) ? propertyDetails.facilities : []),
-  ];
-  const displayAmenities = (() => {
-    const ALIAS_MAP: Record<string, string> = {
-      'cctv surveillance': 'CCTV',
-      'cctv cameras': 'CCTV',
-      'cctv camera': 'CCTV',
-      'wi-fi': 'WiFi',
-      'high speed wifi': 'WiFi',
-      'high-speed wifi': 'WiFi',
-      'air conditioning': 'AC',
-      'air conditioner': 'AC',
-      'power back up': 'Power Backup',
-      'power backup': 'Power Backup',
-      'ro water': 'RO Drinking Water',
-      'drinking water': 'RO Drinking Water',
-    };
-    const seen = new Set<string>();
-    const result: string[] = [];
-    for (const raw of rawAmenities) {
-      const text = String(typeof raw === 'string' ? raw : raw?.name || raw?.label || '').trim();
-      if (text.length < 2 || /^(test|dummy|asdf|na|n\/a)$/i.test(text)) continue;
-      const canonical = ALIAS_MAP[text.toLowerCase()] || text;
-      const key = canonical.toLowerCase();
-      if (!seen.has(key)) {
-        seen.add(key);
-        result.push(canonical);
-      }
-    }
-    return result;
-  })();
-
-  // Wi-Fi details (TW-09)
-  const wifi = propertyDetails?.wifi || null;
-  const wifiSsid = wifi?.ssid || null;
-  const wifiPassword = wifi?.password || null;
-
-  const handleCopyWifi = () => {
-    if (!wifiPassword) return;
-    navigator.clipboard.writeText(wifiPassword);
-    setWifiCopied(true);
-    setTimeout(() => setWifiCopied(false), 2000);
-  };
 
   const handleManualLink = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -255,6 +200,14 @@ export const MyPgPage: React.FC = () => {
         facilities={propertyDetails?.facilities}
         restrictions={propertyDetails?.restrictions}
         security={(propertyDetails as any)?.security}
+      />
+
+      {/* Owner & Staff Contacts Modal */}
+      <StaffModal
+        isOpen={showStaffModal}
+        onClose={() => setShowStaffModal(false)}
+        staffMembers={staffList}
+        propertyOwner={{ name: owner?.name, contactNumber: rawOwnerPhone }}
       />
 
       {/* Manual Invite Code Modal */}
@@ -601,13 +554,23 @@ export const MyPgPage: React.FC = () => {
               </button>
 
               <button
+                onClick={() => setShowStaffModal(true)}
+                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[#008080] mb-1.5">
+                  <UserCheck className="h-5 w-5" />
+                </div>
+                <span className="text-[11px] font-bold text-gray-900 text-center">Staff</span>
+              </button>
+
+              <button
                 onClick={() => setShowSecurityModal(true)}
                 className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-emerald-200 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 mb-1.5">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Security</span>
+                <span className="text-[11px] font-bold text-gray-900 text-center">Facilities</span>
               </button>
 
               <button
@@ -620,207 +583,6 @@ export const MyPgPage: React.FC = () => {
                 <span className="text-[11px] font-bold text-gray-900 text-center">Docs</span>
               </button>
             </div>
-          </div>
-
-          {/* Owner & Staff Contacts Section (TW-12) */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider px-1">
-              Owner & Staff Contacts
-            </h3>
-
-            {/* Owner Card */}
-            <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">
-                    Property Owner / Manager
-                  </span>
-                  <p className="text-sm font-bold text-gray-900 mt-0.5">
-                    {owner?.name || 'Property Owner'}
-                  </p>
-                  {cleanOwnerPhone ? (
-                    <p className="text-xs text-gray-500 font-mono mt-0.5">
-                      +91 {cleanOwnerPhone}
-                    </p>
-                  ) : (
-                    <p className="text-xs text-gray-400 italic">Contact phone available in office</p>
-                  )}
-                </div>
-
-                {cleanOwnerPhone && (
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={`tel:+91${cleanOwnerPhone}`}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-primary hover:bg-teal-100 transition-colors"
-                      title="Call Owner"
-                    >
-                      <Phone className="h-4 w-4" />
-                    </a>
-                    <a
-                      href={`https://wa.me/91${cleanOwnerPhone}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors"
-                      title="WhatsApp Owner"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Staff list if any */}
-            {staffList.length > 0 && (
-              <div className="space-y-2">
-                {staffList.map((st: any, idx: number) => {
-                  const staffPhone = st.mobileContactNumber || st.phone;
-                  const cleanStaffPhone = staffPhone ? String(staffPhone).replace(/[^0-9]/g, '').slice(-10) : '';
-
-                  return (
-                    <div
-                      key={idx}
-                      className="rounded-2xl border border-gray-100 bg-white p-3.5 shadow-2xs flex items-center justify-between"
-                    >
-                      <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
-                          {st.designation || 'Hostel Staff'}
-                        </span>
-                        <p className="text-xs font-bold text-gray-900 mt-0.5">
-                          {st.name || 'Staff Member'}
-                        </p>
-                        {cleanStaffPhone && (
-                          <p className="text-[11px] text-gray-500 font-mono">+91 {cleanStaffPhone}</p>
-                        )}
-                      </div>
-
-                      {cleanStaffPhone && (
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={`tel:+91${cleanStaffPhone}`}
-                            className="flex h-11 w-11 items-center justify-center rounded-xl bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors"
-                            title="Call Staff"
-                          >
-                            <Phone className="h-3.5 w-3.5" />
-                          </a>
-                          <a
-                            href={`https://wa.me/91${cleanStaffPhone}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 transition-colors"
-                            title="WhatsApp Staff"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Wi-Fi Preview Card (TW-09) */}
-          <div className="space-y-2.5">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider px-1">
-              PG Wi-Fi Network
-            </h3>
-
-            {wifiSsid ? (
-              <div className="rounded-2xl border border-teal-100 bg-white p-4 shadow-2xs space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-primary">
-                      <Wifi className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-gray-400 block">SSID</span>
-                      <p className="text-sm font-bold text-gray-900">{wifiSsid}</p>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => navigate('/wifi')}
-                    className="text-xs font-bold text-primary hover:underline flex items-center gap-0.5"
-                  >
-                    <span>Details</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                {wifiPassword && (
-                  <div className="rounded-xl border border-dashed border-teal-200 bg-teal-50/40 p-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] uppercase font-bold text-teal-800">Pass:</span>
-                      <span className="font-mono text-xs font-bold text-gray-900">
-                        {showWifiPassword ? wifiPassword : '••••••••'}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setShowWifiPassword(!showWifiPassword)}
-                        className="p-1 rounded-md text-gray-500 hover:bg-white"
-                        title={showWifiPassword ? 'Hide password' : 'Show password'}
-                      >
-                        {showWifiPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleCopyWifi}
-                        className="px-2 py-0.5 rounded-md bg-white border border-teal-200 text-[11px] font-bold text-primary hover:bg-teal-50 flex items-center gap-1"
-                      >
-                        {wifiCopied ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
-                        <span>{wifiCopied ? 'Copied' : 'Copy'}</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/50 p-4 text-center text-xs text-gray-500">
-                Your PG hasn't added Wi-Fi details yet.
-              </div>
-            )}
-          </div>
-
-          {/* Amenities & Facilities Preview Grid (TW-12) */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between px-1">
-              <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-                Amenities & Facilities
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowSecurityModal(true)}
-                className="text-xs font-bold text-primary hover:underline flex items-center gap-0.5"
-              >
-                <span>View All ({displayAmenities.length})</span>
-                <ChevronRight className="h-3 w-3" />
-              </button>
-            </div>
-
-            {displayAmenities.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {displayAmenities.slice(0, 6).map((item: string, idx: number) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 rounded-xl border border-gray-100 bg-white p-2.5 shadow-2xs"
-                  >
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-primary shrink-0">
-                      <Sparkles className="h-3.5 w-3.5" />
-                    </div>
-                    <span className="text-xs font-semibold text-gray-800 truncate">{item}</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/50 p-4 text-center text-xs text-gray-500">
-                Amenities not specified yet by PG manager.
-              </div>
-            )}
           </div>
         </div>
       ) : (
