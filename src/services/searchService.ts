@@ -309,7 +309,7 @@ export const searchService = {
    */
   async recordContactClick(propertyId: string, type: 'call' | 'whatsapp' | 'share'): Promise<void> {
     try {
-      await apiClient.post(`/public/pgs/${propertyId}/contact-click`, {
+      await apiClient.post(`/tenants/properties/${propertyId}/contact-click`, {
         type,
         source: 'tenant-web-app',
       });
