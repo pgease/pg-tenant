@@ -116,7 +116,8 @@ export const PgDetailPage: React.FC = () => {
     );
   }
 
-  const listing = (property as any).publicListingDetails || {};
+  const listing = (property as any).publicListingDetails || (property as any).searchListing || {};
+  const pricing = (property as any).pricing || listing.pricing || {};
   const photoList = (Array.isArray(property.photos) && property.photos.length > 0)
     ? property.photos
     : (Array.isArray(listing.photos) && listing.photos.length > 0)
@@ -125,16 +126,69 @@ export const PgDetailPage: React.FC = () => {
   const photos = photoList.map((item: any) => (typeof item === 'string' ? item : item?.url)).filter(Boolean);
 
   const ownerPhone = property.mobileContactNumber || listing.contactNumber || property.owner?.contactNumber || property.owner?.mobileContactNumber || property.adminPhone;
+  const mapQuery =
+    property.latitude && property.longitude
+      ? `${property.latitude},${property.longitude}`
+      : `${property.name} ${property.address || property.city || ''}`.trim();
   const mapUrl = property.locationPin
     ? property.locationPin
-    : property.latitude && property.longitude
-      ? `https://maps.google.com/?q=${property.latitude},${property.longitude}`
-      : `https://maps.google.com/?q=${encodeURIComponent(`${property.name} ${property.address || property.city || ''}`)}`;
+    : `https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`;
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=15&output=embed`;
 
-  const singlePrice = property.singleSharingPrice || listing.pricing?.single?.withFood || listing.pricing?.single?.withoutFood || property.startingPrice;
-  const doublePrice = property.doubleSharingPrice || listing.pricing?.double?.withFood || listing.pricing?.double?.withoutFood;
-  const triplePrice = property.tripleSharingPrice || listing.pricing?.triple?.withFood || listing.pricing?.triple?.withoutFood;
-  const fourPrice = property.fourSharingPrice || listing.pricing?.fourSharing?.withFood || listing.pricing?.fourSharing?.withoutFood;
+  const singlePrice = property.singleSharingPrice || pricing?.single?.withFood || pricing?.single?.withoutFood || property.startingPrice;
+  const doublePrice = property.doubleSharingPrice || pricing?.double?.withFood || pricing?.double?.withoutFood;
+  const triplePrice = property.tripleSharingPrice || pricing?.triple?.withFood || pricing?.triple?.withoutFood;
+  const fourPrice = property.fourSharingPrice || pricing?.fourSharing?.withFood || pricing?.fourSharing?.withoutFood;
+
+  const sharingTiers = [
+    { key: 'single', label: '1 Sharing (Single)', base: singlePrice, variants: pricing?.single, tone: 'bg-teal-50/60 border-teal-100/80 text-[#008080]' },
+    { key: 'double', label: '2 Sharing (Double)', base: doublePrice, variants: pricing?.double, tone: 'bg-amber-50/60 border-amber-100/80 text-amber-700' },
+    { key: 'triple', label: '3 Sharing (Triple)', base: triplePrice, variants: pricing?.triple, tone: 'bg-slate-50 border-slate-200/80 text-slate-700' },
+    { key: 'fourSharing', label: '4 Sharing (Four)', base: fourPrice, variants: pricing?.fourSharing, tone: 'bg-indigo-50/60 border-indigo-100/80 text-indigo-700' },
+  ].filter((t) => Boolean(t.base || t.variants?.withFood || t.variants?.withoutFood || t.variants?.withAc || t.variants?.withoutAc));
+
+  // Deduplicated Amenities & Facilities from DB + listing
+  const rawAmenityItems: any[] = [
+    ...(Array.isArray(property.amenities) ? property.amenities : []),
+    ...(Array.isArray(property.facilities) ? property.facilities : []),
+    ...(Array.isArray(listing.amenities) ? listing.amenities : []),
+  ];
+  const uniqueAmenities: string[] = [];
+  const seenAmenity = new Set<string>();
+  for (const item of rawAmenityItems) {
+    const label = String(typeof item === 'string' ? item : item?.name || item?.label || '').trim();
+    if (!label || /^(test|dummy|asdf|na|n\/a)$/i.test(label)) continue;
+    const key = label.toLowerCase();
+    if (!seenAmenity.has(key)) {
+      seenAmenity.add(key);
+      uniqueAmenities.push(label);
+    }
+  }
+
+  // Restrictions & Guidelines from DB + listing
+  const rawRestrictions: any[] = [
+    ...(Array.isArray(property.restrictions) ? property.restrictions : []),
+    ...(Array.isArray(property.houseRules) ? property.houseRules : typeof property.houseRules === 'string' ? [property.houseRules] : []),
+    ...(Array.isArray(listing.restrictions) ? listing.restrictions : []),
+  ];
+  const uniqueRestrictions: string[] = [];
+  const seenRestriction = new Set<string>();
+  for (const item of rawRestrictions) {
+    const label = String(typeof item === 'string' ? item : item?.name || item?.label || '').trim();
+    if (!label) continue;
+    const key = label.toLowerCase();
+    if (!seenRestriction.has(key)) {
+      seenRestriction.add(key);
+      uniqueRestrictions.push(label);
+    }
+  }
+
+  // Nearby Places
+  const nearbyPlaces: string[] = Array.isArray((property as any).nearbyPlaces)
+    ? (property as any).nearbyPlaces
+    : Array.isArray(listing.nearbyPlaces)
+      ? listing.nearbyPlaces
+      : [];
 
   return (
     <div className="space-y-5 animate-fade-in pb-28">
@@ -251,72 +305,86 @@ export const PgDetailPage: React.FC = () => {
           <span>{property.address || property.locality || property.cityName || property.city || ''}</span>
         </p>
 
-        {/* Directions Link */}
-        <div className="pt-1">
+        {/* Embedded Google Map Preview & Directions */}
+        <div className="pt-2 space-y-2">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 h-44 w-full">
+            <iframe
+              title={`${property.name} location map`}
+              src={mapEmbedUrl}
+              className="h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
           <a
             href={mapUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
           >
-            <span>View on Google Maps</span>
+            <span>Open in Google Maps</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>
 
-      {/* 4. Room Sharing Rent Tiers */}
-      {(singlePrice || doublePrice || triplePrice || fourPrice) ? (
+      {/* 4. Room Sharing Rent Tiers (With/Without Food, With/Without AC) */}
+      {sharingTiers.length > 0 ? (
         <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
               Rent by Sharing Type
             </h3>
-            <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">
-              Food Included
+            <span className="text-[11px] font-semibold text-[#008080] bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">
+              Monthly Rent
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-            {singlePrice ? (
-              <div className="rounded-2xl bg-teal-50/60 p-3 border border-teal-100/60">
-                <span className="text-[11px] font-bold text-primary block">1 Sharing</span>
-                <p className="text-base font-black text-brandText mt-1">
-                  ₹{Number(singlePrice).toLocaleString('en-IN')}
-                </p>
-                <span className="text-[10px] text-brandText-muted block mt-0.5">per month</span>
-              </div>
-            ) : null}
-
-            {doublePrice ? (
-              <div className="rounded-2xl bg-amber-50/60 p-3 border border-amber-100/60">
-                <span className="text-[11px] font-bold text-amber-700 block">2 Sharing</span>
-                <p className="text-base font-black text-brandText mt-1">
-                  ₹{Number(doublePrice).toLocaleString('en-IN')}
-                </p>
-                <span className="text-[10px] text-brandText-muted block mt-0.5">per month</span>
-              </div>
-            ) : null}
-
-            {triplePrice ? (
-              <div className="rounded-2xl bg-gray-50 p-3 border border-gray-100">
-                <span className="text-[11px] font-bold text-brandText block">3 Sharing</span>
-                <p className="text-base font-black text-brandText mt-1">
-                  ₹{Number(triplePrice).toLocaleString('en-IN')}
-                </p>
-                <span className="text-[10px] text-brandText-muted block mt-0.5">per month</span>
-              </div>
-            ) : null}
-
-            {fourPrice ? (
-              <div className="rounded-2xl bg-indigo-50/60 p-3 border border-indigo-100/60">
-                <span className="text-[11px] font-bold text-indigo-700 block">4 Sharing</span>
-                <p className="text-base font-black text-brandText mt-1">
-                  ₹{Number(fourPrice).toLocaleString('en-IN')}
-                </p>
-                <span className="text-[10px] text-brandText-muted block mt-0.5">per month</span>
-              </div>
-            ) : null}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {sharingTiers.map((tier) => {
+              const v = tier.variants || {};
+              const hasBreakdown = Boolean(v.withFood || v.withoutFood || v.withAc || v.withoutAc);
+              return (
+                <div key={tier.key} className={`rounded-2xl p-3.5 border space-y-2 ${tier.tone}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold">{tier.label}</span>
+                    {tier.base && (
+                      <span className="text-sm font-black text-brandText">
+                        ₹{Number(tier.base).toLocaleString('en-IN')}/mo
+                      </span>
+                    )}
+                  </div>
+                  {hasBreakdown && (
+                    <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-black/5 text-[11px]">
+                      {v.withFood ? (
+                        <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
+                          <span className="text-gray-600">With Food</span>
+                          <span className="font-bold text-gray-900">₹{Number(v.withFood).toLocaleString('en-IN')}</span>
+                        </div>
+                      ) : null}
+                      {v.withoutFood ? (
+                        <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
+                          <span className="text-gray-600">Without Food</span>
+                          <span className="font-bold text-gray-900">₹{Number(v.withoutFood).toLocaleString('en-IN')}</span>
+                        </div>
+                      ) : null}
+                      {v.withAc ? (
+                        <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
+                          <span className="text-gray-600">With AC</span>
+                          <span className="font-bold text-gray-900">₹{Number(v.withAc).toLocaleString('en-IN')}</span>
+                        </div>
+                      ) : null}
+                      {v.withoutAc ? (
+                        <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
+                          <span className="text-gray-600">Without AC</span>
+                          <span className="font-bold text-gray-900">₹{Number(v.withoutAc).toLocaleString('en-IN')}</span>
+                        </div>
+                      ) : null}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       ) : null}
@@ -324,17 +392,17 @@ export const PgDetailPage: React.FC = () => {
       {/* 5. Amenities & Facilities */}
       <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
         <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
-          Amenities & Living Perks
+          Amenities & Facilities
         </h3>
 
-        {((property.amenities && property.amenities.length > 0) || (property.facilities && property.facilities.length > 0)) ? (
+        {uniqueAmenities.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5">
-            {[...(property.amenities || []), ...(property.facilities || [])].map((item: any, idx: number) => (
+            {uniqueAmenities.map((label, idx) => (
               <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-brandText">
                 <div className="h-6 w-6 rounded-lg bg-teal-50 flex items-center justify-center text-primary flex-shrink-0">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
-                <span>{typeof item === 'string' ? item : item.name || item}</span>
+                <span>{label}</span>
               </div>
             ))}
           </div>
@@ -343,11 +411,11 @@ export const PgDetailPage: React.FC = () => {
         )}
       </div>
 
-      {/* 6. House Rules */}
-      {(property.houseRules || property.restrictions || property.gateClosingTime) && (
+      {/* 6. PG Guidelines & Restrictions */}
+      {(uniqueRestrictions.length > 0 || property.gateClosingTime) && (
         <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-2.5">
           <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
-            House Rules & Timings
+            PG Guidelines & Restrictions
           </h3>
           <div className="space-y-1.5 text-xs text-brandText-muted">
             {property.gateClosingTime && (
@@ -356,17 +424,29 @@ export const PgDetailPage: React.FC = () => {
                 <span>Curfew: Gate closes at {property.gateClosingTime}</span>
               </div>
             )}
-            {Array.isArray(property.houseRules) ? (
-              property.houseRules.map((rule: string, i: number) => (
-                <p key={i}>• {rule}</p>
-              ))
-            ) : Array.isArray(property.restrictions) ? (
-              property.restrictions.map((rule: string, i: number) => (
-                <p key={i}>• {rule}</p>
-              ))
-            ) : property.houseRules ? (
-              <p>• {property.houseRules}</p>
-            ) : null}
+            {uniqueRestrictions.map((rule, i) => (
+              <p key={i} className="text-gray-700 font-medium">• {rule}</p>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* 7. Nearby Places */}
+      {nearbyPlaces.length > 0 && (
+        <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
+          <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
+            Nearby Places
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {nearbyPlaces.map((place, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-teal-50/60 px-3 py-1.5 text-xs font-semibold text-[#005F5F]"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#008080]" />
+                {typeof place === 'string' ? place : (place as any)?.name || String(place)}
+              </span>
+            ))}
           </div>
         </div>
       )}
