@@ -310,8 +310,21 @@ export const LoginPage: React.FC = () => {
     setIsDarkLogin(next === 'dark');
   };
 
+  const scrollFocusedIntoView = (el: HTMLElement | null) => {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    setTimeout(() => {
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 250);
+  };
+
   return (
-    <div className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col justify-between overflow-x-hidden overflow-y-auto font-poppins select-none" style={{ paddingTop: 'max(0.5rem, env(safe-area-inset-top))' }}>
+    <div
+      className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col overflow-x-hidden overflow-y-auto font-poppins select-none"
+      style={{
+        paddingTop: 'max(0.5rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
+      }}
+    >
       {/* Top 320dp Soft Gradient */}
       <div className="absolute top-0 inset-x-0 h-[320px] bg-gradient-to-b from-[#E6F3F3] to-[#FFFFFF] dark:from-[#0F766E]/20 dark:to-[#0B1220] pointer-events-none" />
 
@@ -425,6 +438,7 @@ export const LoginPage: React.FC = () => {
                   maxLength={10}
                   placeholder="Enter 10-digit number"
                   value={phone}
+                  onFocus={(e) => scrollFocusedIntoView(e.currentTarget)}
                   onChange={(e) => {
                     const clean = e.target.value.replace(/\D/g, '').slice(0, 10);
                     setPhone(clean);
@@ -504,6 +518,7 @@ export const LoginPage: React.FC = () => {
                     inputMode="numeric"
                     maxLength={1}
                     value={digit}
+                    onFocus={(e) => scrollFocusedIntoView(e.currentTarget)}
                     onChange={(e) => handleOtpChange(index, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                     onPaste={handleOtpPaste}
