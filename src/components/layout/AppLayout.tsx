@@ -263,7 +263,7 @@ export const AppLayout: React.FC = () => {
         <div className="flex-1 min-w-0 flex flex-col min-h-dvh bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9]">
           {showAppBar && (
             <header
-              className={`sticky top-0 z-20 items-center gap-2 border-b border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] px-3 pt-safe min-h-[56px] transition-shadow ${
+              className={`sticky top-0 z-30 items-center gap-2 border-b border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] px-3 pt-safe min-h-[56px] transition-shadow ${
                 isScrolled ? 'shadow-sm dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)]' : ''
               } ${isHome ? 'flex lg:hidden' : 'flex'}`}
             >

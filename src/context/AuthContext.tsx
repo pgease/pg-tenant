@@ -1,6 +1,12 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { authService, type TenancyDetailsResponse } from '../services/authService';
-import { handleUnauthorizedRedirect, hydrateTenantAuthFromNative, initTenantAuthLifecycle } from '../services/apiClient';
+import {
+  clearTenantAuth,
+  handleUnauthorizedRedirect,
+  hydrateTenantAuthFromNative,
+  initTenantAuthLifecycle,
+  saveTenantTokens,
+} from '../services/apiClient';
 
 interface AuthState {
   token: string | null;
@@ -12,7 +18,7 @@ interface AuthState {
   isLoading: boolean;
   isCheckingTenancy: boolean;
   login: (accessToken: string, refreshToken: string, tenant: any) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   checkTenancy: () => Promise<boolean>;
 }
 
@@ -32,16 +38,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isCheckingTenancy, setIsCheckingTenancy] = useState<boolean>(false);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
     setToken(null);
     setRefreshToken(null);
     setTenant(null);
     setIsLinkedTenant(false);
     setPropertyDetails(null);
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
-    localStorage.removeItem(TENANT_DATA_KEY);
-    sessionStorage.removeItem('pgease_guest_mode');
+    await clearTenantAuth();
   }, []);
 
   // Check whether the authenticated tenant is currently linked to an active PG
@@ -71,6 +74,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (profileData || tenancyData?.tenant) {
         setTenant(resolvedTenant);
+      } else {
+        setTenant(null);
       }
 
       const isLinked = Boolean(tenancyData && tenancyData.isAddedToProperty);
@@ -128,13 +133,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, [checkTenancy, logout]);
 
   const login = async (accessToken: string, newRefreshToken: string, tenantData: any) => {
+    localStorage.removeItem(TENANT_DATA_KEY);
+    setIsLinkedTenant(false);
+    setPropertyDetails(null);
     setToken(accessToken);
     setRefreshToken(newRefreshToken);
-    setTenant(tenantData);
-    localStorage.setItem(TOKEN_KEY, accessToken);
-    localStorage.setItem(REFRESH_TOKEN_KEY, newRefreshToken);
+    setTenant(tenantData || null);
+    saveTenantTokens(accessToken, newRefreshToken);
 
-    // Immediately resolve active stay link
+    // Immediately resolve active stay link for the newly logged-in user
     await checkTenancy();
   };
 

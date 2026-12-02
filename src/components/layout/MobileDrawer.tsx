@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   X,
@@ -146,8 +147,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
     { to: '/saved', label: 'Saved Properties', icon: Bookmark },
   ];
 
-  return (
-    <div className="fixed inset-0 z-50 animate-fade-in">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] animate-fade-in">
       {/* Dark Overlay */}
       <button
         type="button"
@@ -435,6 +436,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
           navigate('/login', { replace: true });
         }}
       />
-    </div>
+    </div>,
+    document.body
   );
 };

@@ -78,21 +78,29 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = [];
 };
 
-/**
- * Wipe auth tokens/data and redirect to /login ONLY when session is truly ended/revoked or on manual logout.
- */
-export const handleUnauthorizedRedirect = () => {
+export async function clearTenantAuth(): Promise<void> {
+  if (typeof window === 'undefined') return;
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(REFRESH_KEY);
   localStorage.removeItem(TENANT_DATA_KEY);
   sessionStorage.removeItem('pgease_guest_mode');
+  delete apiClient.defaults.headers.common.Authorization;
 
   const prefs = getNativePrefs();
   if (prefs) {
-    void prefs.remove({ key: TOKEN_KEY });
-    void prefs.remove({ key: REFRESH_KEY });
-    void prefs.remove({ key: TENANT_DATA_KEY });
+    await Promise.all([
+      prefs.remove({ key: TOKEN_KEY }).catch(() => {}),
+      prefs.remove({ key: REFRESH_KEY }).catch(() => {}),
+      prefs.remove({ key: TENANT_DATA_KEY }).catch(() => {}),
+    ]);
   }
+}
+
+/**
+ * Wipe auth tokens/data and redirect to /login ONLY when session is truly ended/revoked or on manual logout.
+ */
+export const handleUnauthorizedRedirect = () => {
+  void clearTenantAuth();
 
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('pgease:unauthorized'));

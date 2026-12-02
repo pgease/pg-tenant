@@ -313,7 +313,7 @@ export const LoginPage: React.FC = () => {
   const scrollFocusedIntoView = (el: HTMLElement | null) => {
     if (!el || typeof el.scrollIntoView !== 'function') return;
     setTimeout(() => {
-      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }, 250);
   };
 
