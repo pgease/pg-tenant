@@ -90,6 +90,11 @@ export const ProfilePage: React.FC = () => {
     propertyDetails?.tenant?.profilePhotoUrl ||
     propertyDetails?.tenant?.photoUrl ||
     '';
+
+  useEffect(() => {
+    setImgError(false);
+  }, [rawPhoto]);
+
   const tenantPhoto = !imgError && typeof rawPhoto === 'string' && rawPhoto.trim() ? rawPhoto.trim() : '';
 
   const handlePhotoSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -193,7 +198,7 @@ export const ProfilePage: React.FC = () => {
     ? `Room ${propertyDetails.room.roomNumber}`
     : isLinkedTenant
     ? 'Allocated Room'
-    : 'Not linked to a PG';
+    : 'Not linked to any PG';
   const pgName = isLinkedTenant ? propertyDetails?.property?.name || 'PG Ease Stay' : 'Explore verified PGs';
 
   return (
@@ -221,7 +226,6 @@ export const ProfilePage: React.FC = () => {
                   src={tenantPhoto}
                   alt={tenantName}
                   className="h-full w-full object-cover"
-                  crossOrigin="anonymous"
                   onError={() => setImgError(true)}
                 />
               ) : isAuthenticated ? (

@@ -61,10 +61,17 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
     tenant?.imageUrl ||
     tenant?.selfieUrl ||
     tenant?.avatarUrl ||
+    tenant?.kycInfo?.selfieUrl ||
     tenant?.kycInfo?.photoUrl ||
+    tenant?.kycInfo?.verifiedDetails?.photo ||
     propertyDetails?.tenant?.profilePhotoUrl ||
     propertyDetails?.tenant?.photoUrl ||
     '';
+
+  useEffect(() => {
+    setImgError(false);
+  }, [rawPhoto]);
+
   const tenantPhoto = !imgError && typeof rawPhoto === 'string' && rawPhoto.trim() ? rawPhoto.trim() : '';
 
   const initials = (tenant?.name || 'GT')
@@ -80,7 +87,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
     ? `Room ${propertyDetails.room.roomNumber}`
     : isLinkedTenant
     ? 'Allocated'
-    : 'Not linked to a PG';
+    : 'Not linked to any PG';
   const pgName = isLinkedTenant ? propertyDetails?.property?.name || 'PG Ease Stay' : 'Explore verified PGs';
 
   // Authenticated Menu Groups
@@ -182,7 +189,6 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                   src={tenantPhoto}
                   alt={tenantName}
                   className="h-full w-full object-cover"
-                  crossOrigin="anonymous"
                   onError={() => setImgError(true)}
                 />
               ) : (

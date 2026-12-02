@@ -427,8 +427,8 @@ export const LoginPage: React.FC = () => {
               className="space-y-4"
             >
               {/* Phone Input Box: height 52, radius 12, border #D1D5DB, fill #F9FAFB, divider after +91 */}
-              <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] px-3 shadow-xs focus-within:border-[#008080] focus-within:bg-white transition-all">
-                <div className="flex items-center gap-1 text-sm font-semibold text-gray-800 pr-2.5 border-r border-[#D1D5DB] flex-shrink-0 select-none">
+              <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 shadow-xs focus-within:border-[#008080] focus-within:bg-white transition-all">
+                <div className="flex items-center text-sm font-semibold text-gray-800 pr-2 border-r border-[#D1D5DB] flex-shrink-0 select-none">
                   <span>+91</span>
                 </div>
 
@@ -444,7 +444,7 @@ export const LoginPage: React.FC = () => {
                     setPhone(clean);
                     if (error) setError(null);
                   }}
-                  className="w-full bg-transparent pl-3 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none tracking-wide"
+                  className="w-full bg-transparent pl-2 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none"
                 />
               </div>
 
