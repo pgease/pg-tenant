@@ -20,7 +20,7 @@
       "destination": "https://am4eey3lmk.execute-api.ap-south-1.amazonaws.com/api/:path*"
     },
     {
-      "source": "/((?!\\.well-known/).*)",
+      "source": "/((?!\\.well-known/|wa/).*)",
       "destination": "/index.html"
     }
   ]
