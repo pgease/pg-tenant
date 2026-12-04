@@ -393,4 +393,9 @@ export const tenantService = {
     const { data } = await apiClient.get(`/tenants/payments/${encodeURIComponent(paymentId)}/receipt`);
     return data;
   },
+
+  async getNotificationsUnreadCount(): Promise<number> {
+    const { data } = await apiClient.get('/tenants/notifications/unread-count');
+    return Number(data?.unreadCount ?? data?.count ?? data?.data?.unreadCount ?? 0);
+  },
 };

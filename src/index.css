@@ -113,6 +113,10 @@
   }
 }
 
+.keyboard-open .ts-bottom-nav {
+  display: none !important;
+}
+
 /* Global fallback for no-scrollbar */
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;

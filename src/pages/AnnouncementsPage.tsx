@@ -7,7 +7,7 @@ import {
   Info,
   Megaphone,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { SwipeTabs } from '../components/common/SwipeTabs';
 import { tenantService } from '../services/tenantService';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
@@ -27,6 +27,7 @@ export interface NoticeItem {
 
 export const AnnouncementsPage: React.FC = () => {
   const navigate = useNavigate();
+  const { noticeId } = useParams<{ noticeId?: string }>();
   const { isAuthenticated, propertyDetails } = useAuth();
 
   const [notices, setNotices] = useState<NoticeItem[]>([]);
@@ -53,6 +54,15 @@ export const AnnouncementsPage: React.FC = () => {
       setLoading(false);
     }
   }, [isAuthenticated, retryKey]);
+
+  useEffect(() => {
+    if (!loading && noticeId) {
+      const el = document.getElementById(`notice-${noticeId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }, [loading, noticeId]);
 
   const filtered = notices.filter((n) => {
     if (filter === 'urgent') return n.priority === 'urgent' || n.priority === 'high';
@@ -130,11 +140,15 @@ export const AnnouncementsPage: React.FC = () => {
                 })
               : 'Recent';
 
+            const isHighlighted = Boolean(noticeId && item.id === noticeId);
             return (
               <div
                 key={item.id}
+                id={`notice-${item.id}`}
                 className={`rounded-2xl border p-4.5 transition-all space-y-2 shadow-xs ${
-                  isUrgent
+                  isHighlighted
+                    ? 'border-[#008080] ring-2 ring-[#008080]/30 bg-[#E6F7F7] text-brandText'
+                    : isUrgent
                     ? 'border-[#008080]/30 bg-[#E6F3F3] text-brandText'
                     : 'border-gray-100 bg-white text-gray-700'
                 }`}

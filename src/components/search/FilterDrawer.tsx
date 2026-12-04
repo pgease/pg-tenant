@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, SlidersHorizontal, Check, RotateCcw } from 'lucide-react';
+import { SlidersHorizontal, Check, RotateCcw } from 'lucide-react';
+import { FilterSheet } from '../shared/UiKit';
 import type { SearchFilters } from '../../services/searchService';
 
 interface FilterDrawerProps {
@@ -77,29 +78,38 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="flex flex-col w-full max-w-md max-h-[90dvh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
-              <SlidersHorizontal className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brandText">Search Filters</h2>
-              <p className="text-[11px] text-brandText-muted">Refine your PG search</p>
-            </div>
-          </div>
+    <FilterSheet
+      open={isOpen}
+      onClose={onClose}
+      title="Search Filters"
+      subtitle="Refine your PG search"
+      icon={
+        <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
+          <SlidersHorizontal className="h-4 w-4" />
+        </div>
+      }
+      footer={
+        <div className="flex items-center gap-3">
           <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText tap-target"
+            type="button"
+            onClick={handleReset}
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-3 text-xs font-bold text-brandText hover:bg-gray-50 active:scale-95 tap-target"
           >
-            <X className="h-4 w-4" />
+            <RotateCcw className="h-3.5 w-3.5" />
+            Reset
+          </button>
+
+          <button
+            type="button"
+            onClick={handleApply}
+            className="flex-1 rounded-xl bg-primary py-3.5 text-xs font-bold text-white shadow-md shadow-primary/25 hover:bg-primary-dark active:scale-[0.98] tap-target"
+          >
+            Apply Filters
           </button>
         </div>
-
-        {/* Filters Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+      }
+    >
+      <div className="space-y-5">
           {/* 1. Gender Allowed */}
           <div>
             <label className="block text-xs font-bold text-brandText uppercase tracking-wider mb-2">
@@ -207,28 +217,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
               })}
             </div>
           </div>
-        </div>
-
-        {/* Footer Actions */}
-        <div className="flex items-center gap-3 border-t border-gray-100 p-4 bg-white">
-          <button
-            type="button"
-            onClick={handleReset}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-3 text-xs font-bold text-brandText hover:bg-gray-50 active:scale-95 tap-target"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset
-          </button>
-
-          <button
-            type="button"
-            onClick={handleApply}
-            className="flex-1 rounded-xl bg-primary py-3.5 text-xs font-bold text-white shadow-md shadow-primary/25 hover:bg-primary-dark active:scale-[0.98] tap-target"
-          >
-            Apply Filters
-          </button>
-        </div>
       </div>
-    </div>
+    </FilterSheet>
   );
 };

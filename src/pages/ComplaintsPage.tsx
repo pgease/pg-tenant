@@ -16,6 +16,7 @@ import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
 import { useAuth } from '../context/AuthContext';
 import { toast, toastError } from '../components/ui/use-toast';
+import { Chip, ChipGroup } from '../components/shared/UiKit';
 
 const CATEGORIES = [
   'All',
@@ -295,22 +296,11 @@ export const ComplaintsPage: React.FC = () => {
         /* Complaints Feed */
         <div className="space-y-3">
           {/* Category Filter Chips */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`flex-shrink-0 rounded-full px-3 py-1 text-xs font-bold transition-all tap-target ${
-                  selectedCategory === cat
-                    ? 'bg-primary text-white shadow-sm'
-                    : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <ChipGroup
+            items={CATEGORIES.map((cat) => ({ id: cat, label: cat }))}
+            value={selectedCategory}
+            onChange={(cat) => setSelectedCategory(cat)}
+          />
 
           {loading ? (
             <div className="space-y-2">
@@ -359,21 +349,22 @@ export const ComplaintsPage: React.FC = () => {
                       <h4 className="text-xs font-bold text-brandText mt-1">{item.subject}</h4>
                     </div>
 
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    <Chip
+                      label={
                         item.status === 'resolved' || item.status === 'closed'
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'Resolved'
                           : item.status === 'in_progress'
-                          ? 'bg-blue-50 text-blue-700'
-                          : 'bg-amber-50 text-amber-700'
-                      }`}
-                    >
-                      {item.status === 'resolved' || item.status === 'closed'
-                        ? 'Resolved'
-                        : item.status === 'in_progress'
-                        ? 'In Progress'
-                        : 'Pending'}
-                    </span>
+                          ? 'In Progress'
+                          : 'Pending'
+                      }
+                      tone={
+                        item.status === 'resolved' || item.status === 'closed'
+                          ? 'success'
+                          : item.status === 'in_progress'
+                          ? 'info'
+                          : 'warning'
+                      }
+                    />
                   </div>
 
                   <p className="text-xs text-gray-600 leading-relaxed">{item.description}</p>

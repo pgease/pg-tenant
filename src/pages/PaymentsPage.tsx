@@ -11,7 +11,7 @@ import {
   FileText,
   Check,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { tenantService, type RentCollectionDetails, type OtherDueItem } from '../services/tenantService';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
@@ -22,6 +22,7 @@ type CategoryTab = 'all' | 'rent' | 'deposit' | 'utilities' | 'other';
 
 export const PaymentsPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { isAuthenticated, isLinkedTenant, propertyDetails, checkTenancy, isCheckingTenancy } = useAuth();
 
   const [dues, setDues] = useState<RentCollectionDetails | null>(null);
@@ -63,6 +64,15 @@ export const PaymentsPage: React.FC = () => {
   useEffect(() => {
     loadPaymentData();
   }, [isAuthenticated, isLinkedTenant]);
+
+  useEffect(() => {
+    const dueParam = searchParams.get('due');
+    if (dueParam && !loading && dues) {
+      setModalInitialItem('rent');
+      setModalPreselectedDueId(dueParam);
+      setShowPayModal(true);
+    }
+  }, [searchParams, loading, dues]);
 
   // Standard Monthly Rent
   const monthlyRent = Number(

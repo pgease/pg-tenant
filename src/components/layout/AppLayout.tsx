@@ -49,20 +49,40 @@ export const AppLayout: React.FC = () => {
       const y = window.scrollY || mainRef.current?.scrollTop || 0;
       setIsScrolled(y > 6);
     };
+    const onViewportResize = () => {
+      const vv = window.visualViewport;
+      const kbOpen = vv ? vv.height < window.innerHeight * 0.82 : false;
+      document.body.classList.toggle('keyboard-open', kbOpen);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.visualViewport?.addEventListener('resize', onViewportResize);
     return () => {
       unsubTheme();
       window.removeEventListener('scroll', onScroll);
+      window.visualViewport?.removeEventListener('resize', onViewportResize);
+      document.body.classList.remove('keyboard-open');
     };
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
+    const refreshUnread = () => {
+      if (!isAuthenticated) {
+        setHasUnread(false);
+        return;
+      }
       tenantService
-        .getNotices()
-        .then((data) => setHasUnread(Array.isArray(data) && data.length > 0))
-        .catch(() => setHasUnread(false));
-    }
+        .getNotificationsUnreadCount()
+        .then((count) => setHasUnread(count > 0))
+        .catch(() => {
+          tenantService
+            .getNotices()
+            .then((data) => setHasUnread(Array.isArray(data) && data.length > 0))
+            .catch(() => setHasUnread(false));
+        });
+    };
+    refreshUnread();
+    window.addEventListener('pgease:notifications-updated', refreshUnread);
+    return () => window.removeEventListener('pgease:notifications-updated', refreshUnread);
   }, [isAuthenticated, location.pathname]);
 
   useEffect(() => {

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.pgease.tenant",
+      "sha256_cert_fingerprints": [
+        "C5:3B:31:AE:EE:B6:47:98:6D:F0:53:06:A0:0E:FF:7A:5E:2D:9D:C6:92:2D:EC:81:FE:53:1F:48:CD:EA:23:9A"
+      ]
+    }
+  }
+]

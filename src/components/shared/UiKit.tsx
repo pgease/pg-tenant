@@ -1,0 +1,206 @@
+import React, { useEffect, useState } from "react";
+import { X } from "lucide-react";
+
+export type ChipTone = "teal" | "success" | "warning" | "error" | "info" | "neutral";
+
+const TONE_MAP: Record<ChipTone, string> = {
+  teal: "bg-[#E6F7F7] text-[#005F5F] border-[#99D5D5]",
+  success: "bg-emerald-50 text-emerald-800 border-emerald-200",
+  warning: "bg-amber-50 text-amber-800 border-amber-200",
+  error: "bg-rose-50 text-rose-800 border-rose-200",
+  info: "bg-sky-50 text-sky-800 border-sky-200",
+  neutral: "bg-slate-100 text-slate-700 border-slate-200",
+};
+
+export function Chip({
+  label,
+  tone = "neutral",
+  icon,
+  onClick,
+  active,
+  className = "",
+}: {
+  label: string;
+  tone?: ChipTone;
+  icon?: React.ReactNode;
+  onClick?: () => void;
+  active?: boolean;
+  className?: string;
+}) {
+  const activeStyle = active
+    ? "bg-[#008080] text-white border-[#008080] shadow-xs"
+    : TONE_MAP[tone];
+  const Comp = onClick ? "button" : "span";
+  return (
+    <Comp
+      {...(onClick ? { type: "button" as const, onClick } : {})}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${activeStyle} ${
+        onClick ? "cursor-pointer active:scale-95" : ""
+      } ${className}`}
+    >
+      {icon}
+      <span>{label}</span>
+    </Comp>
+  );
+}
+
+export function ChipGroup<T extends string>({
+  items,
+  value,
+  onChange,
+  className = "",
+}: {
+  items: Array<{ id: T; label: string; badge?: number }>;
+  value: T;
+  onChange: (id: T) => void;
+  className?: string;
+}) {
+  return (
+    <div className={`flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 ${className}`}>
+      {items.map((item) => {
+        const isActive = item.id === value;
+        return (
+          <Chip
+            key={item.id}
+            active={isActive}
+            label={item.badge !== undefined ? `${item.label} (${item.badge})` : item.label}
+            onClick={() => onChange(item.id)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export function Tabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+  className = "",
+}: {
+  tabs: Array<{ id: T; label: string; badge?: number }>;
+  value: T;
+  onChange: (id: T) => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="tablist"
+      className={`grid grid-flow-col auto-cols-fr gap-1 rounded-2xl border border-slate-200 bg-white p-1 ${className}`}
+    >
+      {tabs.map((tab) => {
+        const active = tab.id === value;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => onChange(tab.id)}
+            className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
+              active
+                ? "bg-[#008080] text-white shadow-xs"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            <span className="truncate">{tab.label}</span>
+            {tab.badge !== undefined && tab.badge > 0 && (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                  active ? "bg-white/20 text-white" : "bg-[#E6F7F7] text-[#005F5F]"
+                }`}
+              >
+                {tab.badge > 99 ? "99+" : tab.badge}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Keyboard-aware FilterSheet using visualViewport so results & controls stay visible above keyboard.
+ */
+export function FilterSheet({
+  open,
+  onClose,
+  title = "Filters",
+  subtitle,
+  icon,
+  footer,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const [maxH, setMaxH] = useState<string>("88dvh");
+
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const update = () => {
+      const vv = window.visualViewport;
+      const h = vv ? vv.height : window.innerHeight;
+      setMaxH(`${Math.max(260, Math.floor(h - 20))}px`);
+      const kbOpen = vv ? vv.height < window.innerHeight * 0.82 : false;
+      document.body.classList.toggle("keyboard-open", kbOpen);
+    };
+    update();
+    window.visualViewport?.addEventListener("resize", update);
+    window.addEventListener("resize", update);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove("keyboard-open");
+      window.visualViewport?.removeEventListener("resize", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [open]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 animate-fade-in"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{ maxHeight: maxH }}
+        className="flex flex-col w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe"
+      >
+        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            {icon}
+            <div className="min-w-0">
+              <h2 className="text-base font-bold text-gray-900 truncate">{title}</h2>
+              {subtitle && <p className="text-[11px] text-gray-500 truncate">{subtitle}</p>}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-800 shrink-0"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">{children}</div>
+
+        {footer && (
+          <div className="border-t border-gray-100 bg-white px-5 py-3 shrink-0">{footer}</div>
+        )}
+      </div>
+    </div>
+  );
+}

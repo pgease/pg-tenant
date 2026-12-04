@@ -25,6 +25,7 @@ import { AnnouncementsPage } from './pages/AnnouncementsPage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { WhatsAppRedirectPage } from './pages/WhatsAppRedirectPage';
+import { PayLinkPage } from './pages/PayLinkPage';
 import { useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
 import { TenantOfflineBanner } from './components/common/MascotEmptyState';
@@ -105,9 +106,22 @@ function TenantBackManager() {
     (window as any).__pgeaseHandleBack = handleBack;
     const capApp = (window as any).Capacitor?.Plugins?.App;
     const listener = capApp?.addListener?.('backButton', () => handleBack());
+    const urlListener = capApp?.addListener?.('appUrlOpen', (event: { url?: string }) => {
+      if (!event?.url) return;
+      try {
+        const parsed = new URL(event.url);
+        const target = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+        if (target && target !== '/') {
+          navigate(target);
+        }
+      } catch {
+        // Ignore malformed deep link URL
+      }
+    });
     return () => {
       delete (window as any).__pgeaseHandleBack;
       void listener?.then?.((h: { remove: () => void }) => h.remove());
+      void urlListener?.then?.((h: { remove: () => void }) => h.remove());
     };
   }, [location.pathname, navigate]);
 
@@ -182,7 +196,7 @@ function App() {
             <Route path="wa/*" element={<WhatsAppRedirectPage />} />
             <Route path="kyc" element={<Navigate to="/documents" replace />} />
             <Route path="pay" element={<Navigate to="/payments" replace />} />
-            <Route path="pay/:token" element={<RequireAuth><PaymentsPage /></RequireAuth>} />
+            <Route path="pay/:token" element={<PayLinkPage />} />
             <Route path="checkout" element={<Navigate to="/payments/history" replace />} />
             <Route path="check-guest-details" element={<Navigate to="/guests" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
