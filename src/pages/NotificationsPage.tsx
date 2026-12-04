@@ -234,9 +234,14 @@ export const NotificationsPage: React.FC = () => {
                       key={item.id}
                       onClick={() => {
                         if (!item.read) void markOneAsRead(item.id);
+                        if (String(item.type || '').toLowerCase() === 'complaint' || /complaint/i.test(item.title || '')) {
+                          navigate('/complaints');
+                        }
                       }}
                       className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors cursor-pointer ${
-                        item.read ? 'bg-white hover:bg-slate-50/50' : 'bg-[#E6F3F3]/40 hover:bg-[#E6F3F3]/60'
+                        item.read
+                          ? 'bg-white dark:bg-[#111827] hover:bg-slate-50/50 dark:hover:bg-[#1E293B]'
+                          : 'bg-[#E6F3F3]/40 dark:bg-teal-950/30 hover:bg-[#E6F3F3]/60 dark:hover:bg-teal-950/50'
                       }`}
                     >
                       <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -253,19 +258,19 @@ export const NotificationsPage: React.FC = () => {
                           <div className="flex items-center gap-2">
                             <h4
                               className={`text-xs sm:text-sm truncate ${
-                                item.read ? 'font-semibold text-gray-800' : 'font-bold text-gray-900'
+                                item.read ? 'font-semibold text-gray-800 dark:text-[#E2E8F0]' : 'font-bold text-gray-900 dark:text-[#F1F5F9]'
                               }`}
                             >
                               {item.title}
                             </h4>
                             {!item.read && (
-                              <span className="h-2 w-2 rounded-full bg-[#008080] shrink-0" />
+                              <span className="h-2 w-2 rounded-full bg-[#008080] dark:bg-teal-400 shrink-0" />
                             )}
                           </div>
-                          <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                          <p className="text-xs text-gray-600 dark:text-[#CBD5E1] mt-0.5 leading-relaxed">
                             {item.message}
                           </p>
-                          <span className="text-[10px] text-gray-400 mt-1 block">
+                          <span className="text-[10px] text-gray-400 dark:text-[#94A3B8] mt-1 block">
                             {formatRelativeTime(item.createdAt)}
                           </span>
                         </div>

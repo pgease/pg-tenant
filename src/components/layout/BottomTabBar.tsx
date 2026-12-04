@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Building2, LayoutGrid, Menu, Search } from 'lucide-react';
 
 const FIGMA_TABS = [
@@ -19,6 +19,9 @@ function triggerLightHaptic() {
 }
 
 export const BottomTabBar: React.FC = () => {
+  const location = useLocation();
+  if (location.pathname.startsWith('/pg/')) return null;
+
   return (
     <nav
       aria-label="Bottom Navigation"

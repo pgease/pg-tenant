@@ -26,6 +26,8 @@ import { DocumentsPage } from './pages/DocumentsPage';
 import { NotificationsPage } from './pages/NotificationsPage';
 import { WhatsAppRedirectPage } from './pages/WhatsAppRedirectPage';
 import { PayLinkPage } from './pages/PayLinkPage';
+import { RoomDetailsPage } from './pages/RoomDetailsPage';
+import { RoommatesPage } from './pages/RoommatesPage';
 import { useAuth } from './context/AuthContext';
 import { Loader2 } from 'lucide-react';
 import { TenantOfflineBanner } from './components/common/MascotEmptyState';
@@ -191,6 +193,8 @@ function App() {
             <Route path="notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
             <Route path="saved" element={<RequireAuth><SavedPage /></RequireAuth>} />
             <Route path="my-pg" element={<MyPgPage />} />
+            <Route path="room-details" element={<RequireAuth><RoomDetailsPage /></RequireAuth>} />
+            <Route path="roommates" element={<RequireAuth><RoommatesPage /></RequireAuth>} />
             <Route path="menu" element={<ProfilePage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="pg/:idOrSlug" element={<PgDetailPage />} />

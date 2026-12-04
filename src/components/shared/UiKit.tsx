@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export type ChipTone = "teal" | "success" | "warning" | "error" | "info" | "neutral";
 
 const TONE_MAP: Record<ChipTone, string> = {
-  teal: "bg-[#E6F7F7] text-[#005F5F] border-[#99D5D5]",
-  success: "bg-emerald-50 text-emerald-800 border-emerald-200",
-  warning: "bg-amber-50 text-amber-800 border-amber-200",
-  error: "bg-rose-50 text-rose-800 border-rose-200",
-  info: "bg-sky-50 text-sky-800 border-sky-200",
-  neutral: "bg-slate-100 text-slate-700 border-slate-200",
+  teal: "bg-[#E6F7F7] text-[#005F5F] border-[#99D5D5] dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800/70",
+  success: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70",
+  warning: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70",
+  error: "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70",
+  info: "bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800/70",
+  neutral: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
 };
 
 export function Chip({
@@ -140,56 +141,64 @@ export function FilterSheet({
   footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const [maxH, setMaxH] = useState<string>("88dvh");
+  const [maxH, setMaxH] = useState<string>("85dvh");
+  const [keyboardInset, setKeyboardInset] = useState<number>(0);
 
   useEffect(() => {
     if (!open || typeof window === "undefined") return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.classList.add("sheet-open");
 
     const update = () => {
       const vv = window.visualViewport;
       const h = vv ? vv.height : window.innerHeight;
-      setMaxH(`${Math.max(260, Math.floor(h - 20))}px`);
-      const kbOpen = vv ? vv.height < window.innerHeight * 0.82 : false;
+      const inset = vv ? Math.max(0, Math.round(window.innerHeight - (vv.height + vv.offsetTop))) : 0;
+      setMaxH(`${Math.max(240, Math.floor(h - 20))}px`);
+      setKeyboardInset(inset);
+      const kbOpen = inset > 80 || (vv ? vv.height < window.innerHeight * 0.82 : false);
       document.body.classList.toggle("keyboard-open", kbOpen);
     };
     update();
     window.visualViewport?.addEventListener("resize", update);
+    window.visualViewport?.addEventListener("scroll", update);
     window.addEventListener("resize", update);
     return () => {
       document.body.style.overflow = prevOverflow;
+      document.body.classList.remove("sheet-open");
       document.body.classList.remove("keyboard-open");
       window.visualViewport?.removeEventListener("resize", update);
+      window.visualViewport?.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 animate-fade-in"
+      style={{ bottom: `${keyboardInset}px` }}
+      className="fixed inset-x-0 top-0 z-[130] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 animate-fade-in"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
         style={{ maxHeight: maxH }}
-        className="flex flex-col w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe"
+        className="flex flex-col w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#111827] text-gray-900 dark:text-[#F1F5F9] shadow-2xl overflow-hidden pb-safe"
       >
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 shrink-0">
+        <div className="flex items-center justify-between border-b border-gray-100 dark:border-[#273244] px-5 py-4 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             {icon}
             <div className="min-w-0">
-              <h2 className="text-base font-bold text-gray-900 truncate">{title}</h2>
-              {subtitle && <p className="text-[11px] text-gray-500 truncate">{subtitle}</p>}
+              <h2 className="text-base font-bold text-gray-900 dark:text-[#F1F5F9] truncate">{title}</h2>
+              {subtitle && <p className="text-[11px] text-gray-500 dark:text-[#94A3B8] truncate">{subtitle}</p>}
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-800 shrink-0"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1E293B] text-gray-500 dark:text-[#CBD5E1] hover:text-gray-800 shrink-0"
           >
             <X className="h-4 w-4" />
           </button>
@@ -198,9 +207,10 @@ export function FilterSheet({
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">{children}</div>
 
         {footer && (
-          <div className="border-t border-gray-100 bg-white px-5 py-3 shrink-0">{footer}</div>
+          <div className="border-t border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] px-5 py-3 shrink-0">{footer}</div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

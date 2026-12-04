@@ -533,12 +533,12 @@ export const GuestsPage: React.FC = () => {
             const isRejected = st === 'rejected';
 
             const badgeConfig = isApproved
-              ? { label: 'Approved', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+              ? { label: 'Approved', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70' }
               : isPending
-              ? { label: 'Under Review', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' }
+              ? { label: 'Under Review', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70' }
               : isRejected
-              ? { label: 'Rejected', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' }
-              : { label: st, badgeClass: 'bg-gray-100 text-gray-700 border-gray-200' };
+              ? { label: 'Rejected', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70' }
+              : { label: st, badgeClass: 'bg-gray-100 text-gray-700 border-gray-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700' };
 
             const guestItems = Array.isArray(req.guests) && req.guests.length > 0 ? req.guests : [];
             const primaryName = req.guestName || (guestItems[0]?.name) || 'Guest Visitor';
@@ -547,7 +547,7 @@ export const GuestsPage: React.FC = () => {
             return (
               <div
                 key={req.id}
-                className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3 transition-all hover:border-teal-100"
+                className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-sm space-y-3 transition-all hover:border-teal-100 dark:hover:border-teal-800"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
@@ -610,21 +610,21 @@ export const GuestsPage: React.FC = () => {
                 </div>
 
                 {/* Visit Timeline Info */}
-                <div className="rounded-xl border border-gray-100 bg-gray-50/70 p-2.5 text-xs text-gray-700 flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/70 dark:bg-[#1E293B] p-2.5 text-xs text-gray-700 dark:text-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="h-3.5 w-3.5 text-primary" />
+                    <Calendar className="h-3.5 w-3.5 text-primary dark:text-teal-300" />
                     <span>Arrival: <strong>{formatDDMMYYYY(req.expectedArrival)}</strong></span>
                   </div>
                   {req.expectedDeparture && (
-                    <div className="text-[11px] text-gray-500">
-                      Departure: <strong>{formatDDMMYYYY(req.expectedDeparture)}</strong>
+                    <div className="text-[11px] text-gray-500 dark:text-[#94A3B8]">
+                      Departure: <strong className="dark:text-[#F1F5F9]">{formatDDMMYYYY(req.expectedDeparture)}</strong>
                     </div>
                   )}
                 </div>
 
                 {/* Owner remarks if rejected or commented */}
                 {req.ownerRemarks && (
-                  <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-2.5 text-xs text-amber-900">
+                  <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/50 p-2.5 text-xs text-amber-900 dark:text-amber-200">
                     <span className="font-bold">Manager Remarks: </span>
                     <span>{req.ownerRemarks}</span>
                   </div>

@@ -236,7 +236,6 @@ export const ComplaintsPage: React.FC = () => {
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
                 <option value="high">High</option>
-                <option value="urgent">Urgent</option>
               </select>
             </div>
 
@@ -332,21 +331,21 @@ export const ComplaintsPage: React.FC = () => {
               {filtered.map((item) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-2"
+                  className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-sm space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-600">
+                        <span className="rounded-md bg-gray-100 dark:bg-[#1E293B] px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:text-[#CBD5E1]">
                           {item.category || 'General'}
                         </span>
                         {item.ticketNumber && (
-                          <span className="text-[10px] font-semibold text-gray-400">
+                          <span className="text-[10px] font-semibold text-gray-400 dark:text-[#94A3B8]">
                             #{item.ticketNumber}
                           </span>
                         )}
                       </div>
-                      <h4 className="text-xs font-bold text-brandText mt-1">{item.subject}</h4>
+                      <h4 className="text-xs font-bold text-brandText dark:text-[#F1F5F9] mt-1">{item.subject}</h4>
                     </div>
 
                     <Chip
@@ -367,7 +366,28 @@ export const ComplaintsPage: React.FC = () => {
                     />
                   </div>
 
-                  <p className="text-xs text-gray-600 leading-relaxed">{item.description}</p>
+                  <p className="text-xs text-gray-600 dark:text-[#CBD5E1] leading-relaxed">{item.description}</p>
+
+                  {/* Status Timeline (Raised -> In Progress -> Resolved) */}
+                  <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-[#94A3B8] pt-1">
+                    <span className="font-semibold text-teal-700 dark:text-teal-300">Raised</span>
+                    <span>→</span>
+                    <span className={item.status === 'in_progress' || item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-sky-700 dark:text-sky-300' : 'opacity-50'}>
+                      In Progress
+                    </span>
+                    <span>→</span>
+                    <span className={item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'opacity-50'}>
+                      Resolved
+                    </span>
+                  </div>
+
+                  {/* Owner Remarks */}
+                  {(item as any).remarks && (
+                    <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/40 px-3 py-2 text-xs text-teal-950 dark:text-teal-200">
+                      <span className="font-bold">Owner: </span>
+                      <span>{(item as any).remarks}</span>
+                    </div>
+                  )}
 
                   {item.photoUrl && (
                     <a
@@ -390,7 +410,9 @@ export const ComplaintsPage: React.FC = () => {
                         year: 'numeric',
                       })}
                     </span>
-                    <span className="uppercase font-bold tracking-wider">{item.priority} Priority</span>
+                    <span className="uppercase font-bold tracking-wider">
+                      {String(item.priority || 'medium').toLowerCase() === 'urgent' ? 'HIGH' : item.priority} Priority
+                    </span>
                   </div>
                 </div>
               ))}

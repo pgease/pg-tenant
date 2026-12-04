@@ -19,26 +19,21 @@ export function syncStatusBarForTheme(resolved: ResolvedTheme): void {
 
   try {
     statusBar.setOverlaysWebView?.({ overlay: false });
-    if (isDark) {
-      statusBar.setBackgroundColor?.({ color: '#111827' });
-      statusBar.setStyle?.({ style: 'DARK' });
-    } else {
-      statusBar.setBackgroundColor?.({ color: '#FFFFFF' });
-      statusBar.setStyle?.({ style: 'LIGHT' });
-    }
+    statusBar.setBackgroundColor?.({ color: '#008080' });
+    statusBar.setStyle?.({ style: 'DARK' });
   } catch (err) {
     console.debug('StatusBar sync notice:', err);
   }
 }
 
-export function setAppStatusBar(isTeal: boolean = false): void {
+export function setAppStatusBar(isTeal: boolean = true): void {
   if (typeof window === 'undefined') return;
   if (isTeal) {
     const statusBar = (window as any).Capacitor?.Plugins?.StatusBar;
     if (!statusBar) return;
     try {
       statusBar.setOverlaysWebView?.({ overlay: false });
-      statusBar.setBackgroundColor?.({ color: '#0F766E' });
+      statusBar.setBackgroundColor?.({ color: '#008080' });
       statusBar.setStyle?.({ style: 'DARK' });
     } catch {
       // ignore

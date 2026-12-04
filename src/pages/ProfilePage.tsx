@@ -315,10 +315,10 @@ export const ProfilePage: React.FC = () => {
               <span className="text-[10px] font-medium text-gray-400">Room / Bed</span>
             </div>
             <div>
-              <span className="block text-xs font-bold text-teal-700 truncate px-1">
+              <span className="block text-xs font-semibold text-teal-700 dark:text-teal-300 truncate px-1">
                 {isLinkedTenant ? 'Active Resident' : 'Registered'}
               </span>
-              <span className="text-[10px] font-medium text-gray-400">Status</span>
+              <span className="text-[10px] font-medium text-gray-400 dark:text-[#94A3B8]">Status</span>
             </div>
           </div>
         )}
@@ -328,23 +328,23 @@ export const ProfilePage: React.FC = () => {
         <>
           {/* T8: Group 1: My Stay */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-gray-400 dark:text-[#94A3B8] uppercase tracking-wider">
           My Stay
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] shadow-sm divide-y divide-gray-100 dark:divide-[#1E293B]">
           {/* Room Details */}
           <button
             type="button"
-            onClick={() => navigate('/my-pg')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
+            onClick={() => navigate('/room-details')}
+            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 dark:hover:bg-[#1E293B] active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
                 <Home className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Room Details</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-brandText dark:text-[#F1F5F9]">Room Details</span>
+                <span className="block text-xs text-gray-500 dark:text-[#94A3B8] truncate">
                   {isLinkedTenant && propertyDetails?.room?.roomNumber
                     ? `Room ${propertyDetails.room.roomNumber}, floor & bed info`
                     : 'View room specifications & allocated bed'}
@@ -357,17 +357,17 @@ export const ProfilePage: React.FC = () => {
           {/* Roommates */}
           <button
             type="button"
-            onClick={() => navigate('/my-pg')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
+            onClick={() => navigate('/roommates')}
+            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 dark:hover:bg-[#1E293B] active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
                 <Users className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Roommates</span>
-                <span className="block text-xs text-gray-500 truncate">
-                  View your co-residents & contact details
+                <span className="block text-sm font-semibold text-brandText dark:text-[#F1F5F9]">Roommates</span>
+                <span className="block text-xs text-gray-500 dark:text-[#94A3B8] truncate">
+                  View your co-residents &amp; bedmates
                 </span>
               </div>
             </div>

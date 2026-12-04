@@ -141,10 +141,10 @@ export const PgDetailPage: React.FC = () => {
   const fourPrice = property.fourSharingPrice || pricing?.fourSharing?.withFood || pricing?.fourSharing?.withoutFood;
 
   const sharingTiers = [
-    { key: 'single', label: '1 Sharing (Single)', base: singlePrice, variants: pricing?.single, tone: 'bg-teal-50/60 border-teal-100/80 text-[#008080]' },
-    { key: 'double', label: '2 Sharing (Double)', base: doublePrice, variants: pricing?.double, tone: 'bg-amber-50/60 border-amber-100/80 text-amber-700' },
-    { key: 'triple', label: '3 Sharing (Triple)', base: triplePrice, variants: pricing?.triple, tone: 'bg-slate-50 border-slate-200/80 text-slate-700' },
-    { key: 'fourSharing', label: '4 Sharing (Four)', base: fourPrice, variants: pricing?.fourSharing, tone: 'bg-indigo-50/60 border-indigo-100/80 text-indigo-700' },
+    { key: 'single', label: '1 Sharing (Single)', base: singlePrice, variants: pricing?.single, tone: 'bg-teal-50/60 border-teal-100/80 text-[#008080] dark:bg-teal-950/40 dark:border-teal-800/60 dark:text-teal-200' },
+    { key: 'double', label: '2 Sharing (Double)', base: doublePrice, variants: pricing?.double, tone: 'bg-amber-50/60 border-amber-100/80 text-amber-700 dark:bg-amber-950/40 dark:border-amber-800/60 dark:text-amber-200' },
+    { key: 'triple', label: '3 Sharing (Triple)', base: triplePrice, variants: pricing?.triple, tone: 'bg-slate-50 border-slate-200/80 text-slate-700 dark:bg-slate-800/80 dark:border-slate-700 dark:text-slate-200' },
+    { key: 'fourSharing', label: '4 Sharing (Four)', base: fourPrice, variants: pricing?.fourSharing, tone: 'bg-indigo-50/60 border-indigo-100/80 text-indigo-700 dark:bg-indigo-950/40 dark:border-indigo-800/60 dark:text-indigo-200' },
   ].filter((t) => Boolean(t.base || t.variants?.withFood || t.variants?.withoutFood || t.variants?.withAc || t.variants?.withoutAc));
 
   // Deduplicated Amenities & Facilities from DB + listing
@@ -153,12 +153,19 @@ export const PgDetailPage: React.FC = () => {
     ...(Array.isArray(property.facilities) ? property.facilities : []),
     ...(Array.isArray(listing.amenities) ? listing.amenities : []),
   ];
+  const normalizeItemKey = (val: string) =>
+    val
+      .toLowerCase()
+      .replace(/24x7|24\/7|surveillance|security|facility|available|free|included/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .trim();
+
   const uniqueAmenities: string[] = [];
   const seenAmenity = new Set<string>();
   for (const item of rawAmenityItems) {
     const label = String(typeof item === 'string' ? item : item?.name || item?.label || '').trim();
     if (!label || /^(test|dummy|asdf|na|n\/a)$/i.test(label)) continue;
-    const key = label.toLowerCase();
+    const key = normalizeItemKey(label) || label.toLowerCase();
     if (!seenAmenity.has(key)) {
       seenAmenity.add(key);
       uniqueAmenities.push(label);
@@ -176,7 +183,7 @@ export const PgDetailPage: React.FC = () => {
   for (const item of rawRestrictions) {
     const label = String(typeof item === 'string' ? item : item?.name || item?.label || '').trim();
     if (!label) continue;
-    const key = label.toLowerCase();
+    const key = normalizeItemKey(label) || label.toLowerCase();
     if (!seenRestriction.has(key)) {
       seenRestriction.add(key);
       uniqueRestrictions.push(label);
@@ -452,32 +459,55 @@ export const PgDetailPage: React.FC = () => {
       )}
 
       {/* 7. Bottom Fixed Contact Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md border-t border-gray-200 bg-white/95 px-4 py-3 pb-safe backdrop-blur-md shadow-2xl flex items-center gap-3">
+      <div className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-md border-t border-gray-200 dark:border-[#273244] bg-white/95 dark:bg-[#0F172A]/95 px-4 py-3 pb-safe backdrop-blur-md shadow-2xl flex flex-col gap-2">
         {ownerPhone ? (
-          <>
+          <div className="flex items-center gap-2.5 w-full">
+            <button
+              type="button"
+              onClick={async () => {
+                await searchService.recordContactClick(property.id, 'inquiry' as any);
+                alert('Inquiry sent! The owner will reach out to you shortly.');
+              }}
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-[#008080] bg-[#E6F7F7] dark:bg-teal-950/60 py-3 text-xs font-bold text-[#005F5F] dark:text-teal-200 shadow-sm active:scale-95 transition-all tap-target"
+            >
+              Send Inquiry
+            </button>
+
             <a
               href={`https://wa.me/91${ownerPhone}?text=Hi,%20I%20am%20interested%20in%20${encodeURIComponent(property.name)}%20via%20PG%20Ease`}
               target="_blank"
               rel="noreferrer"
               onClick={() => searchService.recordContactClick(property.id, 'whatsapp')}
-              className="flex-1 flex items-center justify-center gap-2 rounded-2xl border border-emerald-500 bg-emerald-50 py-3.5 text-xs font-bold text-emerald-800 shadow-sm active:scale-95 transition-all tap-target"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 py-3 text-xs font-bold text-emerald-800 dark:text-emerald-200 shadow-sm active:scale-95 transition-all tap-target"
             >
-              <MessageSquare className="h-4 w-4 text-emerald-600" />
+              <MessageSquare className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
               WhatsApp
             </a>
 
             <a
               href={`tel:+91${ownerPhone}`}
               onClick={() => searchService.recordContactClick(property.id, 'call')}
-              className="flex-1 flex items-center justify-center gap-2 rounded-2xl bg-primary py-3.5 text-xs font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark active:scale-95 transition-all tap-target"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl bg-[#008080] py-3 text-xs font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary-dark active:scale-95 transition-all tap-target"
             >
               <Phone className="h-4 w-4" />
               Call Owner
             </a>
-          </>
+          </div>
         ) : (
-          <div className="w-full text-center text-xs font-semibold text-brandText-muted py-2">
-            Owner contact available after booking inquiry
+          <div className="w-full space-y-1.5">
+            <button
+              type="button"
+              onClick={async () => {
+                await searchService.recordContactClick(property.id, 'inquiry' as any);
+                alert('Inquiry sent! The owner will contact you on your registered number.');
+              }}
+              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3 text-xs font-bold text-white shadow-md active:scale-95 transition-all tap-target"
+            >
+              Send Inquiry
+            </button>
+            <p className="text-center text-[11px] font-medium text-gray-500 dark:text-[#94A3B8]">
+              The owner will contact you on your registered number.
+            </p>
           </div>
         )}
       </div>

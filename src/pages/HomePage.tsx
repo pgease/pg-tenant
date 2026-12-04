@@ -532,14 +532,14 @@ export const HomePage: React.FC = () => {
             <div className="rounded-3xl border border-rose-200/90 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/40 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="h-9 w-9 rounded-xl bg-rose-100 border border-rose-200/80 flex items-center justify-center text-rose-700 font-bold shrink-0">
+                  <div className="h-9 w-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-center text-rose-700 dark:text-rose-300 font-bold shrink-0">
                     <IndianRupee className="h-4.5 w-4.5" />
                   </div>
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-gray-900">
+                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 dark:text-[#F1F5F9]">
                       {new Date().toLocaleDateString('en-IN', { month: 'long' })} rent due: ₹{balanceDue.toLocaleString('en-IN')}
                     </h3>
-                    <p className={`text-[11px] font-medium ${duesStatus === 'OVERDUE' ? 'text-rose-600' : 'text-gray-500'}`}>
+                    <p className={`text-[11px] font-medium ${duesStatus === 'OVERDUE' ? 'text-rose-600 dark:text-rose-300' : 'text-gray-500 dark:text-[#94A3B8]'}`}>
                       {duesStatus === 'OVERDUE'
                         ? `Overdue${nextDueText ? ` (was due on ${nextDueText})` : ''}`
                         : nextDueText
@@ -549,18 +549,18 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <span className="rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold px-2.5 py-0.5">
+                <span className="rounded-full bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70 text-[10px] font-bold px-2.5 py-0.5">
                   {duesStatus === 'OVERDUE' ? 'Overdue' : 'Due'}
                 </span>
               </div>
 
               {/* Total Payable Callout with Brand Teal Pay Button (T5) */}
-              <div className="bg-white border border-rose-100/80 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
+              <div className="bg-white dark:bg-[#1E293B] border border-rose-100/80 dark:border-[#334155] rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs">
                 <div>
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-gray-400 block">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-gray-400 dark:text-[#94A3B8] block">
                     Total Payable
                   </span>
-                  <span className="text-2xl font-black text-rose-600 tabular-nums">
+                  <span className="text-2xl font-black text-rose-600 dark:text-rose-300 tabular-nums">
                     ₹{balanceDue.toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -758,31 +758,31 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 bg-gray-50/60 p-2.5 hover:bg-gray-100/70 transition-colors cursor-pointer"
+                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#008080]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
                       <ShieldCheck className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-gray-900">Aadhaar KYC</span>
+                        <span className="text-xs font-bold text-gray-900 dark:text-[#F1F5F9]">Aadhaar KYC</span>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                             isKycVerified
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-[#CCE6E6] text-[#005F5F]'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                              : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
                           }`}
                         >
                           {isKycVerified ? 'Verified' : 'Pending'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                      <p className="text-[11px] text-gray-500 dark:text-[#94A3B8] truncate mt-0.5">
                         Verify your identity with DigiLocker.
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-[#008080] flex items-center gap-0.5">
+                  <span className="shrink-0 text-xs font-bold text-[#008080] dark:text-teal-300 flex items-center gap-0.5">
                     {isKycVerified ? 'View ›' : 'Verify ›'}
                   </span>
                 </div>
@@ -798,31 +798,31 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 bg-gray-50/60 p-2.5 hover:bg-gray-100/70 transition-colors cursor-pointer"
+                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">
                       <FileSignature className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-gray-900">Rental Agreement</span>
+                        <span className="text-xs font-bold text-gray-900 dark:text-[#F1F5F9]">Rental Agreement</span>
                         <span
                           className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                             isAgreementSigned
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : 'bg-[#CCE6E6] text-[#005F5F]'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                              : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
                           }`}
                         >
                           {isAgreementSigned ? 'Signed' : 'Pending'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-gray-500 truncate mt-0.5">
+                      <p className="text-[11px] text-gray-500 dark:text-[#94A3B8] truncate mt-0.5">
                         {isAgreementSigned ? 'Digital tenancy agreement active.' : 'Digital tenancy lease agreement.'}
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs font-bold text-[#008080] flex items-center gap-0.5">
+                  <span className="shrink-0 text-xs font-bold text-[#008080] dark:text-teal-300 flex items-center gap-0.5">
                     {isAgreementSigned ? 'View ›' : 'Sign ›'}
                   </span>
                 </div>

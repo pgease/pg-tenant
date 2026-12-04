@@ -55,8 +55,8 @@
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
-  .dark html,
-  .dark body {
+  html.dark,
+  html.dark body {
     background-color: #0b1220;
   }
 
@@ -113,7 +113,8 @@
   }
 }
 
-.keyboard-open .ts-bottom-nav {
+.keyboard-open .ts-bottom-nav,
+.sheet-open .ts-bottom-nav {
   display: none !important;
 }
 
