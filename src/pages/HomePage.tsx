@@ -537,10 +537,14 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-xs sm:text-sm font-bold text-gray-900">
-                      Outstanding Dues
+                      {new Date().toLocaleDateString('en-IN', { month: 'long' })} rent due: ₹{balanceDue.toLocaleString('en-IN')}
                     </h3>
-                    <p className="text-[11px] text-gray-500">
-                      {duesStatus === 'OVERDUE' ? 'Payment overdue' : nextDueText ? `Due by ${nextDueText}` : 'Payment due'}
+                    <p className={`text-[11px] font-medium ${duesStatus === 'OVERDUE' ? 'text-rose-600' : 'text-gray-500'}`}>
+                      {duesStatus === 'OVERDUE'
+                        ? `Overdue${nextDueText ? ` (was due on ${nextDueText})` : ''}`
+                        : nextDueText
+                          ? `Due on ${nextDueText}`
+                          : 'Payment due'}
                     </p>
                   </div>
                 </div>
@@ -565,7 +569,7 @@ export const HomePage: React.FC = () => {
                   onClick={() => setShowPayModal(true)}
                   className="rounded-xl bg-[#008080] hover:bg-[#006666] text-white font-bold text-xs px-4 py-2.5 shadow-md shadow-[#008080]/20 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span>Pay dues now</span>
+                  <span>Pay Now</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -628,7 +632,12 @@ export const HomePage: React.FC = () => {
                   <CheckCircle2 className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-emerald-950">All Dues Cleared</p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-xs font-bold text-emerald-950">All Dues Cleared</p>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                      Paid ✓
+                    </span>
+                  </div>
                   <p className="text-[11px] text-emerald-800">Your stay charges are settled with zero pending balance.</p>
                 </div>
               </div>

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { apiClient } from '../services/apiClient';
 import { tenantService } from '../services/tenantService';
 
 interface NotificationItem {
@@ -98,13 +99,35 @@ export const NotificationsPage: React.FC = () => {
     }
   }, [isAuthenticated]);
 
-  const markAllAsRead = () => {
+  const markAllAsRead = async () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    try {
+      await apiClient.patch('/tenants/notifications/read-all');
+      window.dispatchEvent(new Event('pgease:notifications-updated'));
+    } catch {
+      // ignore if offline
+    }
   };
 
-  const handleDelete = (id: string) => {
+  const markOneAsRead = async (id: string) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+    try {
+      await apiClient.patch(`/tenants/notifications/${id}/read`);
+      window.dispatchEvent(new Event('pgease:notifications-updated'));
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleDelete = async (id: string) => {
     if (window.confirm('Delete this notification?')) {
       setNotifications((prev) => prev.filter((n) => n.id !== id));
+      try {
+        await apiClient.delete(`/tenants/notifications/${id}`);
+        window.dispatchEvent(new Event('pgease:notifications-updated'));
+      } catch {
+        // ignore
+      }
     }
   };
 
@@ -209,7 +232,10 @@ export const NotificationsPage: React.FC = () => {
                   {items.map((item) => (
                     <div
                       key={item.id}
-                      className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors ${
+                      onClick={() => {
+                        if (!item.read) void markOneAsRead(item.id);
+                      }}
+                      className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors cursor-pointer ${
                         item.read ? 'bg-white hover:bg-slate-50/50' : 'bg-[#E6F3F3]/40 hover:bg-[#E6F3F3]/60'
                       }`}
                     >

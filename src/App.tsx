@@ -170,6 +170,7 @@ function App() {
             <Route path="notice-period" element={<RequireAuth><NoticePage /></RequireAuth>} />
             <Route path="announcements" element={<RequireAuth><AnnouncementsPage /></RequireAuth>} />
             <Route path="notices" element={<RequireAuth><AnnouncementsPage /></RequireAuth>} />
+            <Route path="notices/:noticeId" element={<RequireAuth><AnnouncementsPage /></RequireAuth>} />
             <Route path="documents" element={<RequireAuth><DocumentsPage /></RequireAuth>} />
             <Route path="notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
             <Route path="saved" element={<RequireAuth><SavedPage /></RequireAuth>} />
@@ -181,6 +182,7 @@ function App() {
             <Route path="wa/*" element={<WhatsAppRedirectPage />} />
             <Route path="kyc" element={<Navigate to="/documents" replace />} />
             <Route path="pay" element={<Navigate to="/payments" replace />} />
+            <Route path="pay/:token" element={<RequireAuth><PaymentsPage /></RequireAuth>} />
             <Route path="checkout" element={<Navigate to="/payments/history" replace />} />
             <Route path="check-guest-details" element={<Navigate to="/guests" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

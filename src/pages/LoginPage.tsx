@@ -372,12 +372,12 @@ export const LoginPage: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex flex-col items-center px-6 pt-1 pb-4 max-w-md mx-auto w-full">
-        {/* Logo: 96dp Teal (#008080) Circle with White Mark Inside (60dp tall, centered, NO white box) */}
-        <div className="flex h-[96px] w-[96px] items-center justify-center rounded-full bg-[#008080] shadow-md mb-3 sm:mb-5 shrink-0">
+        {/* Logo: Compact on small viewports so Get Verification Code stays above keyboard */}
+        <div className="flex h-[72px] w-[72px] sm:h-[96px] sm:w-[96px] items-center justify-center rounded-full bg-[#008080] shadow-md mb-2.5 sm:mb-5 shrink-0">
           <img
             src="/brand/pgease-mark-white.svg"
             alt="PG Ease"
-            className="h-[60px] w-auto object-contain"
+            className="h-[44px] sm:h-[60px] w-auto object-contain"
           />
         </div>
 

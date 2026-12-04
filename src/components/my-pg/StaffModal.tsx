@@ -1,5 +1,11 @@
 import React from 'react';
-import { X, Phone, MessageSquare, UserCheck, Shield } from 'lucide-react';
+import { X, Phone, UserCheck, Shield } from 'lucide-react';
+
+const WhatsAppLogo: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
+  <svg viewBox="0 0 32 32" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.51L3 29l6.66-1.74A12.93 12.93 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3Zm0 23.62c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.95 1.03 1.05-3.85-.27-.44A10.56 10.56 0 0 1 5.44 16c0-5.84 4.76-10.6 10.6-10.6 5.85 0 10.6 4.76 10.6 10.6 0 5.85-4.75 10.62-10.6 10.62Zm5.81-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.56 1.14 3.08 1.3 3.29.16.21 2.25 3.43 5.45 4.81.76.33 1.35.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z" />
+  </svg>
+);
 
 interface StaffModalProps {
   isOpen: boolean;
@@ -59,9 +65,10 @@ export const StaffModal: React.FC<StaffModalProps> = ({
                   href={`https://wa.me/91${propertyOwner.contactNumber}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm active:scale-95"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm active:scale-95 hover:bg-emerald-600"
+                  title="WhatsApp"
                 >
-                  <MessageSquare className="h-4 w-4" />
+                  <WhatsAppLogo className="h-4 w-4" />
                 </a>
                 <a
                   href={`tel:+91${propertyOwner.contactNumber}`}
@@ -94,10 +101,10 @@ export const StaffModal: React.FC<StaffModalProps> = ({
                       href={`https://wa.me/91${phone}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-sm active:scale-95"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm active:scale-95 hover:bg-emerald-600"
                       title="WhatsApp"
                     >
-                      <MessageSquare className="h-4 w-4" />
+                      <WhatsAppLogo className="h-4 w-4" />
                     </a>
 
                     <a

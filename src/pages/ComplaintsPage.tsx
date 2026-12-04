@@ -89,11 +89,16 @@ export const ComplaintsPage: React.FC = () => {
         setUploadingPhoto(false);
       }
 
+      const normalizedPriority = String(priority || 'medium').toLowerCase();
+      const validPriority = ['low', 'medium', 'high', 'urgent'].includes(normalizedPriority)
+        ? normalizedPriority
+        : 'medium';
+
       const created = await tenantService.raiseComplaint({
         subject: subject.trim(),
         description: description.trim(),
         category,
-        priority,
+        priority: validPriority,
         photoUrl,
       });
 
@@ -126,7 +131,10 @@ export const ComplaintsPage: React.FC = () => {
       });
       setTimeout(() => setSuccessMsg(''), 5000);
     } catch (err: any) {
-      toastError(err, 'Failed to submit complaint. Please try again.');
+      const apiMsg = Array.isArray(err?.response?.data?.message)
+        ? err.response.data.message.join(', ')
+        : err?.response?.data?.message || err?.message;
+      toastError(err, apiMsg || 'Failed to submit complaint. Please try again.');
     } finally {
       setSubmitting(false);
       setUploadingPhoto(false);
@@ -258,6 +266,7 @@ export const ComplaintsPage: React.FC = () => {
               maxLength={254}
               placeholder="Provide specific details such as room area, how long the issue has persisted, etc."
               value={description}
+              onFocus={(e) => setTimeout(() => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 200)}
               onChange={(e) => setDescription(e.target.value.slice(0, 254))}
               className="w-full rounded-xl border border-gray-200 p-3 text-xs font-medium text-brandText placeholder:text-gray-400 focus:border-primary focus:outline-none"
               required

@@ -510,7 +510,7 @@ export const MyPgPage: React.FC = () => {
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 text-red-500 mb-1.5">
                   <MessageSquareWarning className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Tickets</span>
+                <span className="text-[11px] font-bold text-gray-900 text-center">Complaints</span>
               </button>
 
               <button
