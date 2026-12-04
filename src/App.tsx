@@ -54,6 +54,7 @@ const RootRoute: React.FC = () => {
 
 function RequireAuth({ children }: { children: React.ReactElement }) {
   const { isAuthenticated, isLoading } = useAuth();
+  const location = useLocation();
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-32 text-gray-400">
@@ -63,7 +64,8 @@ function RequireAuth({ children }: { children: React.ReactElement }) {
     );
   }
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    const redirect = encodeURIComponent(`${location.pathname}${location.search}`);
+    return <Navigate to={`/login?redirect=${redirect}`} replace />;
   }
   return children;
 }

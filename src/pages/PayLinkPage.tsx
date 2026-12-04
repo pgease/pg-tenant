@@ -21,6 +21,7 @@ export const PayLinkPage: React.FC = () => {
       try {
         const res = await apiClient.get<{
           valid: boolean;
+          alreadyPaid?: boolean;
           tenant: { id: string; name?: string; phone?: string };
           roomTenantId: string;
           propertyId: string;
@@ -41,6 +42,7 @@ export const PayLinkPage: React.FC = () => {
         const qs = new URLSearchParams();
         if (data.roomTenantId) qs.set('due', data.roomTenantId);
         if (data.amount) qs.set('amount', String(data.amount));
+        if (data.alreadyPaid) qs.set('alreadyPaid', '1');
         navigate(`/payments?${qs.toString()}`, { replace: true });
       } catch (err: any) {
         if (!active) return;
@@ -79,7 +81,7 @@ export const PayLinkPage: React.FC = () => {
         </div>
         <button
           type="button"
-          onClick={() => navigate('/login', { replace: true })}
+          onClick={() => navigate(`/login?redirect=${encodeURIComponent('/payments')}`, { replace: true })}
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#008080] px-4 py-3 text-xs font-bold text-white shadow-sm hover:bg-[#006666] active:scale-[0.98] transition-all cursor-pointer"
         >
           <LogIn className="h-4 w-4" />

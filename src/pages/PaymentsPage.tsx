@@ -65,9 +65,14 @@ export const PaymentsPage: React.FC = () => {
     loadPaymentData();
   }, [isAuthenticated, isLinkedTenant]);
 
+  const [alreadyPaidNotice, setAlreadyPaidNotice] = useState(false);
+
   useEffect(() => {
     const dueParam = searchParams.get('due');
-    if (dueParam && !loading && dues) {
+    const isAlreadyPaid = searchParams.get('alreadyPaid') === '1';
+    if (isAlreadyPaid) {
+      setAlreadyPaidNotice(true);
+    } else if (dueParam && !loading && dues) {
       setModalInitialItem('rent');
       setModalPreselectedDueId(dueParam);
       setShowPayModal(true);
@@ -238,6 +243,28 @@ export const PaymentsPage: React.FC = () => {
 
   return (
     <div className="space-y-5 pt-1 pb-8 animate-fade-in">
+      {alreadyPaidNotice && (
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="h-9 w-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <Check className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-xs font-bold text-emerald-950">This rent is already paid</p>
+              <p className="text-[11px] text-emerald-700">Your payment has been recorded. You can view your receipt below.</p>
+            </div>
+          </div>
+          {transactions[0]?.id && (
+            <button
+              type="button"
+              onClick={() => navigate('/payments/history')}
+              className="rounded-xl bg-emerald-700 px-3 py-1.5 text-[11px] font-bold text-white shrink-0 hover:bg-emerald-800"
+            >
+              View Receipt
+            </button>
+          )}
+        </div>
+      )}
       {/* Payment Modal */}
       <RentPaymentModal
         isOpen={showPayModal}

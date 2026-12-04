@@ -119,6 +119,16 @@ export const AnnouncementsPage: React.FC = () => {
           </div>
         ) : loadError ? (
           <InlineError message="Could not load notices." onRetry={() => setRetryKey((key) => key + 1)} />
+        ) : noticeId && !notices.some((n) => n.id === noticeId) ? (
+          <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-2.5">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+              <BellRing className="h-6 w-6" />
+            </div>
+            <h3 className="text-sm font-bold text-brandText">Notice not available</h3>
+            <p className="text-xs text-gray-500 max-w-xs mx-auto">
+              This notice may have been deleted or belongs to a different PG.
+            </p>
+          </div>
         ) : filtered.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-2">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F]">
