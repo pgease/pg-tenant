@@ -66,20 +66,24 @@ export const PgDetailPage: React.FC = () => {
       pendingId = sessionStorage.getItem('pgease_pending_inquiry');
     } catch {}
     if (pendingId === property.id) {
-      try {
-        sessionStorage.removeItem('pgease_pending_inquiry');
-      } catch {}
       setInquirySending(true);
       searchService
         .sendInquiry(property.id)
         .then(() => {
-          setInquirySent(true);
           try {
+            sessionStorage.removeItem('pgease_pending_inquiry');
             localStorage.setItem(`pgease_inquiry_sent_${property.id}`, String(Date.now()));
           } catch {}
+          setInquirySent(true);
           toast({ title: 'Inquiry sent', description: 'The owner will contact you on your registered number.' });
         })
-        .catch(() => {})
+        .catch(() => {
+          toast({
+            title: 'Could not send inquiry. Tap to retry.',
+            description: 'Tap Send Inquiry below to try again.',
+            variant: 'destructive',
+          });
+        })
         .finally(() => setInquirySending(false));
     }
   }, [isAuthenticated, property?.id, inquirySent, inquirySending]);
@@ -456,7 +460,7 @@ export const PgDetailPage: React.FC = () => {
           </h3>
           <div className="space-y-1.5 text-xs text-[var(--muted)]">
             {property.gateClosingTime && (
-              <div className="flex items-center gap-2 text-amber-800 font-semibold bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl">
+              <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200 font-semibold bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl">
                 <Clock className="h-4 w-4 flex-shrink-0 text-amber-700" />
                 <span>Curfew: Gate closes at {property.gateClosingTime}</span>
               </div>

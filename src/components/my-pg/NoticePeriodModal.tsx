@@ -124,7 +124,7 @@ export const NoticePeriodModal: React.FC<NoticePeriodModalProps> = ({
           )}
 
           {successMsg && (
-            <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 border border-teal-200">
+            <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 dark:text-teal-200 border border-teal-200">
               <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary" />
               <span>{successMsg}</span>
             </div>
@@ -134,8 +134,8 @@ export const NoticePeriodModal: React.FC<NoticePeriodModalProps> = ({
           <div
             className={`rounded-2xl p-4 border flex items-center justify-between ${
               isUnderNotice
-                ? 'border-amber-200 bg-amber-50 dark:bg-amber-950/40 text-amber-900'
-                : 'border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900'
+                ? 'border-amber-200 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200'
+                : 'border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200'
             }`}
           >
             <div>
@@ -154,7 +154,7 @@ export const NoticePeriodModal: React.FC<NoticePeriodModalProps> = ({
 
             <span
               className={`rounded-full px-3 py-1 text-xs font-bold ${
-                isUnderNotice ? 'bg-amber-200 text-amber-800' : 'bg-emerald-200 text-emerald-800'
+                isUnderNotice ? 'bg-amber-200 text-amber-800 dark:text-amber-200' : 'bg-emerald-200 text-emerald-800 dark:text-emerald-200'
               }`}
             >
               {isUnderNotice ? 'Moving Out' : 'Active'}

@@ -328,12 +328,16 @@ export const LoginPage: React.FC = () => {
       Promise.resolve(kb.addListener('keyboardWillShow', onShow)).then((s) => { showSub = s; }).catch(() => {});
       Promise.resolve(kb.addListener('keyboardWillHide', onHide)).then((s) => { hideSub = s; }).catch(() => {});
     }
+    const isNative = Boolean((window as any).Capacitor?.isNativePlatform?.());
     const onVv = () => {
+      if (isNative) return;
       const vv = window.visualViewport;
       if (vv && vv.height < window.innerHeight * 0.82) onShow();
       else if (vv && vv.height >= window.innerHeight * 0.92) onHide();
     };
-    window.visualViewport?.addEventListener('resize', onVv);
+    if (!isNative) {
+      window.visualViewport?.addEventListener('resize', onVv);
+    }
     return () => {
       window.visualViewport?.removeEventListener('resize', onVv);
       try { showSub?.remove?.(); } catch {}
@@ -345,7 +349,7 @@ export const LoginPage: React.FC = () => {
   const scrollFocusedIntoView = (el: HTMLElement | null) => {
     if (!el || typeof el.scrollIntoView !== 'function') return;
     setTimeout(() => {
-      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }, 250);
   };
 
@@ -466,7 +470,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Success Message */}
           {successMessage && !error && (
-            <div className="flex items-center gap-2 rounded-[12px] bg-teal-50 dark:bg-teal-950/50 p-3 border border-teal-200 text-teal-800">
+            <div className="flex items-center gap-2 rounded-[12px] bg-teal-50 dark:bg-teal-950/50 p-3 border border-teal-200 text-teal-800 dark:text-teal-200">
               <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[#008080]" />
               <p className="text-xs font-medium">{successMessage}</p>
             </div>
@@ -512,7 +516,7 @@ export const LoginPage: React.FC = () => {
                     onClick={() => setChannel('whatsapp')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                       channel === 'whatsapp'
-                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 border border-emerald-400 font-bold shadow-xs'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-400 font-bold shadow-xs'
                         : 'text-[var(--muted)] hover:bg-gray-100 border border-transparent'
                     }`}
                   >
@@ -525,7 +529,7 @@ export const LoginPage: React.FC = () => {
                     onClick={() => setChannel('sms')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                       channel === 'sms'
-                        ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 border border-teal-400 font-bold shadow-xs'
+                        ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 border border-teal-400 font-bold shadow-xs'
                         : 'text-[var(--muted)] hover:bg-gray-100 border border-transparent'
                     }`}
                   >
@@ -823,8 +827,9 @@ export const LoginPage: React.FC = () => {
           )}
         </div>
 
-        {/* Footer Legal Links */}
-        <div className="py-6 text-center space-y-3">
+        {/* Footer Legal Links (hidden while typing to keep OTP buttons visible) */}
+        {!keyboardOpen && (
+          <div className="py-6 text-center space-y-3">
           <p className="text-[11px] text-[var(--muted)] leading-relaxed px-4">
             By signing in, you agree to our{' '}
             <a
@@ -846,6 +851,7 @@ export const LoginPage: React.FC = () => {
             </a>
           </p>
         </div>
+        )}
       </div>
     </div>
   );

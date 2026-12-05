@@ -82,7 +82,7 @@ export const AnnouncementsPage: React.FC = () => {
           <span>Back</span>
         </button>
 
-        <span className="rounded-full bg-[#E6F3F3] px-3 py-1 text-xs font-bold text-[#005F5F]">
+        <span className="rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-[#005F5F]">
           PG Notice Board
         </span>
       </div>
@@ -131,7 +131,7 @@ export const AnnouncementsPage: React.FC = () => {
           </div>
         ) : filtered.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-2">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F]">
               <BellRing className="h-6 w-6" />
             </div>
             <h3 className="text-sm font-bold text-[var(--text)]">No Announcements</h3>
@@ -157,9 +157,9 @@ export const AnnouncementsPage: React.FC = () => {
                 id={`notice-${item.id}`}
                 className={`rounded-2xl border p-4.5 transition-all space-y-2 shadow-xs ${
                   isHighlighted
-                    ? 'border-[#008080] ring-2 ring-[#008080]/30 bg-[#E6F7F7] text-[var(--text)]'
+                    ? 'border-[#008080] ring-2 ring-[#008080]/30 bg-[#E6F7F7] dark:bg-teal-950/60 text-[var(--text)]'
                     : isUrgent
-                    ? 'border-[#008080]/30 bg-[#E6F3F3] text-[var(--text)]'
+                    ? 'border-[#008080]/30 bg-[#E6F3F3] dark:bg-teal-950/60 text-[var(--text)]'
                     : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)]'
                 }`}
               >
@@ -175,7 +175,7 @@ export const AnnouncementsPage: React.FC = () => {
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 ${
                       item.priority === 'urgent'
-                        ? 'bg-red-100 text-red-700'
+                        ? 'bg-red-100 dark:bg-red-950/60 text-red-700'
                         : item.priority === 'high'
                         ? 'bg-[#CCE6E6] text-[#005F5F]'
                         : 'bg-[#CCE6E6] text-[#005F5F]'
@@ -194,7 +194,7 @@ export const AnnouncementsPage: React.FC = () => {
                     <Calendar className="h-3 w-3" /> {formattedDate}
                   </span>
                   {item.category && (
-                    <span className="font-semibold capitalize text-[#005F5F] bg-[#E6F3F3] px-2 py-0.5 rounded-md">
+                    <span className="font-semibold capitalize text-[#005F5F] bg-[#E6F3F3] dark:bg-teal-950/60 px-2 py-0.5 rounded-md">
                       {item.category}
                     </span>
                   )}

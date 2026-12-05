@@ -230,7 +230,7 @@ export const NightOutPage: React.FC = () => {
 
       {/* Success Notification */}
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
           <span>{successMsg}</span>
         </div>
@@ -569,7 +569,7 @@ export const NightOutPage: React.FC = () => {
 
                   {/* Owner Remarks if rejected or approved with instructions */}
                   {item.ownerRemarks && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-2.5 text-xs text-amber-900">
+                    <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-2.5 text-xs text-amber-900 dark:text-amber-200">
                       <span className="font-bold">Manager Remarks: </span>
                       <span>{item.ownerRemarks}</span>
                     </div>

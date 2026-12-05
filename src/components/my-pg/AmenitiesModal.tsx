@@ -8,7 +8,6 @@ import {
   Utensils,
   Sparkle,
   ShieldCheck,
-  Camera,
   DoorClosed,
   AlertTriangle,
 } from 'lucide-react';
@@ -19,7 +18,6 @@ interface SecurityDetails {
   depositPaid?: number;
   refundPolicy?: string;
   gateClosingTime?: string;
-  cctv?: boolean;
 }
 
 interface AmenitiesModalProps {
@@ -83,9 +81,8 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
 
   const depositAmount = security?.depositAmount ?? 0;
   const depositPaid = security?.depositPaid ?? 0;
-  const gateClosingTime = security?.gateClosingTime || 'Not specified by owner';
-  const refundPolicy = security?.refundPolicy || 'No refund policy added by the owner yet.';
-  const hasCctv = typeof security?.cctv === 'boolean' ? security.cctv : null;
+  const gateClosingTime = security?.gateClosingTime || null;
+  const refundPolicy = security?.refundPolicy || null;
 
   return (
     <BottomSheet
@@ -194,10 +191,10 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
         {/* 3. Security & Deposit Policy */}
         {activeTab === 'security' && (
           <div className="space-y-3 animate-fade-in text-xs">
-            <div className="rounded-2xl border border-teal-100 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/50/40 dark:bg-teal-950/30 p-4 space-y-2">
+            <div className="rounded-2xl border border-teal-100 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/30 p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-teal-900 dark:text-teal-200">Security Deposit Status</span>
-                <span className="font-bold text-teal-800 dark:text-teal-200 bg-teal-100/80 dark:bg-teal-900/60 px-2 py-0.5 rounded-full text-[11px]">
+                <span className="font-bold text-teal-800 dark:text-teal-200 bg-teal-100 dark:bg-teal-950/60/80 dark:bg-teal-900/60 px-2 py-0.5 rounded-full text-[11px]">
                   {depositPaid > 0 ? 'Deposit Recorded' : 'Standard Policy'}
                 </span>
               </div>
@@ -206,34 +203,26 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
                   ₹{depositAmount.toLocaleString('en-IN')}
                 </p>
               )}
-              <p className="text-[11px] text-teal-800/90 dark:text-teal-200/80 leading-relaxed">
-                {refundPolicy}
-              </p>
+              {refundPolicy && (
+                <p className="text-[11px] text-teal-800/90 dark:text-teal-200/80 leading-relaxed">
+                  {refundPolicy}
+                </p>
+              )}
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#1E293B] p-3.5 shadow-2xs flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-700 dark:text-amber-300 shrink-0">
-                  <DoorClosed className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-[#94A3B8] block">Gate Curfew</span>
-                  <span className="font-bold text-gray-900 dark:text-[#F1F5F9] text-xs">{gateClosingTime}</span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#1E293B] p-3.5 shadow-2xs flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center text-blue-700 dark:text-blue-300 shrink-0">
-                  <Camera className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-gray-400 dark:text-[#94A3B8] block">CCTV Surveillance</span>
-                  <span className="font-bold text-gray-900 dark:text-[#F1F5F9] text-xs">
-                    {hasCctv === true ? 'Available' : hasCctv === false ? 'Not installed' : 'Not specified by owner'}
-                  </span>
+            {gateClosingTime && (
+              <div className="grid grid-cols-1 gap-2">
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-2xs flex items-center gap-3">
+                  <div className="h-9 w-9 rounded-xl bg-amber-50 dark:bg-amber-950/50 flex items-center justify-center text-amber-700 dark:text-amber-300 shrink-0">
+                    <DoorClosed className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-[var(--muted)] block">Gate Curfew</span>
+                    <span className="font-bold text-[var(--text)] text-xs">{gateClosingTime}</span>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         )}
       </div>

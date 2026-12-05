@@ -172,18 +172,18 @@ export const TransactionHistoryPage: React.FC = () => {
       </div>
 
       {/* Total Paid Summary Card */}
-      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
+      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:to-[#111827] dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div>
           <span className="text-[11px] font-semibold text-[var(--muted)]">Total Rent Paid to Date</span>
           <p className="text-xl font-black text-[var(--text)] mt-0.5">
             ₹{totalPaid.toLocaleString('en-IN')}
           </p>
-          <p className="text-[10px] text-teal-800 font-medium mt-0.5">
+          <p className="text-[10px] text-teal-800 dark:text-teal-200 font-medium mt-0.5">
             {propertyDetails?.property?.name || 'Verified Tenancy'}
           </p>
         </div>
 
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-100/60 text-primary">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-100 dark:bg-teal-950/60 text-primary">
           <CreditCard className="h-6 w-6" />
         </div>
       </div>
@@ -386,11 +386,11 @@ export const TransactionHistoryPage: React.FC = () => {
 
                 {/* Rejection Warning Box */}
                 {isRejected && (
-                  <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-900 flex items-start gap-2.5">
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-900 dark:text-rose-200 flex items-start gap-2.5">
                     <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                     <div className="min-w-0">
                       <span className="font-bold text-rose-950">Payment Proof Rejected by PG Manager</span>
-                      <p className="text-[11px] text-rose-800 mt-0.5 leading-relaxed">
+                      <p className="text-[11px] text-rose-800 dark:text-rose-200 mt-0.5 leading-relaxed">
                         Reason: {tx.rejectionReason || 'UTR transaction reference was not found in property bank statement. Please verify with your bank or resubmit.'}
                       </p>
                     </div>
@@ -400,7 +400,7 @@ export const TransactionHistoryPage: React.FC = () => {
                 {/* Footer metadata & receipt action */}
                 <div className="flex flex-wrap items-center justify-between border-t border-gray-50 pt-2.5 gap-2 text-[11px] text-[var(--muted)]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-800 px-2 py-0.5 text-[10px] font-bold">
+                    <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 px-2 py-0.5 text-[10px] font-bold">
                       {tx.paymentMethod?.toLowerCase().includes('easebuzz') || tx.paymentMethod === 'online'
                         ? 'Easebuzz UPI'
                         : tx.paymentMethod?.toLowerCase().includes('cash')

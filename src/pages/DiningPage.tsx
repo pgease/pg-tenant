@@ -212,15 +212,15 @@ export const DiningPage: React.FC = () => {
       type: 'Breakfast',
       icon: Coffee,
       slot: currentDayMenu.breakfast,
-      color: 'border-amber-200 bg-amber-50 dark:bg-amber-950/40 text-amber-800',
-      badgeBg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 border-amber-200',
+      color: 'border-amber-200 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200',
+      badgeBg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-amber-200',
     },
     {
       type: 'Lunch',
       icon: Sun,
       slot: currentDayMenu.lunch,
-      color: 'border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800',
-      badgeBg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 border-emerald-200',
+      color: 'border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200',
+      badgeBg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-emerald-200',
     },
     {
       type: 'Dinner',
@@ -279,7 +279,7 @@ export const DiningPage: React.FC = () => {
               {isToday && (
                 <span
                   className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${
-                    isSelected ? 'bg-white/25 text-white' : 'bg-teal-100 text-teal-800'
+                    isSelected ? 'bg-white/25 text-white' : 'bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200'
                   }`}
                 >
                   Today

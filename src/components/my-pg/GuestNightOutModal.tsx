@@ -349,7 +349,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
           )}
 
           {successMsg && (
-            <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 border border-teal-200">
+            <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 dark:text-teal-200 border border-teal-200">
               <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary" />
               <span>{successMsg}</span>
             </div>
@@ -449,7 +449,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddGuestItem}
-                  className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-2.5 py-1 text-xs font-bold text-teal-800 hover:bg-teal-100 transition-all"
+                  className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-2.5 py-1 text-xs font-bold text-teal-800 dark:text-teal-200 hover:bg-teal-100 transition-all"
                 >
                   <Plus className="h-3 w-3" />
                   <span>Add Another Guest</span>
@@ -464,7 +464,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
                     className="relative rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 space-y-3 transition-all"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-900">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-900 dark:text-teal-200">
                         <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-teal-700 text-[9px] text-white">
                           {idx + 1}
                         </span>

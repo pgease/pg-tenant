@@ -105,7 +105,7 @@ export const PaymentResultPage: React.FC = () => {
       <div className="text-center space-y-3">
         {isSuccess ? (
           <div className="flex flex-col items-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-600 shadow-sm animate-bounce-short">
+            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 shadow-sm animate-bounce-short">
               <CheckCircle2 className="h-9 w-9" />
             </div>
             <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
@@ -119,7 +119,7 @@ export const PaymentResultPage: React.FC = () => {
           </div>
         ) : isFailed ? (
           <div className="flex flex-col items-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-red-100 text-red-600 shadow-sm">
+            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-red-100 dark:bg-red-950/60 text-red-600 shadow-sm">
               <AlertCircle className="h-9 w-9" />
             </div>
             <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-950/40 px-3 py-1 text-xs font-bold text-red-700 border border-red-200">
@@ -132,7 +132,7 @@ export const PaymentResultPage: React.FC = () => {
           </div>
         ) : (
           <div className="flex flex-col items-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-100 text-amber-600 shadow-sm">
+            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 shadow-sm">
               <Clock className="h-9 w-9 animate-spin" />
             </div>
             <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200">

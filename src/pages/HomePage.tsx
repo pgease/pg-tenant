@@ -518,7 +518,7 @@ export const HomePage: React.FC = () => {
                     navigate('/payments');
                   }
                 }}
-                className="rounded-xl bg-[var(--surface)] px-3.5 py-1.5 text-xs font-bold text-teal-900 shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
+                className="rounded-xl bg-[var(--surface)] px-3.5 py-1.5 text-xs font-bold text-teal-900 dark:text-teal-200 shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
               >
                 {balanceDue > 0 ? 'Pay Dues' : 'View Ledger'}
               </button>
@@ -529,7 +529,7 @@ export const HomePage: React.FC = () => {
           {/* SECTION 2: OUTSTANDING DUES CARD (T3 & T5 Fixed Order)           */}
           {/* ================================================================ */}
           {balanceDue > 0 ? (
-            <div className="rounded-3xl border border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/40 dark:from-rose-950/40 dark:via-[#111827] dark:to-amber-950/30 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
+            <div className="rounded-3xl border border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white dark:via-[#111827] to-amber-50/40 dark:from-rose-950/40 dark:via-[#111827] dark:to-amber-950/30 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="h-9 w-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-center text-rose-700 dark:text-rose-300 font-bold shrink-0">
@@ -628,22 +628,22 @@ export const HomePage: React.FC = () => {
           ) : (
             <div className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 flex items-center justify-between animate-fade-in">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">
+                <div className="h-8 w-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 flex items-center justify-center font-bold shrink-0">
                   <CheckCircle2 className="h-4 w-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="text-xs font-bold text-emerald-950">All Dues Cleared</p>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                    <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-200">
                       Paid ✓
                     </span>
                   </div>
-                  <p className="text-[11px] text-emerald-800">Your stay charges are settled with zero pending balance.</p>
+                  <p className="text-[11px] text-emerald-800 dark:text-emerald-200">Your stay charges are settled with zero pending balance.</p>
                 </div>
               </div>
               <button
                 onClick={() => navigate('/payments')}
-                className="text-xs font-bold text-emerald-900 hover:underline shrink-0"
+                className="text-xs font-bold text-emerald-900 dark:text-emerald-200 hover:underline shrink-0"
               >
                 History →
               </button>
@@ -680,7 +680,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => navigate('/complaints')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#005F5F] group-hover:scale-105 transition-transform">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] group-hover:scale-105 transition-transform">
                   <Wrench className="h-5 w-5" />
                 </div>
                 <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Complaint</span>
@@ -692,7 +692,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => navigate('/food')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#005F5F] group-hover:scale-105 transition-transform">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] group-hover:scale-105 transition-transform">
                   <UtensilsCrossed className="h-5 w-5" />
                 </div>
                 <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Food Menu</span>
@@ -727,7 +727,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-emerald-950">All documents verified</p>
-                  <p className="text-[11px] text-emerald-800">Aadhaar DigiLocker & Rental Agreement active</p>
+                  <p className="text-[11px] text-emerald-800 dark:text-emerald-200">Aadhaar DigiLocker & Rental Agreement active</p>
                 </div>
               </div>
               <ChevronRight className="h-4 w-4 text-emerald-700 shrink-0" />
@@ -770,7 +770,7 @@ export const HomePage: React.FC = () => {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                             isKycVerified
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200'
                               : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
                           }`}
                         >
@@ -810,7 +810,7 @@ export const HomePage: React.FC = () => {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
                             isAgreementSigned
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
+                              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200'
                               : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
                           }`}
                         >
@@ -832,7 +832,7 @@ export const HomePage: React.FC = () => {
 
           {/* Today's Mess Highlights Widget (if available) */}
           {todayDining && (todayDining.lunch?.menu || todayDining.dinner?.menu) ? (
-            <div className="rounded-2xl border border-[#008080]/30 bg-gradient-to-br from-amber-500/5 via-white to-white p-3.5 shadow-xs space-y-2">
+            <div className="rounded-2xl border border-[#008080]/30 bg-gradient-to-br from-amber-500/5 via-white dark:via-[#111827] to-white dark:to-[#111827] p-3.5 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <UtensilsCrossed className="h-4 w-4 text-[#005F5F]" />

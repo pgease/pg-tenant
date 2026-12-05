@@ -109,9 +109,9 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ onComple
   const isLast = currentSlide === TENANT_SLIDES.length - 1;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#FFFFFF] flex items-center justify-center select-none overflow-hidden font-poppins">
+    <div className="fixed inset-0 z-50 bg-[var(--bg)] text-[var(--text)] flex items-center justify-center select-none overflow-hidden font-poppins">
       <div
-        className="relative w-full h-[100dvh] max-w-md mx-auto bg-[#FFFFFF] flex flex-col justify-between overflow-hidden"
+        className="relative w-full h-[100dvh] max-w-md mx-auto bg-[var(--bg)] flex flex-col justify-between overflow-hidden"
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
@@ -178,7 +178,7 @@ export const OnboardingCarousel: React.FC<OnboardingCarouselProps> = ({ onComple
 
         {/* Bottom Navigation & Controls */}
         <div
-          className="absolute bottom-0 inset-x-0 z-30 flex flex-col items-center gap-5 bg-white pt-2 pb-6 px-6"
+          className="absolute bottom-0 inset-x-0 z-30 flex flex-col items-center gap-5 bg-[var(--surface)] text-[var(--text)] pt-2 pb-6 px-6"
           style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
         >
           {/* Pagination Dots (Active 24x8 teal pill, Inactive 8x8 #CFD8DC, gap 8) */}

@@ -224,14 +224,14 @@ export const GuestsPage: React.FC = () => {
 
       {/* Success Notification */}
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-xs font-semibold text-emerald-800 flex items-center gap-2.5 animate-slide-up shadow-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2.5 animate-slide-up shadow-xs">
           <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {/* Tenancy & Information Banner */}
-      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
+      <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:to-[#111827] dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div className="min-w-0 flex-1 pr-2">
           <span className="text-[11px] font-semibold text-[var(--muted)] uppercase tracking-wider">
             Visitor Management
@@ -239,12 +239,12 @@ export const GuestsPage: React.FC = () => {
           <h2 className="text-base sm:text-lg font-bold text-[var(--text)] mt-0.5 break-words">
             Guest Passes & Visitor Log
           </h2>
-          <p className="text-xs text-teal-800 font-medium mt-0.5 break-words">
+          <p className="text-xs text-teal-800 dark:text-teal-200 font-medium mt-0.5 break-words">
             {propertyDetails?.property?.name || 'Verified PG Residence'}
           </p>
         </div>
 
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-100/60 text-primary">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-100 dark:bg-teal-950/60 text-primary">
           <Users className="h-6 w-6" />
         </div>
       </div>
@@ -267,7 +267,7 @@ export const GuestsPage: React.FC = () => {
           </div>
 
           {formError && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-800 flex items-start gap-2">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-800 dark:text-rose-200 flex items-start gap-2">
               <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
               <span>{formError}</span>
             </div>
@@ -584,7 +584,7 @@ export const GuestsPage: React.FC = () => {
                           </span>
                         )}
                         {Number(req.numberOfGuests) > 1 && (
-                          <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                          <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200">
                             +{Number(req.numberOfGuests) - 1} more
                           </span>
                         )}

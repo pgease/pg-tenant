@@ -25,7 +25,7 @@ export function MascotEmptyState({
 }) {
   return (
     <div className="flex flex-col items-center justify-center text-center px-6 py-8">
-      <div className="w-[180px] h-[180px] rounded-full bg-[#E6F3F3] flex items-center justify-center mb-4">
+      <div className="w-[180px] h-[180px] rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 flex items-center justify-center mb-4">
         <img src={ART[variant]} alt={title} className="w-[152px] h-[152px] object-contain" />
       </div>
       <h3 className="text-[18px] font-semibold text-[#1F2937]">{title}</h3>
@@ -66,7 +66,7 @@ export function TenantOfflineBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="mx-4 mt-2 rounded-xl bg-[#E6F3F3] border border-[#CCE6E6] border-l-4 border-l-[#005F5F] px-3.5 py-2.5 flex items-center justify-between gap-2"
+      className="mx-4 mt-2 rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 border border-[#CCE6E6] border-l-4 border-l-[#005F5F] px-3.5 py-2.5 flex items-center justify-between gap-2"
     >
       <div className="flex items-center gap-2 min-w-0">
         <CloudOff className="h-4 w-4 text-[#005F5F] shrink-0" />

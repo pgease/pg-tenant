@@ -182,7 +182,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               onClose();
               navigate('/profile');
             }}
-            className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white px-4 py-4 cursor-pointer text-center hover:bg-teal-50/90 transition-colors shrink-0"
+            className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white dark:to-[#111827] px-4 py-4 cursor-pointer text-center hover:bg-teal-50/90 transition-colors shrink-0"
           >
             <div className="relative mb-2 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#008080] font-bold text-white text-lg shadow-md overflow-hidden shrink-0">
               {tenantPhoto ? (
@@ -208,7 +208,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
             </p>
           </div>
         ) : (
-          <div className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white px-4 py-5 text-center shrink-0">
+          <div className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white dark:to-[#111827] px-4 py-5 text-center shrink-0">
             {/* Avatar "G" */}
             <div className="mb-2.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#008080] font-bold text-white text-xl shadow-md shrink-0">
               G
@@ -253,7 +253,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                           className={({ isActive }) =>
                             `flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold transition-colors ${
                               isActive
-                                ? 'bg-[#E6F3F3] text-[#008080] font-bold'
+                                ? 'bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] font-bold'
                                 : 'text-[#1F2937] hover:bg-gray-50'
                             }`
                           }
@@ -302,7 +302,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                       className={({ isActive }) =>
                         `flex min-h-11 items-center justify-between rounded-xl px-3 text-xs font-semibold transition-colors ${
                           isActive
-                            ? 'bg-[#E6F3F3] text-[#008080] font-bold'
+                            ? 'bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] font-bold'
                             : 'text-[#1F2937] hover:bg-gray-50'
                         }`
                       }

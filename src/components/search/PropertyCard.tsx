@@ -140,7 +140,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
             </div>
 
             {property.averageRating ? (
-              <div className="flex items-center gap-0.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 flex-shrink-0">
+              <div className="flex items-center gap-0.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200 flex-shrink-0">
                 <Star className="h-3 w-3 text-teal-600 fill-teal-600" />
                 <span>{property.averageRating.toFixed(1)}</span>
               </div>

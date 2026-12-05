@@ -242,36 +242,42 @@ export const NotificationsPage: React.FC = () => {
                           navigate(item.deepLink);
                         } else if (String(item.type || '').toLowerCase() === 'complaint' || /complaint/i.test(item.title || '')) {
                           navigate(item.complaintId ? `/complaints?complaintId=${item.complaintId}` : '/complaints');
+                        } else if (item.type === 'payment') {
+                          navigate('/payments');
+                        } else if (item.type === 'notice') {
+                          navigate('/notice-period');
                         }
                       }}
                       className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors cursor-pointer ${
                         item.read
-                          ? 'bg-white dark:bg-[#111827] hover:bg-slate-50/50 dark:hover:bg-[#1E293B]'
-                          : 'bg-[#E6F3F3]/40 dark:bg-teal-950/30 hover:bg-[#E6F3F3]/60 dark:hover:bg-teal-950/50'
+                          ? 'bg-[var(--surface)] hover:bg-[var(--surface-2)]'
+                          : 'bg-teal-50/70 dark:bg-teal-950/35 hover:bg-teal-50 dark:hover:bg-teal-950/50'
                       }`}
                     >
                       <div className="flex items-start gap-3 min-w-0 flex-1">
-                        {/* Type Icon (T7) */}
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${getTypeBg(
-                            item.type
-                          )}`}
-                        >
-                          {getTypeIcon(item.type)}
+                        {/* Unread dot on left + Type Icon */}
+                        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+                          {!item.read && (
+                            <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full bg-[#008080] dark:bg-teal-400" />
+                          )}
+                          <div
+                            className={`flex h-10 w-10 items-center justify-center rounded-xl ${getTypeBg(
+                              item.type
+                            )}`}
+                          >
+                            {getTypeIcon(item.type)}
+                          </div>
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <h4
                               className={`text-xs sm:text-sm truncate ${
-                                item.read ? 'font-semibold text-gray-800 dark:text-[#E2E8F0]' : 'font-bold text-gray-900 dark:text-[#F1F5F9]'
+                                item.read ? 'font-semibold text-[var(--text-2)]' : 'font-bold text-[var(--text)]'
                               }`}
                             >
                               {item.title}
                             </h4>
-                            {!item.read && (
-                              <span className="h-2 w-2 rounded-full bg-[#008080] dark:bg-teal-400 shrink-0" />
-                            )}
                           </div>
                           <p className="text-xs text-gray-600 dark:text-[#CBD5E1] mt-0.5 leading-relaxed">
                             {item.message}

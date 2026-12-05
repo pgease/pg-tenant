@@ -28,7 +28,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-white px-6 py-12 transition-opacity duration-300 ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-between bg-[var(--bg)] text-[var(--text)] px-6 py-12 transition-opacity duration-300 ${
         fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >

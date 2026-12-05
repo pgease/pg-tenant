@@ -5,10 +5,10 @@ import { X } from "lucide-react";
 export type ChipTone = "teal" | "success" | "warning" | "error" | "info" | "neutral";
 
 const TONE_MAP: Record<ChipTone, string> = {
-  teal: "bg-[#E6F7F7] text-[#005F5F] border-[#99D5D5] dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800/70",
-  success: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70",
-  warning: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70",
-  error: "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70",
+  teal: "bg-[#E6F7F7] dark:bg-teal-950/60 text-[#005F5F] border-[#99D5D5] dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800/70",
+  success: "bg-emerald-50 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70",
+  warning: "bg-amber-50 text-amber-800 dark:text-amber-200 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70",
+  error: "bg-rose-50 text-rose-800 dark:text-rose-200 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70",
   info: "bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800/70",
   neutral: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700",
 };
@@ -87,7 +87,7 @@ export function Tabs<T extends string>({
   return (
     <div
       role="tablist"
-      className={`grid grid-flow-col auto-cols-fr gap-1 rounded-2xl border border-slate-200 bg-white p-1 ${className}`}
+      className={`grid grid-flow-col auto-cols-fr gap-1 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-1 ${className}`}
     >
       {tabs.map((tab) => {
         const active = tab.id === value;
@@ -101,14 +101,14 @@ export function Tabs<T extends string>({
             className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all cursor-pointer ${
               active
                 ? "bg-[#008080] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-[var(--text-2)] hover:text-[var(--text)]"
             }`}
           >
             <span className="truncate">{tab.label}</span>
             {tab.badge !== undefined && tab.badge > 0 && (
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
-                  active ? "bg-white/20 text-white" : "bg-[#E6F7F7] text-[#005F5F]"
+                  active ? "bg-white/20 text-white" : "bg-[#E6F7F7] dark:bg-teal-950/60 text-[#005F5F]"
                 }`}
               >
                 {tab.badge > 99 ? "99+" : tab.badge}

@@ -49,7 +49,9 @@ export const AppLayout: React.FC = () => {
       const y = window.scrollY || mainRef.current?.scrollTop || 0;
       setIsScrolled(y > 6);
     };
+    const isNative = Boolean((window as any).Capacitor?.isNativePlatform?.());
     const onViewportResize = () => {
+      if (isNative) return;
       const vv = window.visualViewport;
       const kbOpen = vv ? vv.height < window.innerHeight * 0.82 : false;
       document.body.classList.toggle('keyboard-open', kbOpen);
@@ -66,7 +68,9 @@ export const AppLayout: React.FC = () => {
       }).catch(() => {});
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.visualViewport?.addEventListener('resize', onViewportResize);
+    if (!isNative) {
+      window.visualViewport?.addEventListener('resize', onViewportResize);
+    }
     return () => {
       unsubTheme();
       window.removeEventListener('scroll', onScroll);

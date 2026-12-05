@@ -246,7 +246,7 @@ export const PaymentsPage: React.FC = () => {
       {alreadyPaidNotice && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 flex items-center justify-center shrink-0">
               <Check className="h-5 w-5" />
             </div>
             <div>
@@ -364,10 +364,10 @@ export const PaymentsPage: React.FC = () => {
                 <span
                   className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold ${
                     isRentPaid
-                      ? 'bg-emerald-100 text-emerald-800'
+                      ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200'
                       : balanceDue > 0 && duesStatus === 'OVERDUE'
-                      ? 'bg-red-100 text-red-800'
-                      : 'bg-amber-100 text-amber-800'
+                      ? 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-200'
+                      : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
                   }`}
                 >
                   {isRentPaid ? 'Paid' : balanceDue > 0 && duesStatus === 'OVERDUE' ? 'Overdue' : 'Pending'}
@@ -405,7 +405,7 @@ export const PaymentsPage: React.FC = () => {
                 </span>
                 <span
                   className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold ${
-                    isSecurityPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                    isSecurityPaid ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
                   }`}
                 >
                   {isSecurityPaid ? 'Paid' : 'Pending'}
@@ -448,7 +448,7 @@ export const PaymentsPage: React.FC = () => {
                   </span>
                   <span
                     className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-bold ${
-                      due.isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                      due.isPaid ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200' : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
                     }`}
                   >
                     {due.isPaid ? 'Paid' : 'Pending'}

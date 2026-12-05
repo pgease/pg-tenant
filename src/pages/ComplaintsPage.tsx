@@ -74,13 +74,27 @@ export const ComplaintsPage: React.FC = () => {
 
   useEffect(() => {
     const cid = searchParams.get('complaintId');
-    if (cid && complaints.length > 0) {
-      const match = complaints.find((c) => c.id === cid);
-      if (match) {
-        setSelectedComplaint(match);
-      }
+    if (!cid) return;
+    const match = complaints.find((c) => c.id === cid);
+    if (match) {
+      setSelectedComplaint(match);
+      setTimeout(() => {
+        document.getElementById(`complaint-card-${cid}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 150);
+    } else if (isAuthenticated && !loading) {
+      import('../services/apiClient').then(({ apiClient }) =>
+        apiClient
+          .get<Complaint>(`/tenants/complaints/${cid}`)
+          .then((res) => {
+            if (res.data?.id) {
+              setComplaints((prev) => (prev.some((p) => p.id === res.data.id) ? prev : [res.data, ...prev]));
+              setSelectedComplaint(res.data);
+            }
+          })
+          .catch(() => {}),
+      );
     }
-  }, [searchParams, complaints]);
+  }, [searchParams, complaints, isAuthenticated, loading]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,7 +206,7 @@ export const ComplaintsPage: React.FC = () => {
       </div>
 
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
           <span>{successMsg}</span>
         </div>
@@ -350,6 +364,7 @@ export const ComplaintsPage: React.FC = () => {
                 const isHighlighted = searchParams.get('complaintId') === item.id;
                 return (
                 <div
+                  id={`complaint-card-${item.id}`}
                   key={item.id}
                   onClick={() => setSelectedComplaint(item)}
                   className={`rounded-2xl border border-gray-100 dark:border-[#273244] ${borderAccent} ${
@@ -397,11 +412,23 @@ export const ComplaintsPage: React.FC = () => {
                     const findTs = (targets: string[]) => {
                       const entry = hist.find((h) => targets.includes(String(h.toStatus || h.status || '').toLowerCase()));
                       return entry?.createdAt
-                        ? new Date(entry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+                        ? new Date(entry.createdAt).toLocaleString('en-IN', {
+                            day: '2-digit',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                            hour12: true,
+                          })
                         : null;
                     };
                     const raisedTs = item.createdAt
-                      ? new Date(item.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+                      ? new Date(item.createdAt).toLocaleString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                          hour12: true,
+                        })
                       : null;
                     const progTs = findTs(['in_progress']);
                     const resTs = findTs(['resolved', 'closed']);

@@ -223,7 +223,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
               )}
 
               {successMsg && (
-                <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 border border-teal-200">
+                <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 dark:text-teal-200 border border-teal-200">
                   <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary" />
                   <span>{successMsg}</span>
                 </div>

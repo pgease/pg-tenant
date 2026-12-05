@@ -380,7 +380,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Wifi className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -400,7 +400,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <UtensilsCrossed className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -428,7 +428,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Receipt className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -448,7 +448,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <CreditCard className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -468,7 +468,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -496,7 +496,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Wrench className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -516,7 +516,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Clock className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -536,7 +536,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <DoorOpen className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -564,7 +564,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <BadgeCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -584,7 +584,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <FileSignature className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -613,7 +613,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Search className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -632,7 +632,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Bookmark className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -662,7 +662,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Bell className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -682,7 +682,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Globe className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -702,7 +702,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Info className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -732,7 +732,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Phone className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -752,7 +752,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -772,7 +772,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <HelpCircle className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -792,7 +792,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Star className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -812,7 +812,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Gift className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -832,7 +832,7 @@ export const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
                 <Shield className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -951,8 +951,8 @@ export const ProfilePage: React.FC = () => {
               <div
                 className={`rounded-2xl p-3 text-xs font-semibold flex items-center gap-2 ${
                   profileMsg.type === 'success'
-                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 border border-emerald-200'
-                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 border border-rose-200'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200'
+                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200'
                 }`}
               >
                 {profileMsg.type === 'success' ? (
@@ -967,7 +967,7 @@ export const ProfilePage: React.FC = () => {
             <div className="space-y-3">
               {/* Photo Upload in Edit Modal */}
               <div className="flex flex-col items-center justify-center py-1">
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#008080] bg-[#E6F3F3] font-bold text-[#008080] text-2xl overflow-hidden shadow-sm">
+                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#008080] bg-[#E6F3F3] dark:bg-teal-950/60 font-bold text-[#008080] text-2xl overflow-hidden shadow-sm">
                   {isUploadingPhoto ? (
                     <Loader2 className="h-7 w-7 animate-spin text-[#008080]" />
                   ) : tenantPhoto ? (
@@ -986,7 +986,7 @@ export const ProfilePage: React.FC = () => {
                   type="button"
                   disabled={isUploadingPhoto}
                   onClick={() => fileInputRef.current?.click()}
-                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-[#E6F3F3] hover:bg-teal-100 px-3 py-1 text-xs font-bold text-[#008080] transition-all active:scale-95"
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-[#E6F3F3] dark:bg-teal-950/60 hover:bg-teal-100 px-3 py-1 text-xs font-bold text-[#008080] transition-all active:scale-95"
                 >
                   <Camera className="h-3.5 w-3.5" />
                   <span>{tenantPhoto ? 'Change Photo' : 'Upload Photo'}</span>

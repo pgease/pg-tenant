@@ -32,7 +32,6 @@ const AMENITIES_LIST = [
   'RO Drinking Water',
   'Washing Machine',
   'Attached Washroom',
-  'CCTV Security',
   'Daily Cleaning',
   'Geyser',
 ];

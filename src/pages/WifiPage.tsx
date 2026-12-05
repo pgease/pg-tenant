@@ -75,7 +75,7 @@ export const WifiPage: React.FC = () => {
 
                 {net.password ? (
                   <div className="rounded-2xl border border-dashed border-teal-200 bg-teal-50 dark:bg-teal-950/50 p-4 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800">Password</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-200">Password</span>
                     <div className="flex items-center justify-center gap-2">
                       <span className="font-mono text-base font-bold text-[var(--text)]">
                         {isShown ? net.password : '••••••••••••'}
@@ -99,7 +99,7 @@ export const WifiPage: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs font-semibold text-teal-800">
+                  <div className="rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs font-semibold text-teal-800 dark:text-teal-200">
                     Open Network (No password required)
                   </div>
                 )}

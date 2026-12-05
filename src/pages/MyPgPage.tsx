@@ -332,7 +332,7 @@ export const MyPgPage: React.FC = () => {
                   </div>
                   <div className="mt-1">
                     {balanceDue > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#E6F3F3] border border-[#008080]/30 px-2 py-0.5 text-[10px] font-bold text-[#005F5F]">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#E6F3F3] dark:bg-teal-950/60 border border-[#008080]/30 px-2 py-0.5 text-[10px] font-bold text-[#005F5F]">
                         <Clock className="h-3 w-3 text-[#005F5F]" />
                         <span>Action Required</span>
                       </span>
@@ -357,7 +357,7 @@ export const MyPgPage: React.FC = () => {
                     {otherDuesList.map((d: any, i: number) => (
                       <span
                         key={d.id || i}
-                        className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 px-2 py-0.5 text-[10px] font-medium text-rose-900"
+                        className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 px-2 py-0.5 text-[10px] font-medium text-rose-900 dark:text-rose-200"
                       >
                         <span className="text-[var(--text-2)]">{d.title || d.dueType}:</span>
                         <span className="font-bold text-rose-700">₹{Number(d.amount).toLocaleString('en-IN')}</span>
@@ -373,7 +373,7 @@ export const MyPgPage: React.FC = () => {
                   <span className="font-semibold text-[var(--text-2)]">Deposit:</span>
                   <span className="font-bold text-[var(--text)]">₹{securityDeposit.toLocaleString('en-IN')}</span>
                   {securityDeposit > 0 && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${isSecurityPaid ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40' : 'text-[#005F5F] bg-[#E6F3F3]'}`}>
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${isSecurityPaid ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40' : 'text-[#005F5F] bg-[#E6F3F3] dark:bg-teal-950/60'}`}>
                       {isSecurityPaid ? '(Settled ✓)' : '(Pending)'}
                     </span>
                   )}
@@ -404,16 +404,16 @@ export const MyPgPage: React.FC = () => {
           {/* Agreements & KYC Legal Card */}
           <div
             onClick={() => setShowAgreementsKycModal(true)}
-            className="rounded-3xl border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/40 dark:from-indigo-950/40 dark:via-[#111827] dark:to-purple-950/30 p-4 flex items-center justify-between cursor-pointer hover:border-indigo-300 shadow-xs active:scale-[0.99] transition-all"
+            className="rounded-3xl border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/70 via-white dark:via-[#111827] to-purple-50/40 dark:from-indigo-950/40 dark:via-[#111827] dark:to-purple-950/30 p-4 flex items-center justify-between cursor-pointer hover:border-indigo-300 shadow-xs active:scale-[0.99] transition-all"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700 shadow-xs">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 shadow-xs">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs text-[var(--text)]">Agreements & Aadhaar KYC</span>
-                  <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
+                  <span className="rounded-full bg-indigo-100 dark:bg-indigo-950/60 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
                     Compliance
                   </span>
                 </div>
@@ -437,7 +437,7 @@ export const MyPgPage: React.FC = () => {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs text-[var(--text)]">Items Given to Me</span>
-                  <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-800">
+                  <span className="rounded-full bg-teal-100 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200">
                     Annexure A
                   </span>
                 </div>
@@ -470,7 +470,7 @@ export const MyPgPage: React.FC = () => {
                 onClick={() => navigate('/food')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
                   <Utensils className="h-5 w-5" />
                 </div>
                 <span className="text-[11px] font-bold text-[var(--text)] text-center">Meals</span>
@@ -520,7 +520,7 @@ export const MyPgPage: React.FC = () => {
                 onClick={() => navigate('/announcements')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
                   <BellRing className="h-5 w-5" />
                 </div>
                 <span className="text-[11px] font-bold text-[var(--text)] text-center leading-tight">Notice Board</span>
@@ -530,7 +530,7 @@ export const MyPgPage: React.FC = () => {
                 onClick={() => navigate('/notice')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
                   <Calendar className="h-5 w-5" />
                 </div>
                 <span className="text-[11px] font-bold text-[var(--text)] text-center">Notice</span>
@@ -575,7 +575,7 @@ export const MyPgPage: React.FC = () => {
         <div className="space-y-4 animate-fade-in">
           {/* Main Hero Card: No Active PG Stay */}
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm text-center space-y-4">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E6F7F7] text-[#008080]">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080]">
               <Bed className="h-9 w-9 stroke-[1.8]" />
             </div>
 
@@ -598,7 +598,7 @@ export const MyPgPage: React.FC = () => {
                   <span>Sign In to View Your PG</span>
                 </button>
               ) : (
-                <div className="rounded-2xl border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-4 py-3 text-xs font-semibold text-teal-900 leading-relaxed">
+                <div className="rounded-2xl border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-4 py-3 text-xs font-semibold text-teal-900 dark:text-teal-200 leading-relaxed">
                   Ask your PG owner to add you as a tenant in their PG Ease Manager app.
                 </div>
               )}
@@ -617,7 +617,7 @@ export const MyPgPage: React.FC = () => {
           {/* "What you get in My PG" Section */}
           <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6F3F3] text-[#005F5F]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F]">
                 <Star className="h-4 w-4 fill-amber-400 stroke-amber-500" />
               </span>
               <h3 className="text-sm font-bold text-[var(--text)]">What you get in My PG</h3>
@@ -625,7 +625,7 @@ export const MyPgPage: React.FC = () => {
 
             <div className="space-y-3.5 pt-1">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] text-[#008080] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080] shrink-0">
                   <Wifi className="h-5 w-5" />
                 </div>
                 <div>
@@ -637,7 +637,7 @@ export const MyPgPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] text-[#008080] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080] shrink-0">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
@@ -649,7 +649,7 @@ export const MyPgPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] text-[#008080] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080] shrink-0">
                   <Utensils className="h-5 w-5" />
                 </div>
                 <div>
@@ -661,7 +661,7 @@ export const MyPgPage: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] text-[#008080] shrink-0">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080] shrink-0">
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>

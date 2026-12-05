@@ -420,9 +420,9 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         {/* Content Container */}
         <div className="space-y-4">
           {/* Amount Due Card */}
-          <div className="rounded-2xl bg-gradient-to-br from-teal-500/10 via-emerald-50/40 to-white dark:from-teal-500/15 dark:via-[#1F2937] dark:to-[#111827] p-4 border border-teal-200/80 dark:border-teal-800/50 shadow-xs flex items-center justify-between">
+          <div className="rounded-2xl bg-gradient-to-br from-teal-500/10 via-emerald-50/40 to-white dark:to-[#111827] dark:from-teal-500/15 dark:via-[#1F2937] dark:to-[#111827] p-4 border border-teal-200/80 dark:border-teal-800/50 shadow-xs flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-bold text-teal-800 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-teal-800 dark:text-teal-200 uppercase tracking-wider">
                 Total Selected Payable
               </span>
               <p className="text-2xl font-black text-[var(--text)] mt-0.5 tracking-tight">
@@ -430,7 +430,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               </p>
             </div>
             <div className="text-right">
-              <span className="inline-flex items-center gap-1 rounded-full bg-teal-100/90 px-3 py-1 text-xs font-bold text-teal-900 border border-teal-200">
+              <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-teal-900 dark:text-teal-200 border border-teal-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-600 animate-pulse" />
                 {isCustomAmount ? 'Custom Amount' : `${(includeRent ? 1 : 0) + (includeSecurity ? 1 : 0) + (includeMisc ? 1 : 0)} Item(s)`}
               </span>
@@ -473,7 +473,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
             {/* Custom Amount Field (if toggled) */}
             {isCustomAmount ? (
               <div className="p-3 bg-[var(--surface)] rounded-xl border border-teal-200 space-y-1.5 animate-fade-in">
-                <label className="text-[11px] font-bold text-teal-900 flex items-center justify-between">
+                <label className="text-[11px] font-bold text-teal-900 dark:text-teal-200 flex items-center justify-between">
                   <span>Enter Custom Due / Partial Amount (₹)</span>
                   <span className="text-[10px] text-[var(--muted)] font-normal">e.g. ₹5,000</span>
                 </label>
@@ -958,7 +958,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               {paymentMode === 'cash' && (
                 <form onSubmit={handleCashSubmit} className="space-y-4 animate-fade-in">
                   <div className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-1.5 text-xs text-emerald-950">
-                    <div className="flex items-center gap-2 font-bold text-emerald-800">
+                    <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-200">
                       <Banknote className="h-4 w-4 text-emerald-600" />
                       <span>In-Person Cash Payment</span>
                     </div>

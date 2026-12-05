@@ -64,7 +64,7 @@ export const TenantInventoryModal: React.FC<TenantInventoryModalProps> = ({
             onClick={() => setActiveTab('bed')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold transition-all ${
               activeTab === 'bed'
-                ? 'bg-[var(--surface)] text-teal-800 shadow-sm border border-teal-100'
+                ? 'bg-[var(--surface)] text-teal-800 dark:text-teal-200 shadow-sm border border-teal-100'
                 : 'text-[var(--muted)] hover:text-gray-900'
             }`}
           >
@@ -76,7 +76,7 @@ export const TenantInventoryModal: React.FC<TenantInventoryModalProps> = ({
             onClick={() => setActiveTab('room')}
             className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl font-bold transition-all ${
               activeTab === 'room'
-                ? 'bg-[var(--surface)] text-teal-800 shadow-sm border border-teal-100'
+                ? 'bg-[var(--surface)] text-teal-800 dark:text-teal-200 shadow-sm border border-teal-100'
                 : 'text-[var(--muted)] hover:text-gray-900'
             }`}
           >
@@ -96,7 +96,7 @@ export const TenantInventoryModal: React.FC<TenantInventoryModalProps> = ({
             {/* Agreement Notice Banner */}
             <div className="rounded-2xl border border-teal-100 bg-teal-50 dark:bg-teal-950/50 p-3 flex items-start gap-2.5">
               <ShieldCheck className="h-4 w-4 text-teal-700 flex-shrink-0 mt-0.5" />
-              <div className="space-y-0.5 text-[11px] text-teal-900">
+              <div className="space-y-0.5 text-[11px] text-teal-900 dark:text-teal-200">
                 <span className="font-bold">E-Signed Rent Agreement Checklist</span>
                 <p className="text-teal-800/80 leading-relaxed">
                   These items were formally handed over at move-in as part of your digital rental agreement.

@@ -192,7 +192,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
         <button
           type="button"
           onClick={() => setShowFilters(true)}
-          className="flex-shrink-0 flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-3.5 py-1.5 text-xs font-bold text-teal-800 transition-all active:scale-95 whitespace-nowrap min-w-fit"
+          className="flex-shrink-0 flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-3.5 py-1.5 text-xs font-bold text-teal-800 dark:text-teal-200 transition-all active:scale-95 whitespace-nowrap min-w-fit"
         >
           <Filter className="h-3 w-3 text-primary" />
           <span>Filters</span>

@@ -212,7 +212,7 @@ export const NoticePage: React.FC = () => {
       </div>
 
       {msg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
           <span>{msg}</span>
         </div>
@@ -223,11 +223,11 @@ export const NoticePage: React.FC = () => {
           {/* Active Notice Status Card */}
           <div className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
+            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-200 font-bold text-sm">
               <Clock className="h-5 w-5 text-amber-600" />
               <span>Active Move-Out Notice</span>
             </div>
-            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+            <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:text-amber-200">
               Under Notice
             </span>
           </div>
@@ -241,14 +241,14 @@ export const NoticePage: React.FC = () => {
             </div>
             <div>
               <span className="text-[10px] text-[var(--muted)] block font-semibold">SCHEDULED VACATE</span>
-              <span className="font-bold text-amber-900 underline">
+              <span className="font-bold text-amber-900 dark:text-amber-200 underline">
                 {vacateDateVal ? formatDateToDDMMYYYY(vacateDateVal) : 'Scheduled'}
               </span>
             </div>
           </div>
 
           {daysLeft != null && (
-            <p className="text-xs font-semibold text-amber-800">
+            <p className="text-xs font-semibold text-amber-800 dark:text-amber-200">
               ⏳ {daysLeft > 0 ? `${daysLeft} days remaining until move-out` : daysLeft === 0 ? 'Vacating today' : 'Notice period completed'}
             </p>
           )}
@@ -264,7 +264,7 @@ export const NoticePage: React.FC = () => {
               setShowCancelConfirmModal(true);
             }}
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-[var(--surface)] py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100/50 disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-[var(--surface)] py-2.5 text-xs font-bold text-amber-800 dark:text-amber-200 hover:bg-amber-100/50 disabled:opacity-50"
           >
             {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
             <span>Cancel Notice Request</span>
@@ -288,15 +288,15 @@ export const NoticePage: React.FC = () => {
               </div>
 
               {checkoutSummary.status === 'agreed' ? (
-                <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                <span className="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-200 flex items-center gap-1">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Agreed
                 </span>
               ) : checkoutSummary.status === 'disputed' ? (
-                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800 flex items-center gap-1">
+                <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-1 text-[11px] font-bold text-amber-800 dark:text-amber-200 flex items-center gap-1">
                   <ShieldAlert className="h-3.5 w-3.5" /> Disputed
                 </span>
               ) : (
-                <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-bold text-blue-800">
+                <span className="rounded-full bg-blue-100 dark:bg-blue-950/60 px-2.5 py-1 text-[11px] font-bold text-blue-800 dark:text-blue-200">
                   Pending Review
                 </span>
               )}
@@ -319,11 +319,11 @@ export const NoticePage: React.FC = () => {
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full capitalize ${
                           item.status === 'ok'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200'
                             : item.status === 'damaged'
-                            ? 'bg-amber-100 text-amber-800'
+                            ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-200'
                             : item.status === 'missing'
-                            ? 'bg-rose-100 text-rose-800'
+                            ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200'
                             : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)]'
                         }`}
                       >
@@ -384,12 +384,12 @@ export const NoticePage: React.FC = () => {
 
             {/* User Acknowledgment status or Actions */}
             {checkoutSummary.status === 'agreed' ? (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3 text-xs text-emerald-800 flex items-center gap-2">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3 text-xs text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
                 <span>You have accepted the inventory inspection and final refund settlement.</span>
               </div>
             ) : checkoutSummary.status === 'disputed' ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 space-y-1">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 dark:text-amber-200 space-y-1">
                 <div className="flex items-center gap-2 font-bold">
                   <ShieldAlert className="h-4 w-4 text-amber-600 flex-shrink-0" />
                   <span>Dispute Recorded</span>
@@ -414,7 +414,7 @@ export const NoticePage: React.FC = () => {
                   type="button"
                   onClick={() => setDisputeModalOpen(true)}
                   disabled={acknowledging}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 py-3 text-xs font-bold text-amber-900 hover:bg-amber-100 active:scale-95 transition-all disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 py-3 text-xs font-bold text-amber-900 dark:text-amber-200 hover:bg-amber-100 active:scale-95 transition-all disabled:opacity-50"
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-amber-700" />
                   <span>Raise Dispute</span>
