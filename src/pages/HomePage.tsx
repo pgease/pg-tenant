@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BottomSheet } from '../components/shared/UiKit';
+import { BottomSheet, SoftBlock } from '../components/shared/UiKit';
 import { useAuth } from '../context/AuthContext';
 import { sanitizeDisplayName } from '../utils/formatters';
 import {
@@ -38,6 +38,8 @@ export const HomePage: React.FC = () => {
   const {
     isAuthenticated,
     isLinkedTenant,
+    isLoading: authLoading,
+    isCheckingTenancy,
     propertyDetails,
     checkTenancy,
     tenant,
@@ -49,14 +51,23 @@ export const HomePage: React.FC = () => {
   const [nameInput, setNameInput] = useState<string>(tenant?.name || '');
   const [savingName, setSavingName] = useState<boolean>(false);
 
+  const cachedHome = (() => {
+    try {
+      const raw = localStorage.getItem('pgease_tenant_home_cache_v1');
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  })();
+
   // Live resident widgets data
-  const [todayDining, setTodayDining] = useState<any>(null);
-  const [rentDues, setRentDues] = useState<RentCollectionDetails | null>(null);
-  const [hasUnreadNotices, setHasUnreadNotices] = useState<boolean>(false);
-  const [agreements, setAgreements] = useState<any[]>([]);
-  const [kycData, setKycData] = useState<any | null>(null);
+  const [todayDining, setTodayDining] = useState<any>(cachedHome?.todayDining ?? null);
+  const [rentDues, setRentDues] = useState<RentCollectionDetails | null>(cachedHome?.rentDues ?? null);
+  const [hasUnreadNotices, setHasUnreadNotices] = useState<boolean>(Boolean(cachedHome?.hasUnreadNotices));
+  const [agreements, setAgreements] = useState<any[]>(Array.isArray(cachedHome?.agreements) ? cachedHome.agreements : []);
+  const [kycData, setKycData] = useState<any | null>(cachedHome?.kycData ?? null);
   const [showPayModal, setShowPayModal] = useState<boolean>(false);
-  const [loadingData, setLoadingData] = useState<boolean>(true);
+  const [loadingData, setLoadingData] = useState<boolean>(!cachedHome);
   const [guestQuery, setGuestQuery] = useState<string>('');
   const [featuredPgs, setFeaturedPgs] = useState<any[]>([]);
   const [loadingFeatured, setLoadingFeatured] = useState<boolean>(false);
@@ -85,15 +96,33 @@ export const HomePage: React.FC = () => {
           tenantService.getKycStatus(),
         ]);
 
+        let nextUnread = hasUnreadNotices;
+        let nextAgreements = agreements;
+        let nextKyc = kycData;
         if (noticesRes.status === 'fulfilled') {
-          setHasUnreadNotices(Array.isArray(noticesRes.value) && noticesRes.value.length > 0);
+          nextUnread = Array.isArray(noticesRes.value) && noticesRes.value.length > 0;
+          setHasUnreadNotices(nextUnread);
         }
         if (agreementsRes.status === 'fulfilled') {
-          setAgreements(Array.isArray(agreementsRes.value) ? agreementsRes.value : []);
+          nextAgreements = Array.isArray(agreementsRes.value) ? agreementsRes.value : [];
+          setAgreements(nextAgreements);
         }
         if (kycRes.status === 'fulfilled') {
-          setKycData(kycRes.value);
+          nextKyc = kycRes.value;
+          setKycData(nextKyc);
         }
+        try {
+          localStorage.setItem(
+            'pgease_tenant_home_cache_v1',
+            JSON.stringify({
+              hasUnreadNotices: nextUnread,
+              agreements: nextAgreements,
+              kycData: nextKyc,
+              todayDining,
+              rentDues,
+            }),
+          );
+        } catch {}
       }
 
       if (isLinkedTenant) {
@@ -102,6 +131,8 @@ export const HomePage: React.FC = () => {
           tenantService.getRentDues(),
         ]);
 
+        let nextDining = todayDining;
+        let nextDues = rentDues;
         if (diningRes.status === 'fulfilled') {
           const rawList = Array.isArray(diningRes.value?.schedule)
             ? diningRes.value.schedule
@@ -110,12 +141,24 @@ export const HomePage: React.FC = () => {
             : [];
           const todayDayOfWeek = new Date().getDay();
           const found = rawList.find((item: any) => Number(item.dayOfWeek) === todayDayOfWeek);
-          if (found) setTodayDining(found);
+          if (found) {
+            nextDining = found;
+            setTodayDining(found);
+          }
         }
 
         if (duesRes.status === 'fulfilled' && duesRes.value) {
+          nextDues = duesRes.value;
           setRentDues(duesRes.value);
         }
+        try {
+          const prevRaw = localStorage.getItem('pgease_tenant_home_cache_v1');
+          const prev = prevRaw ? JSON.parse(prevRaw) : {};
+          localStorage.setItem(
+            'pgease_tenant_home_cache_v1',
+            JSON.stringify({ ...prev, todayDining: nextDining, rentDues: nextDues }),
+          );
+        } catch {}
       }
     } finally {
       setLoadingData(false);
@@ -158,7 +201,22 @@ export const HomePage: React.FC = () => {
     .slice(0, 2)
     .toUpperCase();
 
-  // If visitor is NOT authenticated -> Show the full PG Discovery & Search Portal
+  // Wait for auth/tenancy check before deciding linked vs discovery view (prevents discovery flash)
+  if (authLoading || isCheckingTenancy) {
+    return (
+      <div className="space-y-4 pt-2 pb-6">
+        <div className="h-12 w-48 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />
+        <div className="h-44 w-full rounded-3xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />
+        <div className="h-32 w-full rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />
+        <div className="grid grid-cols-2 gap-3">
+          <div className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />
+          <div className="h-24 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse" />
+        </div>
+      </div>
+    );
+  }
+
+  // If visitor is NOT linked -> Show the PG Discovery & Search Portal
   if (!isLinkedTenant) {
     return (
       <div className="space-y-4 pt-1 pb-6 animate-fade-in">
@@ -747,10 +805,12 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
 
-              <div className="space-y-2">
-                {/* Row 1 (56dp): Aadhaar KYC */}
-                <div
-                  role="button"
+              <div className="grid grid-cols-2 gap-3">
+                <SoftBlock
+                  tone={isKycVerified ? 'green' : 'teal'}
+                  icon={<ShieldCheck className="h-4 w-4" />}
+                  title="Aadhaar KYC"
+                  subtitle={isKycVerified ? 'Verified' : 'Verify via DigiLocker'}
                   onClick={() => {
                     if (kycData?.directLink) {
                       window.open(kycData.directLink, '_blank');
@@ -758,38 +818,12 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-[var(--surface-2)]/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
-                      <ShieldCheck className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-gray-900 dark:text-[#F1F5F9]">Aadhaar KYC</span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
-                            isKycVerified
-                              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200'
-                              : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
-                          }`}
-                        >
-                          {isKycVerified ? 'Verified' : 'Pending'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-gray-500 dark:text-[#94A3B8] truncate mt-0.5">
-                        Verify your identity with DigiLocker.
-                      </p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-xs font-bold text-[#008080] dark:text-teal-300 flex items-center gap-0.5">
-                    {isKycVerified ? 'View ›' : 'Verify ›'}
-                  </span>
-                </div>
-
-                {/* Row 2 (56dp): Rental Agreement */}
-                <div
-                  role="button"
+                />
+                <SoftBlock
+                  tone={isAgreementSigned ? 'green' : 'indigo'}
+                  icon={<FileSignature className="h-4 w-4" />}
+                  title="Rent Agreement"
+                  subtitle={isAgreementSigned ? 'Signed' : 'Pending sign'}
                   onClick={() => {
                     const signUrl = readyToSignAgreement?.signUrl || readyToSignAgreement?.signingUrl;
                     if (signUrl) {
@@ -798,34 +832,7 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-[var(--surface-2)]/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">
-                      <FileSignature className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-gray-900 dark:text-[#F1F5F9]">Rental Agreement</span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
-                            isAgreementSigned
-                              ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200'
-                              : 'bg-[#CCE6E6] text-[#005F5F] dark:bg-teal-950/70 dark:text-teal-200'
-                          }`}
-                        >
-                          {isAgreementSigned ? 'Signed' : 'Pending'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-gray-500 dark:text-[#94A3B8] truncate mt-0.5">
-                        {isAgreementSigned ? 'Digital tenancy agreement active.' : 'Digital tenancy lease agreement.'}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 text-xs font-bold text-[#008080] dark:text-teal-300 flex items-center gap-0.5">
-                    {isAgreementSigned ? 'View ›' : 'Sign ›'}
-                  </span>
-                </div>
+                />
               </div>
             </div>
           )}

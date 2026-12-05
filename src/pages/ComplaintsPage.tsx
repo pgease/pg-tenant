@@ -30,6 +30,13 @@ const CATEGORIES = [
   'Other',
 ];
 
+function normalizeComplaintStatus(status?: string | null): string {
+  const s = String(status ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+  if (s === 'in_progress' || s === 'inprogress' || s === 'started') return 'in_progress';
+  if (s === 'resolved' || s === 'closed' || s === 'done') return 'resolved';
+  return 'open';
+}
+
 export const ComplaintsPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -221,16 +228,26 @@ export const ComplaintsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Issue Category</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
-            >
-              {CATEGORIES.filter((c) => c !== 'All').map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
+            <label className="text-xs font-bold text-[var(--text-2)] block mb-2">Issue Category</label>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.filter((c) => c !== 'All').map((c) => {
+                const active = category === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setCategory(c)}
+                    className={`h-9 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[#008080] text-white border-[#008080]'
+                        : 'bg-[var(--surface-2)] text-[var(--text-2)] border-[var(--border)] hover:border-[#008080]'
+                    }`}
+                  >
+                    {c}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div>
@@ -355,10 +372,11 @@ export const ComplaintsPage: React.FC = () => {
           ) : (
             <div className="space-y-2.5">
               {filtered.map((item) => {
+                const normStatus = normalizeComplaintStatus(item.status);
                 const borderAccent =
-                  item.status === 'resolved' || item.status === 'closed'
+                  normStatus === 'resolved'
                     ? 'border-l-4 border-l-emerald-500'
-                    : item.status === 'in_progress'
+                    : normStatus === 'in_progress'
                     ? 'border-l-4 border-l-sky-500'
                     : 'border-l-4 border-l-amber-500';
                 const isHighlighted = searchParams.get('complaintId') === item.id;
@@ -388,16 +406,16 @@ export const ComplaintsPage: React.FC = () => {
 
                     <Chip
                       label={
-                        item.status === 'resolved' || item.status === 'closed'
+                        normStatus === 'resolved'
                           ? 'Resolved'
-                          : item.status === 'in_progress'
+                          : normStatus === 'in_progress'
                           ? 'In Progress'
                           : 'Pending'
                       }
                       tone={
-                        item.status === 'resolved' || item.status === 'closed'
+                        normStatus === 'resolved'
                           ? 'success'
-                          : item.status === 'in_progress'
+                          : normStatus === 'in_progress'
                           ? 'info'
                           : 'warning'
                       }
@@ -410,7 +428,7 @@ export const ComplaintsPage: React.FC = () => {
                   {(() => {
                     const hist: any[] = Array.isArray((item as any).statusHistory) ? (item as any).statusHistory : [];
                     const findTs = (targets: string[]) => {
-                      const entry = hist.find((h) => targets.includes(String(h.toStatus || h.status || '').toLowerCase()));
+                      const entry = hist.find((h) => targets.includes(normalizeComplaintStatus(h.toStatus || h.status)));
                       return entry?.createdAt
                         ? new Date(entry.createdAt).toLocaleString('en-IN', {
                             day: '2-digit',
@@ -431,7 +449,7 @@ export const ComplaintsPage: React.FC = () => {
                         })
                       : null;
                     const progTs = findTs(['in_progress']);
-                    const resTs = findTs(['resolved', 'closed']);
+                    const resTs = findTs(['resolved']);
                     return (
                       <div className="grid grid-cols-3 gap-1 pt-1 text-[10px] text-gray-500 dark:text-[#94A3B8]">
                         <div>
@@ -439,13 +457,13 @@ export const ComplaintsPage: React.FC = () => {
                           {raisedTs && <span className="text-[9px] opacity-80">{raisedTs}</span>}
                         </div>
                         <div className="text-center">
-                          <span className={item.status === 'in_progress' || item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-sky-700 dark:text-sky-300 block' : 'opacity-50 block'}>
+                          <span className={normStatus === 'in_progress' || normStatus === 'resolved' ? 'font-semibold text-sky-700 dark:text-sky-300 block' : 'opacity-50 block'}>
                             In Progress
                           </span>
                           {progTs && <span className="text-[9px] opacity-80">{progTs}</span>}
                         </div>
                         <div className="text-right">
-                          <span className={item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-emerald-700 dark:text-emerald-300 block' : 'opacity-50 block'}>
+                          <span className={normStatus === 'resolved' ? 'font-semibold text-emerald-700 dark:text-emerald-300 block' : 'opacity-50 block'}>
                             Resolved
                           </span>
                           {resTs && <span className="text-[9px] opacity-80">{resTs}</span>}

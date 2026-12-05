@@ -35,7 +35,7 @@ export function Chip({
   return (
     <Comp
       {...(onClick ? { type: "button" as const, onClick } : {})}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${activeStyle} ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 h-9 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${activeStyle} ${
         onClick ? "cursor-pointer active:scale-95" : ""
       } ${className}`}
     >
@@ -57,7 +57,7 @@ export function ChipGroup<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={`flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 ${className}`}>
+    <div className={`flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pr-6 pb-1 ${className}`}>
       {items.map((item) => {
         const isActive = item.id === value;
         return (
@@ -70,6 +70,100 @@ export function ChipGroup<T extends string>({
         );
       })}
     </div>
+  );
+}
+
+export const FilterChip = Chip;
+export const SegmentedChips = ChipGroup;
+
+const SOFT_TONE_CLASSES: Record<string, string> = {
+  teal: "bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-300",
+  green: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300",
+  indigo: "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300",
+  amber: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300",
+};
+
+export function SoftBlock({
+  icon,
+  title,
+  subtitle,
+  tone = "teal",
+  right,
+  onClick,
+  className = "",
+}: {
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  tone?: "teal" | "green" | "indigo" | "amber";
+  right?: React.ReactNode;
+  onClick?: () => void;
+  className?: string;
+}) {
+  const Comp = onClick ? "button" : "div";
+  return (
+    <Comp
+      {...(onClick ? { type: "button" as const, onClick } : {})}
+      className={`rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-left flex flex-col gap-3 shadow-xs w-full transition-transform ${
+        onClick ? "cursor-pointer active:scale-[0.98]" : ""
+      } ${className}`}
+    >
+      <div className="flex items-center justify-between w-full gap-2">
+        <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${SOFT_TONE_CLASSES[tone] || SOFT_TONE_CLASSES.teal}`}>
+          {icon}
+        </div>
+        {right}
+      </div>
+      <div className="min-w-0 w-full">
+        <div className="text-[14px] font-semibold text-[var(--text)] whitespace-normal leading-snug">
+          {title}
+        </div>
+        {subtitle && (
+          <div className="text-[12px] text-[var(--muted)] whitespace-normal leading-snug mt-0.5">
+            {subtitle}
+          </div>
+        )}
+      </div>
+    </Comp>
+  );
+}
+
+export function StatTile({
+  icon,
+  value,
+  label,
+  sub,
+  tone = "teal",
+  onClick,
+  className = "",
+}: {
+  icon: React.ReactNode;
+  value: React.ReactNode;
+  label: string;
+  sub?: React.ReactNode;
+  tone?: "teal" | "green" | "indigo" | "amber";
+  onClick?: () => void;
+  className?: string;
+}) {
+  const Comp = onClick ? "button" : "div";
+  return (
+    <Comp
+      {...(onClick ? { type: "button" as const, onClick } : {})}
+      className={`rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-left flex flex-col items-start gap-2 shadow-xs w-full ${
+        onClick ? "cursor-pointer active:scale-[0.98]" : ""
+      } ${className}`}
+    >
+      <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${SOFT_TONE_CLASSES[tone] || SOFT_TONE_CLASSES.teal}`}>
+        {icon}
+      </div>
+      <div className="min-w-0 w-full">
+        <div className="text-[20px] font-bold text-[var(--text)] tabular-nums leading-tight">{value}</div>
+        <div className="text-[12px] font-medium text-[var(--muted)] whitespace-normal leading-snug mt-0.5">
+          {label}
+        </div>
+        {sub && <div className="text-[11px] text-[var(--muted)] whitespace-normal leading-snug mt-0.5">{sub}</div>}
+      </div>
+    </Comp>
   );
 }
 

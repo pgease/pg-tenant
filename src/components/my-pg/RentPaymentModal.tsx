@@ -498,28 +498,26 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 {effectiveRent > 0 && (
                   <div
                     onClick={() => setIncludeRent(!includeRent)}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
+                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                       includeRent
                         ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
                         : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                        includeRent ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
-                      }`}>
-                        {includeRent && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <Home className="h-3.5 w-3.5 text-primary" />
-                          <span className="font-bold text-[var(--text)]">{dues?.lineItems?.rent?.title || 'Monthly Room Rent'}</span>
-                        </div>
-                        <span className="text-[10px] text-[var(--muted)] block">{dues?.period?.label || 'Current Month'} cycle</span>
-                      </div>
+                    <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all shrink-0 ${
+                      includeRent ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
+                    }`}>
+                      {includeRent && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                     </div>
-                    <div className="text-right">
-                      <span className="font-black text-[var(--text)] block">₹{effectiveRent.toLocaleString('en-IN')}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <Home className="h-3.5 w-3.5 text-primary shrink-0" />
+                        <span className="font-bold text-[var(--text)] truncate">{dues?.lineItems?.rent?.title || 'Monthly Room Rent'}</span>
+                      </div>
+                      <span className="text-[10px] text-[var(--muted)] block truncate">{dues?.period?.label || 'Current Month'} cycle</span>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveRent.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${dues?.status === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {dues?.status === 'paid' ? 'Paid ✓' : 'Due'}
                       </span>
@@ -531,28 +529,26 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 {effectiveSecurity > 0 && (
                   <div
                     onClick={() => setIncludeSecurity(!includeSecurity)}
-                    className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
+                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
                       includeSecurity
                         ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
                         : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                        includeSecurity ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
-                      }`}>
-                        {includeSecurity && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                          <span className="font-bold text-[var(--text)]">{dues?.lineItems?.securityDeposit?.title || 'Security Deposit'}</span>
-                        </div>
-                        <span className="text-[10px] text-[var(--muted)] block">Refundable caution deposit</span>
-                      </div>
+                    <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all shrink-0 ${
+                      includeSecurity ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
+                    }`}>
+                      {includeSecurity && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                     </div>
-                    <div className="text-right">
-                      <span className="font-black text-[var(--text)] block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                        <span className="font-bold text-[var(--text)] truncate">{dues?.lineItems?.securityDeposit?.title || 'Security Deposit'}</span>
+                      </div>
+                      <span className="text-[10px] text-[var(--muted)] block truncate">Refundable caution deposit</span>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${isSecurityPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {isSecurityPaid ? 'Secured ✓' : 'Deposit Due'}
                       </span>
