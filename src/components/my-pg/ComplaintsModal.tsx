@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  X,
   Wrench,
   Plus,
   Upload,
@@ -11,6 +10,7 @@ import {
   Image,
 } from 'lucide-react';
 import { tenantService, type Complaint } from '../../services/tenantService';
+import { BottomSheet } from '../shared/UiKit';
 
 interface ComplaintsModalProps {
   isOpen: boolean;
@@ -18,7 +18,7 @@ interface ComplaintsModalProps {
 }
 
 const CATEGORIES = ['Plumbing', 'Electrical', 'Cleanliness', 'WiFi & Internet', 'Appliance', 'Food & Dining', 'Other'];
-const PRIORITIES = ['low', 'medium', 'high', 'urgent'];
+const PRIORITIES = ['low', 'medium', 'high'];
 
 export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState<'list' | 'raise'>('list');
@@ -97,35 +97,25 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="flex flex-col w-full max-w-md max-h-[92dvh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
-              <Wrench className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brandText">Complaints & Repairs</h2>
-              <p className="text-[11px] text-brandText-muted">Raise & Track Maintenance Tickets</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText tap-target"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <BottomSheet
+      open={isOpen}
+      onClose={onClose}
+      title="Complaints & Repairs"
+      subtitle="Report & track maintenance requests"
+      icon={
+        <div className="h-8 w-8 rounded-xl bg-teal-50 dark:bg-teal-950/60 flex items-center justify-center text-primary dark:text-teal-300 font-bold shrink-0">
+          <Wrench className="h-4 w-4" />
         </div>
-
+      }
+    >
         {/* Tab Selector */}
-        <div className="grid grid-cols-2 gap-2 border-b border-gray-100 bg-gray-50/60 p-2">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-100 dark:border-[#273244] bg-gray-50/60 dark:bg-[#1E293B] p-1.5">
           <button
             onClick={() => setActiveTab('list')}
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
               activeTab === 'list'
-                ? 'bg-white text-primary shadow-sm'
-                : 'text-brandText-muted hover:text-brandText'
+                ? 'bg-white dark:bg-[#111827] text-primary dark:text-teal-300 shadow-sm'
+                : 'text-brandText-muted dark:text-[#94A3B8] hover:text-brandText dark:hover:text-[#F1F5F9]'
             }`}
           >
             <Clock className="h-3.5 w-3.5" />
@@ -137,7 +127,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
               activeTab === 'raise'
                 ? 'bg-primary text-white shadow-sm'
-                : 'text-brandText-muted hover:text-brandText'
+                : 'text-brandText-muted dark:text-[#94A3B8] hover:text-brandText dark:hover:text-[#F1F5F9]'
             }`}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -146,7 +136,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
         </div>
 
         {/* Tab Content */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+        <div className="space-y-3">
           {activeTab === 'list' && (
             <div className="space-y-3 animate-fade-in">
               {loading ? (
@@ -353,7 +343,6 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
             </form>
           )}
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 };

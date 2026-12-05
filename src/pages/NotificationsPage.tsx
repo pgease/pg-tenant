@@ -21,6 +21,8 @@ interface NotificationItem {
   createdAt: Date;
   type: 'notice' | 'complaint' | 'payment' | 'general';
   read: boolean;
+  deepLink?: string;
+  complaintId?: string;
 }
 
 function formatRelativeTime(date: Date): string {
@@ -85,6 +87,8 @@ export const NotificationsPage: React.FC = () => {
                   createdAt: d,
                   type,
                   read: Boolean(n.isRead),
+                  deepLink: n.deepLink || n.metadata?.deepLink,
+                  complaintId: n.complaintId || n.metadata?.complaintId,
                 };
               })
             );
@@ -234,8 +238,10 @@ export const NotificationsPage: React.FC = () => {
                       key={item.id}
                       onClick={() => {
                         if (!item.read) void markOneAsRead(item.id);
-                        if (String(item.type || '').toLowerCase() === 'complaint' || /complaint/i.test(item.title || '')) {
-                          navigate('/complaints');
+                        if (item.deepLink) {
+                          navigate(item.deepLink);
+                        } else if (String(item.type || '').toLowerCase() === 'complaint' || /complaint/i.test(item.title || '')) {
+                          navigate(item.complaintId ? `/complaints?complaintId=${item.complaintId}` : '/complaints');
                         }
                       }}
                       className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors cursor-pointer ${

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { searchService } from '../services/searchService';
 import { useAuth } from '../context/AuthContext';
+import { toast } from '../components/ui/use-toast';
 
 export const PgDetailPage: React.FC = () => {
   const { idOrSlug } = useParams<{ idOrSlug: string }>();
@@ -31,6 +32,8 @@ export const PgDetailPage: React.FC = () => {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [inquirySending, setInquirySending] = useState<boolean>(false);
+  const [inquirySent, setInquirySent] = useState<boolean>(false);
 
   useEffect(() => {
     if (!idOrSlug) return;
@@ -154,11 +157,7 @@ export const PgDetailPage: React.FC = () => {
     ...(Array.isArray(listing.amenities) ? listing.amenities : []),
   ];
   const normalizeItemKey = (val: string) =>
-    val
-      .toLowerCase()
-      .replace(/24x7|24\/7|surveillance|security|facility|available|free|included/g, '')
-      .replace(/[^a-z0-9]/g, '')
-      .trim();
+    val.toLowerCase().trim().replace(/\s+/g, ' ');
 
   const uniqueAmenities: string[] = [];
   const seenAmenity = new Set<string>();
@@ -464,13 +463,30 @@ export const PgDetailPage: React.FC = () => {
           <div className="flex items-center gap-2.5 w-full">
             <button
               type="button"
+              disabled={inquirySending || inquirySent}
               onClick={async () => {
-                await searchService.recordContactClick(property.id, 'inquiry' as any);
-                alert('Inquiry sent! The owner will reach out to you shortly.');
+                if (!isAuthenticated) {
+                  navigate(`/login?redirect=${encodeURIComponent(`/pg/${property.slug || idOrSlug}`)}`);
+                  return;
+                }
+                setInquirySending(true);
+                try {
+                  await searchService.sendInquiry(property.id);
+                  setInquirySent(true);
+                  toast({ title: 'Inquiry sent', description: 'The owner will reach out to you shortly.' });
+                } catch (err: any) {
+                  toast({
+                    title: 'Could not send inquiry',
+                    description: err?.response?.data?.message || 'Please try again.',
+                    variant: 'destructive',
+                  });
+                } finally {
+                  setInquirySending(false);
+                }
               }}
-              className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-[#008080] bg-[#E6F7F7] dark:bg-teal-950/60 py-3 text-xs font-bold text-[#005F5F] dark:text-teal-200 shadow-sm active:scale-95 transition-all tap-target"
+              className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl border border-[#008080] bg-[#E6F7F7] dark:bg-teal-950/60 py-3 text-xs font-bold text-[#005F5F] dark:text-teal-200 shadow-sm active:scale-95 transition-all tap-target disabled:opacity-75"
             >
-              Send Inquiry
+              {inquirySending ? 'Sending...' : inquirySent ? 'Inquiry sent ✓' : 'Send Inquiry'}
             </button>
 
             <a
@@ -497,13 +513,30 @@ export const PgDetailPage: React.FC = () => {
           <div className="w-full space-y-1.5">
             <button
               type="button"
+              disabled={inquirySending || inquirySent}
               onClick={async () => {
-                await searchService.recordContactClick(property.id, 'inquiry' as any);
-                alert('Inquiry sent! The owner will contact you on your registered number.');
+                if (!isAuthenticated) {
+                  navigate(`/login?redirect=${encodeURIComponent(`/pg/${property.slug || idOrSlug}`)}`);
+                  return;
+                }
+                setInquirySending(true);
+                try {
+                  await searchService.sendInquiry(property.id);
+                  setInquirySent(true);
+                  toast({ title: 'Inquiry sent', description: 'The owner will contact you on your registered number.' });
+                } catch (err: any) {
+                  toast({
+                    title: 'Could not send inquiry',
+                    description: err?.response?.data?.message || 'Please try again.',
+                    variant: 'destructive',
+                  });
+                } finally {
+                  setInquirySending(false);
+                }
               }}
-              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3 text-xs font-bold text-white shadow-md active:scale-95 transition-all tap-target"
+              className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3 text-xs font-bold text-white shadow-md active:scale-95 transition-all tap-target disabled:opacity-75"
             >
-              Send Inquiry
+              {inquirySending ? 'Sending...' : inquirySent ? 'Inquiry sent ✓' : 'Send Inquiry'}
             </button>
             <p className="text-center text-[11px] font-medium text-gray-500 dark:text-[#94A3B8]">
               The owner will contact you on your registered number.

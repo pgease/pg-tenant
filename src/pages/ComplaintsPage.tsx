@@ -10,13 +10,13 @@ import {
   Loader2,
   RefreshCw,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { tenantService, type Complaint } from '../services/tenantService';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
 import { useAuth } from '../context/AuthContext';
 import { toast, toastError } from '../components/ui/use-toast';
-import { Chip, ChipGroup } from '../components/shared/UiKit';
+import { BottomSheet, Chip, ChipGroup } from '../components/shared/UiKit';
 
 const CATEGORIES = [
   'All',
@@ -32,12 +32,14 @@ const CATEGORIES = [
 
 export const ComplaintsPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { isAuthenticated, isLinkedTenant } = useAuth();
 
   const [complaints, setComplaints] = useState<Complaint[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [showRaiseForm, setShowRaiseForm] = useState(false);
+  const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
 
   // Form state
   const [subject, setSubject] = useState('');
@@ -70,6 +72,16 @@ export const ComplaintsPage: React.FC = () => {
     loadComplaints();
   }, [isAuthenticated]);
 
+  useEffect(() => {
+    const cid = searchParams.get('complaintId');
+    if (cid && complaints.length > 0) {
+      const match = complaints.find((c) => c.id === cid);
+      if (match) {
+        setSelectedComplaint(match);
+      }
+    }
+  }, [searchParams, complaints]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !description.trim()) {
@@ -91,7 +103,7 @@ export const ComplaintsPage: React.FC = () => {
       }
 
       const normalizedPriority = String(priority || 'medium').toLowerCase();
-      const validPriority = ['low', 'medium', 'high', 'urgent'].includes(normalizedPriority)
+      const validPriority = ['low', 'medium', 'high'].includes(normalizedPriority)
         ? normalizedPriority
         : 'medium';
 
@@ -328,10 +340,21 @@ export const ComplaintsPage: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-2.5">
-              {filtered.map((item) => (
+              {filtered.map((item) => {
+                const borderAccent =
+                  item.status === 'resolved' || item.status === 'closed'
+                    ? 'border-l-4 border-l-emerald-500'
+                    : item.status === 'in_progress'
+                    ? 'border-l-4 border-l-sky-500'
+                    : 'border-l-4 border-l-amber-500';
+                const isHighlighted = searchParams.get('complaintId') === item.id;
+                return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-sm space-y-2.5"
+                  onClick={() => setSelectedComplaint(item)}
+                  className={`rounded-2xl border border-gray-100 dark:border-[#273244] ${borderAccent} ${
+                    isHighlighted ? 'ring-2 ring-[#008080]' : ''
+                  } bg-white dark:bg-[#111827] p-4 shadow-sm space-y-2.5 cursor-pointer active:scale-[0.99] transition-transform`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -415,11 +438,97 @@ export const ComplaintsPage: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
       )}
+
+      {/* Complaint Detail + Full Status History Sheet */}
+      <BottomSheet
+        open={Boolean(selectedComplaint)}
+        onClose={() => setSelectedComplaint(null)}
+        title={selectedComplaint?.subject || 'Complaint Details'}
+        subtitle={
+          selectedComplaint
+            ? `${selectedComplaint.category || 'General'}${selectedComplaint.ticketNumber ? ` · #${selectedComplaint.ticketNumber}` : ''}`
+            : undefined
+        }
+      >
+        {selectedComplaint && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <Chip
+                label={
+                  selectedComplaint.status === 'resolved' || selectedComplaint.status === 'closed'
+                    ? 'Resolved'
+                    : selectedComplaint.status === 'in_progress'
+                    ? 'In Progress'
+                    : 'Pending'
+                }
+                tone={
+                  selectedComplaint.status === 'resolved' || selectedComplaint.status === 'closed'
+                    ? 'success'
+                    : selectedComplaint.status === 'in_progress'
+                    ? 'info'
+                    : 'warning'
+                }
+              />
+              <span className="text-[11px] font-bold uppercase text-gray-400 dark:text-[#94A3B8]">
+                {String(selectedComplaint.priority || 'medium').toLowerCase() === 'urgent'
+                  ? 'HIGH'
+                  : selectedComplaint.priority}{' '}
+                Priority
+              </span>
+            </div>
+
+            <p className="text-xs text-gray-700 dark:text-[#CBD5E1] leading-relaxed">
+              {selectedComplaint.description}
+            </p>
+
+            {(selectedComplaint as any).remarks && (
+              <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/40 px-3 py-2.5 text-xs text-teal-950 dark:text-teal-200">
+                <span className="font-bold">Owner Remark: </span>
+                <span>{(selectedComplaint as any).remarks}</span>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-[#94A3B8]">
+                Status History
+              </h4>
+              {Array.isArray((selectedComplaint as any).statusHistory) &&
+              (selectedComplaint as any).statusHistory.length > 0 ? (
+                <div className="space-y-2">
+                  {(selectedComplaint as any).statusHistory.map((h: any, idx: number) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl border border-gray-100 dark:border-[#273244] bg-gray-50 dark:bg-[#1E293B] px-3 py-2 text-xs space-y-0.5"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold capitalize text-gray-900 dark:text-[#F1F5F9]">
+                          {String(h.status || '').replace('_', ' ')}
+                        </span>
+                        <span className="text-[10px] text-gray-400 dark:text-[#94A3B8]">
+                          {h.createdAt ? new Date(h.createdAt).toLocaleString('en-IN') : ''}
+                        </span>
+                      </div>
+                      {h.remark && (
+                        <p className="text-[11px] text-gray-600 dark:text-[#CBD5E1]">{h.remark}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-xl border border-gray-100 dark:border-[#273244] bg-gray-50 dark:bg-[#1E293B] px-3 py-2.5 text-xs text-gray-500 dark:text-[#94A3B8]">
+                  Raised on {new Date(selectedComplaint.createdAt).toLocaleString('en-IN')}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </BottomSheet>
     </div>
   );
 };

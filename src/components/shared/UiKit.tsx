@@ -214,3 +214,5 @@ export function FilterSheet({
     document.body,
   );
 }
+
+export const BottomSheet = FilterSheet;

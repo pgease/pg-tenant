@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, BedDouble, Building2, IndianRupee, Layers, Sparkles } from 'lucide-react';
+import { ArrowLeft, BedDouble, Building2, IndianRupee, Layers, Sparkles, Users, ChevronRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -8,8 +8,18 @@ export const RoomDetailsPage: React.FC = () => {
   const { isLinkedTenant, propertyDetails } = useAuth();
 
   const room = (propertyDetails as any)?.room || {};
+  const bed = (propertyDetails as any)?.bed || {};
   const stay = (propertyDetails as any)?.roomTenant || (propertyDetails as any)?.tenancy || {};
   const property = (propertyDetails as any)?.property || {};
+  const bedNumber = bed?.bedNumber || stay?.bedNumber;
+  const floorVal = room?.floorName ?? (room?.floor != null ? `Floor ${room.floor}` : room?.floorNumber != null ? `Floor ${room.floorNumber}` : null);
+  const blockVal = room?.block || room?.blockName || null;
+  const floorBlockDisplay = [floorVal, blockVal].filter(Boolean).join(' · ') || '—';
+  const sharingDisplay =
+    room?.sharingType ||
+    room?.roomType ||
+    (room?.capacity ? `${room.capacity}-Sharing` : room?.totalBeds ? `${room.totalBeds}-Sharing` : null) ||
+    '—';
   const amenities: string[] = Array.isArray(room?.amenities)
     ? room.amenities
     : Array.isArray(property?.amenities)
@@ -51,7 +61,7 @@ export const RoomDetailsPage: React.FC = () => {
                 <BedDouble className="h-3.5 w-3.5 text-[#008080]" /> Room / Bed
               </span>
               <p className="font-bold text-gray-900 dark:text-[#F1F5F9]">
-                Room {room.roomNumber}{stay?.bedNumber ? ` · Bed ${stay.bedNumber}` : ''}
+                Room {room.roomNumber}{bedNumber ? ` · Bed ${bedNumber}` : ''}
               </p>
             </div>
             <div className="rounded-xl bg-gray-50 dark:bg-[#1E293B] p-3 space-y-1">
@@ -59,8 +69,7 @@ export const RoomDetailsPage: React.FC = () => {
                 <Layers className="h-3.5 w-3.5 text-[#008080]" /> Floor / Block
               </span>
               <p className="font-bold text-gray-900 dark:text-[#F1F5F9]">
-                {room.floorName || (room.floorNumber != null ? `Floor ${room.floorNumber}` : 'Main')}
-                {room.blockName ? ` · ${room.blockName}` : ''}
+                {floorBlockDisplay}
               </p>
             </div>
             <div className="rounded-xl bg-gray-50 dark:bg-[#1E293B] p-3 space-y-1">
@@ -68,7 +77,7 @@ export const RoomDetailsPage: React.FC = () => {
                 <Building2 className="h-3.5 w-3.5 text-[#008080]" /> Sharing Type
               </span>
               <p className="font-bold text-gray-900 dark:text-[#F1F5F9]">
-                {room.roomType || (room.totalBeds ? `${room.totalBeds}-Sharing` : 'Standard')}
+                {sharingDisplay}
               </p>
             </div>
             <div className="rounded-xl bg-gray-50 dark:bg-[#1E293B] p-3 space-y-1">
@@ -102,6 +111,22 @@ export const RoomDetailsPage: React.FC = () => {
               </div>
             )}
           </div>
+          <button
+            type="button"
+            onClick={() => navigate('/roommates')}
+            className="w-full rounded-2xl border border-gray-200 dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-xs flex items-center justify-between text-left active:scale-[0.99] transition-transform"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-xl bg-[#E6F7F7] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300 flex items-center justify-center">
+                <Users className="h-4 w-4" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-gray-900 dark:text-[#F1F5F9]">View roommates</p>
+                <p className="text-[11px] text-gray-500 dark:text-[#94A3B8]">See co-residents sharing your room</p>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 text-gray-400" />
+          </button>
         </div>
       )}
     </div>

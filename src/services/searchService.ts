@@ -314,7 +314,14 @@ export const searchService = {
         source: 'tenant-web-app',
       });
     } catch {
-      // Non-blocking analytics call
+      // ignore analytics failure
     }
+  },
+
+  async sendInquiry(propertyId: string, message?: string): Promise<any> {
+    const res = await apiClient.post(`/tenants/properties/${propertyId}/inquiry`, {
+      message: message || undefined,
+    });
+    return res.data;
   },
 };

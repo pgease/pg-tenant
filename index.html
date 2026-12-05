@@ -33,9 +33,12 @@
           document.documentElement.classList.toggle('dark', isDark);
           document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
           document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-          document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#F8FAFC';
+          document.documentElement.style.backgroundColor = isDark ? '#0B1220' : '#FFFFFF';
+          if (window.PGEaseTheme && typeof window.PGEaseTheme.setTheme === 'function') {
+            window.PGEaseTheme.setTheme(isDark);
+          }
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', isDark ? '#111827' : '#FFFFFF');
+          if (meta) meta.setAttribute('content', '#008080');
         } catch (e) {}
       })();
     </script>

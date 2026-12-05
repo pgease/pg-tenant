@@ -51,7 +51,14 @@ export const DocumentsPage: React.FC = () => {
     } catch {
       // ignore
     }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        void loadDocuments(true);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
+      document.removeEventListener('visibilitychange', onVisible);
       try {
         (window as any).PGEaseShell?.setPullEnabled?.(true);
       } catch {
@@ -59,6 +66,41 @@ export const DocumentsPage: React.FC = () => {
       }
     };
   }, []);
+
+  const handleGenerateAndOpenLink = async () => {
+    setRefreshing(true);
+    try {
+      const { apiClient } = await import('../services/apiClient');
+      const res = await apiClient.post('/tenants/kyc/initiate', { mode: 'digilocker' });
+      const link = res.data?.directLink || res.data?.redirectUrl;
+      if (link) {
+        setKycData((prev: any) => ({ ...(prev || {}), directLink: link, status: 'REQUESTED', kycError: null }));
+        await openDigioUrl(link);
+      } else {
+        await loadDocuments(true);
+      }
+    } catch (err: any) {
+      setKycData((prev: any) => ({
+        ...(prev || {}),
+        kycError: err?.response?.data?.message || err?.message || 'Unable to create DigiLocker link',
+      }));
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
+  const openDigioUrl = async (url: string) => {
+    try {
+      const capBrowser = (window as any).Capacitor?.Plugins?.Browser;
+      if (capBrowser?.open) {
+        await capBrowser.open({ url });
+        return;
+      }
+    } catch {
+      // fallback to window.open
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   // Determine true KYC Status (TW-03, TW-11)
   const rawStatus = (kycData?.status || '').toUpperCase();
@@ -125,167 +167,143 @@ export const DocumentsPage: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3">
+        <div className="rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] p-4 shadow-sm space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
                   isKycVerified
-                    ? 'bg-emerald-50 text-emerald-600'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-300'
                     : isFailed
-                    ? 'bg-rose-50 text-rose-600'
+                    ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300'
                     : isRequested
-                    ? 'bg-amber-50 text-amber-600'
-                    : 'bg-teal-50 text-primary'
+                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300'
+                    : 'bg-teal-50 dark:bg-teal-950/50 text-primary dark:text-teal-300'
                 }`}
               >
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-xs font-bold text-brandText">Aadhaar KYC</h3>
-                <p className="text-[11px] text-gray-400">DigiLocker Digital Verification</p>
+                <h3 className="text-xs font-bold text-brandText dark:text-[#F1F5F9]">Aadhaar KYC</h3>
+                <p className="text-[11px] text-gray-400 dark:text-[#94A3B8]">DigiLocker Digital Verification</p>
               </div>
             </div>
 
             {isKycVerified ? (
-              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 flex items-center gap-1">
+              <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-200 flex items-center gap-1">
                 <CheckCircle2 className="h-3 w-3" />
                 Verified
               </span>
             ) : isRequested ? (
-              <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 flex items-center gap-1">
+              <span className="rounded-full bg-amber-50 dark:bg-amber-950/60 px-2.5 py-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-200 flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 Action Required
               </span>
             ) : isInProgress ? (
-              <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold text-blue-700 flex items-center gap-1">
+              <span className="rounded-full bg-blue-50 dark:bg-blue-950/60 px-2.5 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-200 flex items-center gap-1">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 In Progress
               </span>
             ) : isFailed ? (
-              <span className="rounded-full bg-rose-50 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 flex items-center gap-1">
+              <span className="rounded-full bg-rose-50 dark:bg-rose-950/60 px-2.5 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-200 flex items-center gap-1">
                 <AlertCircle className="h-3 w-3" />
                 Failed
               </span>
             ) : (
-              <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-bold text-gray-600">
+              <span className="rounded-full bg-gray-100 dark:bg-[#1E293B] px-2.5 py-0.5 text-[10px] font-bold text-gray-600 dark:text-[#CBD5E1]">
                 Not Requested Yet
               </span>
             )}
           </div>
 
+          {/* 3-step KYC progress indicator */}
+          <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-gray-50 dark:bg-[#1E293B] p-2 text-[10px] font-semibold">
+            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isRequested || isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
+              <span>1. Requested</span>
+            </div>
+            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
+              <span>2. DigiLocker</span>
+            </div>
+            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isKycVerified ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
+              <span>3. Verified</span>
+            </div>
+          </div>
+
           {isKycVerified ? (
-            <div className="grid grid-cols-2 gap-2 border-t border-gray-50 pt-2.5 text-xs text-gray-600">
+            <div className="grid grid-cols-2 gap-2 border-t border-gray-50 dark:border-[#273244] pt-2.5 text-xs text-gray-600 dark:text-[#CBD5E1]">
               <div>
-                <span className="text-[10px] text-gray-400 block">Name on Aadhaar</span>
-                <span className="font-semibold text-brandText">{verifiedResidentName}</span>
+                <span className="text-[10px] text-gray-400 dark:text-[#94A3B8] block">Name on Aadhaar</span>
+                <span className="font-semibold text-brandText dark:text-[#F1F5F9]">{verifiedResidentName}</span>
               </div>
               <div>
-                <span className="text-[10px] text-gray-400 block">Aadhaar Number</span>
-                <span className="font-semibold text-brandText">
+                <span className="text-[10px] text-gray-400 dark:text-[#94A3B8] block">Aadhaar Number</span>
+                <span className="font-semibold text-brandText dark:text-[#F1F5F9]">
                   {aadhaarLast4 ? `•••• •••• ${aadhaarLast4}` : 'Verified via DigiLocker'}
                 </span>
               </div>
               {kycData?.verifiedAt && (
-                <div className="col-span-2 text-[10px] text-gray-400 pt-1">
+                <div className="col-span-2 text-[10px] text-gray-400 dark:text-[#94A3B8] pt-1">
                   Verified on {formatDateToDDMMYYYY(kycData.verifiedAt)}
                 </div>
               )}
             </div>
-          ) : isRequested ? (
-            <div className="border-t border-gray-50 pt-3 space-y-2">
-              <p className="text-xs text-amber-800">
-                Your PG owner has requested digital Aadhaar verification. Complete it securely via DigiLocker.
+          ) : (
+            <div className="border-t border-gray-50 dark:border-[#273244] pt-3 space-y-2.5">
+              <p className="text-xs text-gray-600 dark:text-[#CBD5E1]">
+                {isFailed
+                  ? 'Previous verification attempt did not complete. Generate a fresh DigiLocker link to verify.'
+                  : isInProgress
+                  ? 'Verification is in progress. Tap below if you need to reopen DigiLocker.'
+                  : 'Complete your digital Aadhaar verification securely via DigiLocker.'}
               </p>
-              {kycData?.directLink ? (
-                <a
-                  href={kycData.directLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-amber-600 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-700 transition-colors"
-                >
-                  <span>Verify with DigiLocker</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <div className="rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/30 p-3 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">
-                      <Clock className="h-3.5 w-3.5" />
-                      Status: Link Not Ready
-                    </span>
-                    <button
-                      type="button"
-                      disabled={refreshing}
-                      onClick={async () => {
-                        setRefreshing(true);
-                        try {
-                          const res = await (await import('../services/apiClient')).apiClient.post('/tenants/kyc/initiate', { mode: 'digilocker' });
-                          const link = res.data?.directLink || res.data?.redirectUrl;
-                          if (link) {
-                            setKycData((prev: any) => ({ ...(prev || {}), directLink: link, status: 'REQUESTED' }));
-                          } else {
-                            await loadDocuments(true);
-                          }
-                        } catch (err: any) {
-                          setKycData((prev: any) => ({
-                            ...(prev || {}),
-                            kycError: err?.response?.data?.message || err?.message || 'Unable to create DigiLocker link',
-                          }));
-                        } finally {
-                          setRefreshing(false);
-                        }
-                      }}
-                      className="rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-700 disabled:opacity-60 cursor-pointer"
-                    >
-                      {refreshing ? 'Generating...' : 'Generate link'}
-                    </button>
-                  </div>
-                  <p className="text-[11px] text-amber-700 dark:text-amber-200/80">
-                    {kycData?.kycError
-                      ? `Could not create KYC request – ${kycData.kycError}`
-                      : 'Tap "Generate link" to create your DigiLocker verification link.'}
-                  </p>
-                </div>
+              {kycData?.kycError && (
+                <p className="text-[11px] font-medium text-rose-600 dark:text-rose-300">
+                  Could not create KYC request – {kycData.kycError}
+                </p>
               )}
-              <p className="text-[11px] text-gray-500">
+              {kycData?.directLink ? (
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openDigioUrl(kycData.directLink)}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#008080] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#006666] transition-colors"
+                  >
+                    <span>Verify with DigiLocker</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={refreshing}
+                    onClick={handleGenerateAndOpenLink}
+                    className="rounded-xl border border-gray-200 dark:border-[#273244] px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#CBD5E1] disabled:opacity-60"
+                  >
+                    {refreshing ? 'Refreshing...' : 'New link'}
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={refreshing}
+                  onClick={handleGenerateAndOpenLink}
+                  className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-[#008080] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#006666] disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  {refreshing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ExternalLink className="h-3.5 w-3.5" />}
+                  <span>{refreshing ? 'Generating link...' : 'Generate link'}</span>
+                </button>
+              )}
+              <p className="text-[11px] text-gray-500 dark:text-[#94A3B8]">
                 Your Aadhaar KYC data is handled securely as described in our{' '}
                 <a
                   href="https://pgease.com/privacy-policy/tenants"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#008080] underline"
+                  className="text-[#008080] dark:text-teal-300 underline"
                 >
                   Privacy Policy
                 </a>
                 .
               </p>
             </div>
-          ) : isInProgress ? (
-            <div className="border-t border-gray-50 pt-2.5 text-xs text-blue-700">
-              Verification in progress. We are syncing with DigiLocker.
-            </div>
-          ) : isFailed ? (
-            <div className="border-t border-gray-50 pt-3 space-y-2">
-              <p className="text-xs text-rose-700">
-                Aadhaar verification could not be completed. Please try again.
-              </p>
-              {kycData?.directLink && (
-                <a
-                  href={kycData.directLink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 w-full rounded-xl bg-rose-600 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-700 transition-colors"
-                >
-                  <span>Retry KYC</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </div>
-          ) : (
-            <p className="text-xs text-gray-500 border-t border-gray-50 pt-2">
-              Your PG administration has not requested DigiLocker KYC yet. No action is required right now.
-            </p>
           )}
         </div>
       )}

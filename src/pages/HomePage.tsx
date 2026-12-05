@@ -529,7 +529,7 @@ export const HomePage: React.FC = () => {
           {/* SECTION 2: OUTSTANDING DUES CARD (T3 & T5 Fixed Order)           */}
           {/* ================================================================ */}
           {balanceDue > 0 ? (
-            <div className="rounded-3xl border border-rose-200/90 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/40 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
+            <div className="rounded-3xl border border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white to-amber-50/40 dark:from-rose-950/40 dark:via-[#111827] dark:to-amber-950/30 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="h-9 w-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-center text-rose-700 dark:text-rose-300 font-bold shrink-0">
@@ -577,11 +577,11 @@ export const HomePage: React.FC = () => {
               {/* Up to 3 item rows (T5) */}
               <div className="space-y-1.5 pt-1 text-xs">
                 {monthlyRent > 0 && (
-                  <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white border border-gray-100">
-                    <span className="font-semibold text-gray-800">Monthly Rent</span>
+                  <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-[#273244]">
+                    <span className="font-semibold text-gray-800 dark:text-[#F1F5F9]">Monthly Rent</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-900 tabular-nums">₹{monthlyRent.toLocaleString('en-IN')}</span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isRentPaid ? 'bg-emerald-50 text-emerald-700' : 'bg-[#E6F3F3] text-[#005F5F]'}`}>
+                      <span className="font-bold text-gray-900 dark:text-[#F1F5F9] tabular-nums">₹{monthlyRent.toLocaleString('en-IN')}</span>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isRentPaid ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-200' : 'bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] dark:text-teal-200'}`}>
                         {isRentPaid ? 'Paid' : 'Pending'}
                       </span>
                     </div>
@@ -589,11 +589,11 @@ export const HomePage: React.FC = () => {
                 )}
 
                 {securityDepositAmount > 0 && !isSecurityPaid && (
-                  <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white border border-gray-100">
-                    <span className="font-semibold text-gray-800">Security Deposit</span>
+                  <div className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-[#273244]">
+                    <span className="font-semibold text-gray-800 dark:text-[#F1F5F9]">Security Deposit</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-900 tabular-nums">₹{securityDepositAmount.toLocaleString('en-IN')}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6F3F3] text-[#005F5F]">
+                      <span className="font-bold text-gray-900 dark:text-[#F1F5F9] tabular-nums">₹{securityDepositAmount.toLocaleString('en-IN')}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] dark:text-teal-200">
                         Pending
                       </span>
                     </div>
@@ -601,11 +601,11 @@ export const HomePage: React.FC = () => {
                 )}
 
                 {otherDuesList.slice(0, 1).map((item) => (
-                  <div key={item.id} className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white border border-gray-100">
-                    <span className="font-semibold text-gray-800 truncate">{item.title || item.dueType || 'Extra Fee'}</span>
+                  <div key={item.id} className="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white dark:bg-[#1E293B] border border-gray-100 dark:border-[#273244]">
+                    <span className="font-semibold text-gray-800 dark:text-[#F1F5F9] truncate">{item.title || item.dueType || 'Extra Fee'}</span>
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-900 tabular-nums">₹{Number(item.amount).toLocaleString('en-IN')}</span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.isPaid ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
+                      <span className="font-bold text-gray-900 dark:text-[#F1F5F9] tabular-nums">₹{Number(item.amount).toLocaleString('en-IN')}</span>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${item.isPaid ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-200'}`}>
                         {item.isPaid ? 'Paid' : 'Due'}
                       </span>
                     </div>

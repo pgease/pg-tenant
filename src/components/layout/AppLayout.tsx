@@ -39,11 +39,11 @@ export const AppLayout: React.FC = () => {
 
   useEffect(() => {
     void hydrateTheme().then(() => {
-      setAppStatusBar(false);
+      setAppStatusBar(true);
     });
     hideNativeSplash();
     const unsubTheme = subscribeSystemTheme(() => {
-      setAppStatusBar(false);
+      setAppStatusBar(true);
     });
     const onScroll = () => {
       const y = window.scrollY || mainRef.current?.scrollTop || 0;
