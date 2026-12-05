@@ -310,6 +310,38 @@ export const LoginPage: React.FC = () => {
     setIsDarkLogin(next === 'dark');
   };
 
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+  useEffect(() => {
+    const kb = (window as any).Capacitor?.Plugins?.Keyboard;
+    let showSub: any;
+    let hideSub: any;
+    const onShow = () => {
+      setKeyboardOpen(true);
+      document.body.classList.add('keyboard-open');
+    };
+    const onHide = () => {
+      setKeyboardOpen(false);
+      document.body.classList.remove('keyboard-open');
+    };
+    if (kb?.addListener) {
+      Promise.resolve(kb.addListener('keyboardWillShow', onShow)).then((s) => { showSub = s; }).catch(() => {});
+      Promise.resolve(kb.addListener('keyboardWillHide', onHide)).then((s) => { hideSub = s; }).catch(() => {});
+    }
+    const onVv = () => {
+      const vv = window.visualViewport;
+      if (vv && vv.height < window.innerHeight * 0.82) onShow();
+      else if (vv && vv.height >= window.innerHeight * 0.92) onHide();
+    };
+    window.visualViewport?.addEventListener('resize', onVv);
+    return () => {
+      window.visualViewport?.removeEventListener('resize', onVv);
+      try { showSub?.remove?.(); } catch {}
+      try { hideSub?.remove?.(); } catch {}
+      document.body.classList.remove('keyboard-open');
+    };
+  }, []);
+
   const scrollFocusedIntoView = (el: HTMLElement | null) => {
     if (!el || typeof el.scrollIntoView !== 'function') return;
     setTimeout(() => {
@@ -372,38 +404,61 @@ export const LoginPage: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="relative z-10 flex-1 flex flex-col items-center px-6 pt-1 pb-4 max-w-md mx-auto w-full">
-        {/* Logo: Compact on small viewports or when keyboard is open so Get Verification Code stays visible */}
-        <div className="login-logo-box flex h-[72px] w-[72px] sm:h-[96px] sm:w-[96px] items-center justify-center rounded-full bg-[#008080] shadow-md mb-2.5 sm:mb-5 shrink-0 transition-all">
-          <img
-            src="/brand/pgease-mark-white.svg"
-            alt="PG Ease"
-            className="h-[44px] sm:h-[60px] w-auto object-contain"
-          />
-        </div>
+        {/* Logo + Header: Collapses into one compact row (40px logo + app name, 150ms) when keyboard opens (C1) */}
+        <div
+          className={`transition-all duration-150 ${
+            keyboardOpen
+              ? 'flex items-center gap-3 w-full mb-3'
+              : 'flex flex-col items-center w-full mb-3 sm:mb-5'
+          }`}
+        >
+          <div
+            className={`login-logo-box flex items-center justify-center rounded-full bg-[#008080] shadow-md shrink-0 transition-all duration-150 ${
+              keyboardOpen
+                ? 'h-10 w-10 mb-0'
+                : 'h-[72px] w-[72px] sm:h-[96px] sm:w-[96px] mb-2.5 sm:mb-4'
+            }`}
+          >
+            <img
+              src="/brand/pgease-mark-white.svg"
+              alt="PG Ease"
+              className={`w-auto object-contain transition-all duration-150 ${
+                keyboardOpen ? 'h-6' : 'h-[44px] sm:h-[60px]'
+              }`}
+            />
+          </div>
 
-        {/* Title and Subtitle: Truly Centered */}
-        <div className="w-full text-center mb-3 sm:mb-5 shrink-0">
-          <h1 className="text-[22px] sm:text-[24px] font-semibold text-[#1F2937] leading-[30px] sm:leading-[34px] tracking-tight w-full text-center">
-            {step === 'phone'
-              ? 'Welcome to PG Ease'
-              : step === 'otp'
-              ? 'Verify 4-Digit Code'
-              : 'Complete Your Profile 🎉'}
-          </h1>
-          <p className="mt-1 text-[13px] sm:text-[14px] font-normal text-[#6B7280] leading-[20px] sm:leading-[22px] max-w-[300px] mx-auto text-center">
-            {step === 'phone'
-              ? 'Enter your mobile number to sign in or get started.'
-              : step === 'otp'
-              ? `Enter the 4-digit verification code sent via ${channel === 'whatsapp' ? 'WhatsApp' : 'SMS'} to +91 ${phone}.`
-              : 'Tell us your name and how you plan to use PG Ease to personalize your experience.'}
-          </p>
+          <div className={keyboardOpen ? 'text-left min-w-0' : 'w-full text-center'}>
+            <h1
+              className={`font-semibold text-[#1F2937] dark:text-[#F1F5F9] tracking-tight transition-all duration-150 ${
+                keyboardOpen
+                  ? 'text-base leading-tight'
+                  : 'text-[22px] sm:text-[24px] leading-[30px] sm:leading-[34px] w-full text-center'
+              }`}
+            >
+              {step === 'phone'
+                ? 'Welcome to PG Ease'
+                : step === 'otp'
+                ? 'Verify 4-Digit Code'
+                : 'Complete Your Profile 🎉'}
+            </h1>
+            {!keyboardOpen && (
+              <p className="mt-1 text-[13px] sm:text-[14px] font-normal text-[#6B7280] dark:text-[#94A3B8] leading-[20px] sm:leading-[22px] max-w-[300px] mx-auto text-center">
+                {step === 'phone'
+                  ? 'Enter your mobile number to sign in or get started.'
+                  : step === 'otp'
+                  ? `Enter the 4-digit verification code sent via ${channel === 'whatsapp' ? 'WhatsApp' : 'SMS'} to +91 ${phone}.`
+                  : 'Tell us your name and how you plan to use PG Ease to personalize your experience.'}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Form Container */}
         <div className="w-full space-y-3.5 sm:space-y-4">
           {/* Error Alert */}
           {error && (
-            <div className="flex items-start gap-2 rounded-[12px] bg-red-50 p-3 border border-red-200 text-red-700 animate-shake">
+            <div className="flex items-start gap-2 rounded-[12px] bg-red-50 dark:bg-red-950/40 p-3 border border-red-200 text-red-700 animate-shake">
               <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-500 mt-0.5" />
               <p className="text-xs font-medium leading-relaxed">{error}</p>
             </div>
@@ -411,7 +466,7 @@ export const LoginPage: React.FC = () => {
 
           {/* Success Message */}
           {successMessage && !error && (
-            <div className="flex items-center gap-2 rounded-[12px] bg-teal-50 p-3 border border-teal-200 text-teal-800">
+            <div className="flex items-center gap-2 rounded-[12px] bg-teal-50 dark:bg-teal-950/50 p-3 border border-teal-200 text-teal-800">
               <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[#008080]" />
               <p className="text-xs font-medium">{successMessage}</p>
             </div>
@@ -428,7 +483,7 @@ export const LoginPage: React.FC = () => {
             >
               {/* Phone Input Box: height 52, radius 12, border #D1D5DB, fill #F9FAFB, divider after +91 */}
               <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 shadow-xs focus-within:border-[#008080] focus-within:bg-white transition-all">
-                <div className="flex items-center text-sm font-semibold text-gray-800 pr-2 border-r border-[#D1D5DB] flex-shrink-0 select-none">
+                <div className="flex items-center text-sm font-semibold text-[var(--text)] pr-2 border-r border-[#D1D5DB] flex-shrink-0 select-none">
                   <span>+91</span>
                 </div>
 
@@ -444,21 +499,21 @@ export const LoginPage: React.FC = () => {
                     setPhone(clean);
                     if (error) setError(null);
                   }}
-                  className="w-full bg-transparent pl-2 text-sm font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none"
+                  className="w-full bg-transparent pl-2 text-sm font-medium text-[var(--text)] placeholder:text-gray-400 focus:outline-none"
                 />
               </div>
 
               {/* Channel Selector with Official WhatsApp Logo */}
               <div className="flex items-center justify-between text-xs pt-0.5 px-0.5">
-                <span className="text-gray-400 font-medium">Receive OTP via:</span>
+                <span className="text-[var(--muted)] font-medium">Receive OTP via:</span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setChannel('whatsapp')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                       channel === 'whatsapp'
-                        ? 'bg-emerald-50 text-emerald-800 border border-emerald-400 font-bold shadow-xs'
-                        : 'text-gray-500 hover:bg-gray-100 border border-transparent'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 border border-emerald-400 font-bold shadow-xs'
+                        : 'text-[var(--muted)] hover:bg-gray-100 border border-transparent'
                     }`}
                   >
                     <WhatsAppIcon className="h-3.5 w-3.5" />
@@ -470,8 +525,8 @@ export const LoginPage: React.FC = () => {
                     onClick={() => setChannel('sms')}
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                       channel === 'sms'
-                        ? 'bg-teal-50 text-teal-800 border border-teal-400 font-bold shadow-xs'
-                        : 'text-gray-500 hover:bg-gray-100 border border-transparent'
+                        ? 'bg-teal-50 dark:bg-teal-950/50 text-teal-800 border border-teal-400 font-bold shadow-xs'
+                        : 'text-[var(--muted)] hover:bg-gray-100 border border-transparent'
                     }`}
                   >
                     <Smartphone className="h-3.5 w-3.5 text-[#008080]" />
@@ -522,7 +577,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => handleOtpChange(index, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                     onPaste={handleOtpPaste}
-                    className="h-[52px] w-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] text-center text-xl font-bold text-gray-900 focus:border-[#008080] focus:bg-white focus:outline-none transition-all shadow-xs"
+                    className="h-[52px] w-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] text-center text-xl font-bold text-[var(--text)] focus:border-[#008080] focus:bg-white focus:outline-none transition-all shadow-xs"
                   />
                 ))}
               </div>
@@ -535,7 +590,7 @@ export const LoginPage: React.FC = () => {
                     setStep('phone');
                     setError(null);
                   }}
-                  className="font-medium text-gray-500 hover:text-gray-800"
+                  className="font-medium text-[var(--muted)] hover:text-gray-800"
                 >
                   Edit Number
                 </button>
@@ -551,8 +606,8 @@ export const LoginPage: React.FC = () => {
                     <span>Resend Code</span>
                   </button>
                 ) : (
-                  <span className="text-gray-400">
-                    Resend in <strong className="text-gray-700">{timer}s</strong>
+                  <span className="text-[var(--muted)]">
+                    Resend in <strong className="text-[var(--text-2)]">{timer}s</strong>
                   </span>
                 )}
               </div>
@@ -578,7 +633,7 @@ export const LoginPage: React.FC = () => {
               </button>
 
               {/* On-Demand Channel Switch: Resend via SMS */}
-              <div className="pt-2.5 border-t border-gray-100 text-center">
+              <div className="pt-2.5 border-t border-[var(--border)] text-center">
                 {channel === 'whatsapp' ? (
                   <button
                     type="button"
@@ -586,8 +641,8 @@ export const LoginPage: React.FC = () => {
                     disabled={!canResend || loading}
                     className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors ${
                       canResend && !loading
-                        ? 'text-gray-500 hover:text-gray-900'
-                        : 'text-gray-400 cursor-not-allowed opacity-60'
+                        ? 'text-[var(--muted)] hover:text-gray-900'
+                        : 'text-[var(--muted)] cursor-not-allowed opacity-60'
                     }`}
                   >
                     <span>Didn't receive code on WhatsApp?</span>
@@ -603,8 +658,8 @@ export const LoginPage: React.FC = () => {
                     disabled={!canResend || loading}
                     className={`inline-flex items-center gap-1.5 text-xs font-medium transition-colors ${
                       canResend && !loading
-                        ? 'text-gray-500 hover:text-gray-900'
-                        : 'text-gray-400 cursor-not-allowed opacity-60'
+                        ? 'text-[var(--muted)] hover:text-gray-900'
+                        : 'text-[var(--muted)] cursor-not-allowed opacity-60'
                     }`}
                   >
                     <span>Prefer WhatsApp instead?</span>
@@ -623,12 +678,12 @@ export const LoginPage: React.FC = () => {
             <form onSubmit={handleCompleteOnboarding} className="space-y-4">
               {/* Full Name Input Box */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--text-2)] flex items-center gap-1.5">
                   <User className="h-3.5 w-3.5 text-[#008080]" />
                   <span>Your Full Name</span>
                   <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center rounded-2xl border border-gray-200 bg-white px-3.5 py-2.5 shadow-sm focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/10 transition-all">
+                <div className="flex items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/10 transition-all">
                   <input
                     type="text"
                     maxLength={100}
@@ -647,11 +702,11 @@ export const LoginPage: React.FC = () => {
                       }
                     }}
                     autoFocus
-                    className="w-full bg-transparent text-sm font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none tracking-wide"
+                    className="w-full bg-transparent text-sm font-semibold text-[var(--text)] placeholder:text-gray-400 focus:outline-none tracking-wide"
                   />
                 </div>
                 <div className="flex justify-end pr-1">
-                  <span className={`text-[11px] tabular-nums font-mono ${fullName.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <span className={`text-[11px] tabular-nums font-mono ${fullName.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {fullName.length}/100
                   </span>
                 </div>
@@ -659,7 +714,7 @@ export const LoginPage: React.FC = () => {
 
               {/* Purpose / Intent Selection */}
               <div className="space-y-2 pt-1">
-                <label className="text-xs font-bold text-gray-700 flex items-center gap-1.5">
+                <label className="text-xs font-bold text-[var(--text-2)] flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-[#008080]" />
                   <span>What brings you to PG Ease today?</span>
                   <span className="text-red-500">*</span>
@@ -675,22 +730,22 @@ export const LoginPage: React.FC = () => {
                     }}
                     className={`flex items-start gap-3 rounded-2xl p-3.5 border-2 text-left transition-all ${
                       intent === 'searching'
-                        ? 'border-[#008080] bg-teal-50/50 shadow-sm'
-                        : 'border-gray-200 bg-white hover:border-gray-300'
+                        ? 'border-[#008080] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
+                        : 'border-[var(--border)] bg-[var(--surface)] hover:border-gray-300'
                     }`}
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         intent === 'searching'
                           ? 'bg-[#008080] text-white shadow-xs'
-                          : 'bg-gray-100 text-gray-500'
+                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
                       }`}
                     >
                       <Search className="h-5 w-5" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-bold text-gray-900">
+                        <h3 className="text-xs font-bold text-[var(--text)]">
                           Here for searching a PG
                         </h3>
                         {intent === 'searching' && (
@@ -699,7 +754,7 @@ export const LoginPage: React.FC = () => {
                           </div>
                         )}
                       </div>
-                      <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-snug">
                         I am looking to explore, compare & book a new room or bed.
                       </p>
                     </div>
@@ -714,22 +769,22 @@ export const LoginPage: React.FC = () => {
                     }}
                     className={`flex items-start gap-3 rounded-2xl p-3.5 border-2 text-left transition-all ${
                       intent === 'already_in_pg'
-                        ? 'border-[#008080] bg-teal-50/50 shadow-sm'
-                        : 'border-gray-200 bg-white hover:border-gray-300'
+                        ? 'border-[#008080] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
+                        : 'border-[var(--border)] bg-[var(--surface)] hover:border-gray-300'
                     }`}
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         intent === 'already_in_pg'
                           ? 'bg-[#008080] text-white shadow-xs'
-                          : 'bg-gray-100 text-gray-500'
+                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
                       }`}
                     >
                       <Building2 className="h-5 w-5" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-bold text-gray-900">
+                        <h3 className="text-xs font-bold text-[var(--text)]">
                           Already living in a PG
                         </h3>
                         {intent === 'already_in_pg' && (
@@ -738,7 +793,7 @@ export const LoginPage: React.FC = () => {
                           </div>
                         )}
                       </div>
-                      <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
+                      <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-snug">
                         I already stay in a PG and want to pay rent, view dues & track complaints.
                       </p>
                     </div>
@@ -770,7 +825,7 @@ export const LoginPage: React.FC = () => {
 
         {/* Footer Legal Links */}
         <div className="py-6 text-center space-y-3">
-          <p className="text-[11px] text-gray-400 leading-relaxed px-4">
+          <p className="text-[11px] text-[var(--muted)] leading-relaxed px-4">
             By signing in, you agree to our{' '}
             <a
               href="https://pgease.com/privacy-policy/tenants"

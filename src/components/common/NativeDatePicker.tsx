@@ -60,21 +60,21 @@ export const NativeDatePicker: React.FC<NativeDatePickerProps> = ({
     <div
       onClick={handleClick}
       className={`relative flex items-center justify-between cursor-pointer select-none transition-all ${
-        disabled ? 'opacity-60 cursor-not-allowed bg-gray-100' : ''
+        disabled ? 'opacity-60 cursor-not-allowed bg-gray-100 dark:bg-[#1E293B]' : ''
       } ${className}`}
     >
       {/* Formatted Text Display */}
       <span
         className={`truncate text-xs ${
           displayDate
-            ? 'text-brandText font-medium'
-            : 'text-gray-400 font-normal'
+            ? 'text-[var(--text)] font-medium'
+            : 'text-[var(--muted)] font-normal'
         }`}
       >
         {displayDate || placeholder}
       </span>
 
-      <Calendar className="h-4 w-4 shrink-0 text-gray-400 ml-2 pointer-events-none" />
+      <Calendar className="h-4 w-4 shrink-0 text-[var(--muted)] ml-2 pointer-events-none" />
 
       {/* Hidden Native Date Input overlay for full OS / Browser picker triggers */}
       <input

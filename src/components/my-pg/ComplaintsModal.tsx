@@ -109,7 +109,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
       }
     >
         {/* Tab Selector */}
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-100 dark:border-[#273244] bg-gray-50/60 dark:bg-[#1E293B] p-1.5">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-gray-100 dark:border-[#273244] bg-[var(--surface-2)]/60 dark:bg-[#1E293B] p-1.5">
           <button
             onClick={() => setActiveTab('list')}
             className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
@@ -142,12 +142,12 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
               {loading ? (
                 <div className="flex flex-col items-center justify-center py-10">
                   <Loader2 className="h-6 w-6 animate-spin text-primary mb-2" />
-                  <p className="text-xs text-brandText-muted">Loading complaints...</p>
+                  <p className="text-xs text-[var(--muted)]">Loading complaints...</p>
                 </div>
               ) : complaints.length === 0 ? (
-                <div className="py-12 text-center text-brandText-muted">
+                <div className="py-12 text-center text-[var(--muted)]">
                   <Wrench className="h-10 w-10 mx-auto text-gray-300 mb-2" />
-                  <p className="text-sm font-semibold text-brandText">No Complaints Raised</p>
+                  <p className="text-sm font-semibold text-[var(--text)]">No Complaints Raised</p>
                   <p className="text-xs mt-1">Everything looks peaceful! Tap 'Raise Complaint' if something breaks.</p>
                 </div>
               ) : (
@@ -156,14 +156,14 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                   return (
                     <div
                       key={item.id}
-                      className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-2 hover:border-gray-200 transition-all"
+                      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-2 hover:border-gray-200 transition-all"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <span className="text-[10px] font-bold text-primary uppercase tracking-wider bg-primary-50 px-2 py-0.5 rounded-full">
                             {item.category || 'Maintenance'}
                           </span>
-                          <h4 className="text-xs font-bold text-brandText mt-1.5 leading-snug">
+                          <h4 className="text-xs font-bold text-[var(--text)] mt-1.5 leading-snug">
                             {item.subject}
                           </h4>
                         </div>
@@ -171,8 +171,8 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                         <span
                           className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold flex-shrink-0 ${
                             isResolved
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-amber-50 text-amber-700'
+                              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700'
+                              : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700'
                           }`}
                         >
                           {isResolved ? <CheckCircle2 className="h-3 w-3" /> : <Clock className="h-3 w-3" />}
@@ -180,7 +180,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                         </span>
                       </div>
 
-                      <p className="text-xs text-brandText-muted leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[var(--muted)] leading-relaxed line-clamp-2">
                         {item.description}
                       </p>
 
@@ -198,10 +198,10 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                         </div>
                       )}
 
-                      <div className="pt-1 border-t border-gray-100 flex items-center justify-between text-[10px] text-brandText-muted">
+                      <div className="pt-1 border-t border-[var(--border)] flex items-center justify-between text-[10px] text-[var(--muted)]">
                         <span>Created: {new Date(item.createdAt).toLocaleDateString()}</span>
                         {item.priority && (
-                          <span className="capitalize font-semibold text-brandText">
+                          <span className="capitalize font-semibold text-[var(--text)]">
                             Priority: {item.priority}
                           </span>
                         )}
@@ -216,14 +216,14 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
           {activeTab === 'raise' && (
             <form onSubmit={handleSubmit} className="space-y-4 animate-fade-in">
               {error && (
-                <div className="flex items-center gap-2 rounded-xl bg-red-50 p-3 text-xs text-red-700 border border-red-200">
+                <div className="flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 p-3 text-xs text-red-700 border border-red-200">
                   <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-500" />
                   <span>{error}</span>
                 </div>
               )}
 
               {successMsg && (
-                <div className="flex items-center gap-2 rounded-xl bg-teal-50 p-3 text-xs text-teal-800 border border-teal-200">
+                <div className="flex items-center gap-2 rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 text-xs text-teal-800 border border-teal-200">
                   <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-primary" />
                   <span>{successMsg}</span>
                 </div>
@@ -231,10 +231,10 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
 
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-semibold text-brandText-muted">
+                  <label className="text-xs font-semibold text-[var(--muted)]">
                     Issue Title / Subject
                   </label>
-                  <span className={`text-[10px] tabular-nums font-mono ${subject.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <span className={`text-[10px] tabular-nums font-mono ${subject.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {subject.length}/100
                   </span>
                 </div>
@@ -245,19 +245,19 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                   placeholder="e.g. Bathroom tap leaking, WiFi disconnects"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value.slice(0, 100))}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-brandText focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text)] focus:border-primary focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brandText-muted mb-1">
+                  <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
                     Category
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-xs font-semibold text-brandText focus:border-primary focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] focus:border-primary focus:outline-none"
                   >
                     {CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -268,13 +268,13 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-brandText-muted mb-1">
+                  <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
                     Urgency / Priority
                   </label>
                   <select
                     value={priority}
                     onChange={(e) => setPriority(e.target.value)}
-                    className="w-full rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-xs font-semibold text-brandText capitalize focus:border-primary focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-semibold text-[var(--text)] capitalize focus:border-primary focus:outline-none"
                   >
                     {PRIORITIES.map((p) => (
                       <option key={p} value={p}>
@@ -287,10 +287,10 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
 
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-semibold text-brandText-muted">
+                  <label className="text-xs font-semibold text-[var(--muted)]">
                     Describe the Issue
                   </label>
-                  <span className={`text-[10px] tabular-nums font-mono ${description.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <span className={`text-[10px] tabular-nums font-mono ${description.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {description.length}/254
                   </span>
                 </div>
@@ -301,18 +301,18 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
                   placeholder="Explain when it started and what is needed..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value.slice(0, 254))}
-                  className="w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-brandText focus:border-primary focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs text-[var(--text)] focus:border-primary focus:outline-none resize-none"
                 />
               </div>
 
               {/* Photo Upload */}
               <div>
-                <label className="block text-xs font-semibold text-brandText-muted mb-1">
+                <label className="block text-xs font-semibold text-[var(--muted)] mb-1">
                   Attach Photo (Optional)
                 </label>
-                <label className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-3 cursor-pointer hover:border-primary hover:bg-teal-50/30 transition-all">
+                <label className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)] p-3 cursor-pointer hover:border-primary hover:bg-teal-50/30 transition-all">
                   <Upload className="h-4 w-4 text-primary" />
-                  <span className="text-xs font-semibold text-brandText truncate">
+                  <span className="text-xs font-semibold text-[var(--text)] truncate">
                     {selectedFile ? selectedFile.name : 'Take or select photo'}
                   </span>
                   <input

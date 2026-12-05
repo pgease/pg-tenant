@@ -112,7 +112,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           className={`absolute top-1.5 right-1.5 flex h-7 w-7 items-center justify-center rounded-full shadow-sm backdrop-blur-md transition-all active:scale-90 ${
             isSaved
               ? 'bg-primary text-white'
-              : 'bg-white/80 text-gray-600 hover:bg-white'
+              : 'bg-white/80 text-[var(--text-2)] hover:bg-white'
           }`}
           title={isSaved ? 'Remove from Saved' : 'Save PG'}
         >
@@ -133,14 +133,14 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           {/* Title Row + Verified Badge + Star Rating */}
           <div className="flex items-start justify-between gap-1.5">
             <div className="flex items-center gap-1.5 min-w-0">
-              <h3 className="text-xs sm:text-sm font-bold text-brandText group-hover:text-primary transition-colors truncate">
+              <h3 className="text-xs sm:text-sm font-bold text-[var(--text)] group-hover:text-primary transition-colors truncate">
                 {property.name}
               </h3>
               <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600 fill-emerald-100" />
             </div>
 
             {property.averageRating ? (
-              <div className="flex items-center gap-0.5 rounded-lg bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 flex-shrink-0">
+              <div className="flex items-center gap-0.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 flex-shrink-0">
                 <Star className="h-3 w-3 text-teal-600 fill-teal-600" />
                 <span>{property.averageRating.toFixed(1)}</span>
               </div>
@@ -148,8 +148,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           </div>
 
           {/* Location Pin */}
-          <p className="flex items-center gap-1 text-[11px] text-gray-500 truncate mt-1">
-            <MapPin className="h-3 w-3 flex-shrink-0 text-gray-400" />
+          <p className="flex items-center gap-1 text-[11px] text-[var(--muted)] truncate mt-1">
+            <MapPin className="h-3 w-3 flex-shrink-0 text-[var(--muted)]" />
             <span className="truncate">
               {[property.locality, property.cityName || property.city]
                 .filter(Boolean)
@@ -163,7 +163,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
               {tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[9px] font-semibold text-gray-600 truncate max-w-[80px]"
+                  className="rounded-md bg-gray-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[9px] font-semibold text-[var(--text-2)] truncate max-w-[80px]"
                 >
                   {tag}
                 </span>

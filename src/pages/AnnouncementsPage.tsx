@@ -76,7 +76,7 @@ export const AnnouncementsPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
@@ -115,27 +115,27 @@ export const AnnouncementsPage: React.FC = () => {
         {loading ? (
           <div className="space-y-2">
             <ListSkeleton rows={3} />
-            <p className="text-center text-xs font-medium text-gray-500">Loading notices...</p>
+            <p className="text-center text-xs font-medium text-[var(--muted)]">Loading notices...</p>
           </div>
         ) : loadError ? (
           <InlineError message="Could not load notices." onRetry={() => setRetryKey((key) => key + 1)} />
         ) : noticeId && !notices.some((n) => n.id === noticeId) ? (
-          <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-2.5">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-2.5">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600">
               <BellRing className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-brandText">Notice not available</h3>
-            <p className="text-xs text-gray-500 max-w-xs mx-auto">
+            <h3 className="text-sm font-bold text-[var(--text)]">Notice not available</h3>
+            <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
               This notice may have been deleted or belongs to a different PG.
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-2">
+          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-2">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F]">
               <BellRing className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-brandText">No Announcements</h3>
-            <p className="text-xs text-gray-400">
+            <h3 className="text-sm font-bold text-[var(--text)]">No Announcements</h3>
+            <p className="text-xs text-[var(--muted)]">
               There are no active notices published by your PG owner at this time.
             </p>
           </div>
@@ -157,10 +157,10 @@ export const AnnouncementsPage: React.FC = () => {
                 id={`notice-${item.id}`}
                 className={`rounded-2xl border p-4.5 transition-all space-y-2 shadow-xs ${
                   isHighlighted
-                    ? 'border-[#008080] ring-2 ring-[#008080]/30 bg-[#E6F7F7] text-brandText'
+                    ? 'border-[#008080] ring-2 ring-[#008080]/30 bg-[#E6F7F7] text-[var(--text)]'
                     : isUrgent
-                    ? 'border-[#008080]/30 bg-[#E6F3F3] text-brandText'
-                    : 'border-gray-100 bg-white text-gray-700'
+                    ? 'border-[#008080]/30 bg-[#E6F3F3] text-[var(--text)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -170,7 +170,7 @@ export const AnnouncementsPage: React.FC = () => {
                     ) : (
                       <Info className="h-4 w-4 text-[#005F5F] shrink-0" />
                     )}
-                    <h4 className="text-sm font-bold text-brandText leading-snug">{item.title}</h4>
+                    <h4 className="text-sm font-bold text-[var(--text)] leading-snug">{item.title}</h4>
                   </div>
                   <span
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 ${
@@ -185,11 +185,11 @@ export const AnnouncementsPage: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="text-xs text-gray-600 leading-relaxed whitespace-pre-line">
+                <p className="text-xs text-[var(--text-2)] leading-relaxed whitespace-pre-line">
                   {item.message || item.description || ''}
                 </p>
 
-                <div className="flex items-center justify-between pt-1 border-t border-gray-100 text-[10px] text-gray-400">
+                <div className="flex items-center justify-between pt-1 border-t border-[var(--border)] text-[10px] text-[var(--muted)]">
                   <span className="flex items-center gap-1 font-medium">
                     <Calendar className="h-3 w-3" /> {formattedDate}
                   </span>

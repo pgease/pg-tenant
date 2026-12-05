@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { BottomSheet } from '../components/shared/UiKit';
 import { useAuth } from '../context/AuthContext';
 import { sanitizeDisplayName } from '../utils/formatters';
 import {
   Pencil,
-  X,
   Building2,
   ChevronRight,
   ArrowRight,
@@ -165,7 +165,7 @@ export const HomePage: React.FC = () => {
         {/* Top Header / Welcome block */}
         <div className="flex items-center justify-between pt-1 px-1">
           <div className="min-w-0 pr-2">
-            <p className="text-xs font-medium text-gray-500">Welcome to PG Ease,</p>
+            <p className="text-xs font-medium text-[var(--muted)]">Welcome to PG Ease,</p>
             <button
               type="button"
               onClick={() => {
@@ -228,7 +228,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-bold text-[#0F766E] shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--surface)] px-4 py-2.5 text-xs font-bold text-[#0F766E] shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
                 >
                   <span>Sign in with OTP</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -392,7 +392,7 @@ export const HomePage: React.FC = () => {
       {/* Header: Greeting & Profile Avatar (T2) */}
       <div className="flex items-center justify-between pt-1">
         <div>
-          <p className="text-xs font-medium text-gray-500">{greeting}</p>
+          <p className="text-xs font-medium text-[var(--muted)]">{greeting}</p>
           <button
             type="button"
             onClick={() => {
@@ -518,7 +518,7 @@ export const HomePage: React.FC = () => {
                     navigate('/payments');
                   }
                 }}
-                className="rounded-xl bg-white px-3.5 py-1.5 text-xs font-bold text-teal-900 shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
+                className="rounded-xl bg-[var(--surface)] px-3.5 py-1.5 text-xs font-bold text-teal-900 shadow-sm hover:bg-teal-50 active:scale-95 transition-all"
               >
                 {balanceDue > 0 ? 'Pay Dues' : 'View Ledger'}
               </button>
@@ -626,7 +626,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-3.5 flex items-center justify-between animate-fade-in">
+            <div className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 flex items-center justify-between animate-fade-in">
               <div className="flex items-center gap-2.5">
                 <div className="h-8 w-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">
                   <CheckCircle2 className="h-4 w-4" />
@@ -654,7 +654,7 @@ export const HomePage: React.FC = () => {
           {/* SECTION 3: RESIDENT SERVICES / QUICK ACTIONS (T3 Fixed Order)    */}
           {/* ================================================================ */}
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 pl-0.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] pl-0.5">
               Resident Services
             </h3>
 
@@ -666,48 +666,48 @@ export const HomePage: React.FC = () => {
                   if (balanceDue > 0) setShowPayModal(true);
                   else navigate('/payments');
                 }}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-xs hover:border-teal-200 hover:bg-teal-50/20 active:scale-95 transition-all group"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-teal-200 hover:bg-teal-50/20 active:scale-95 transition-all group"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-[#008080] group-hover:scale-105 transition-transform">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] group-hover:scale-105 transition-transform">
                   <CreditCard className="h-5 w-5" />
                 </div>
-                <span className="mt-1.5 text-xs font-bold text-gray-800 leading-tight">Pay Rent</span>
+                <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Pay Rent</span>
               </button>
 
               {/* 2. Raise Complaint */}
               <button
                 type="button"
                 onClick={() => navigate('/complaints')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#005F5F] group-hover:scale-105 transition-transform">
                   <Wrench className="h-5 w-5" />
                 </div>
-                <span className="mt-1.5 text-xs font-bold text-gray-800 leading-tight">Complaint</span>
+                <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Complaint</span>
               </button>
 
               {/* 3. Food Menu */}
               <button
                 type="button"
                 onClick={() => navigate('/food')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F3F3] text-[#005F5F] group-hover:scale-105 transition-transform">
                   <UtensilsCrossed className="h-5 w-5" />
                 </div>
-                <span className="mt-1.5 text-xs font-bold text-gray-800 leading-tight">Food Menu</span>
+                <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Food Menu</span>
               </button>
 
               {/* 4. Notice Period */}
               <button
                 type="button"
                 onClick={() => navigate('/notice')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 text-center shadow-xs hover:border-indigo-200 hover:bg-indigo-50/20 active:scale-95 transition-all group"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-indigo-200 hover:bg-indigo-50/20 active:scale-95 transition-all group"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 group-hover:scale-105 transition-transform">
                   <Clock className="h-5 w-5" />
                 </div>
-                <span className="mt-1.5 text-xs font-bold text-gray-800 leading-tight">Notice</span>
+                <span className="mt-1.5 text-xs font-bold text-[var(--text)] leading-tight">Notice</span>
               </button>
             </div>
           </div>
@@ -719,7 +719,7 @@ export const HomePage: React.FC = () => {
             <div
               role="button"
               onClick={() => navigate('/documents')}
-              className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3.5 flex items-center justify-between cursor-pointer hover:bg-emerald-100/60 transition-colors"
+              className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 flex items-center justify-between cursor-pointer hover:bg-emerald-100/60 transition-colors"
             >
               <div className="flex items-center gap-2.5">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-600 text-white shrink-0">
@@ -733,9 +733,9 @@ export const HomePage: React.FC = () => {
               <ChevronRight className="h-4 w-4 text-emerald-700 shrink-0" />
             </div>
           ) : (
-            <div className="rounded-2xl border border-gray-200/90 bg-white p-4 shadow-xs space-y-3">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 flex items-center gap-1.5">
+            <div className="rounded-2xl border border-gray-200/90 bg-[var(--surface)] p-4 shadow-xs space-y-3">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#008080]" />
                   <span>Documents & Compliance</span>
                 </h3>
@@ -758,7 +758,7 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
+                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-[var(--surface-2)]/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
@@ -798,7 +798,7 @@ export const HomePage: React.FC = () => {
                       navigate('/documents');
                     }
                   }}
-                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
+                  className="flex min-h-[56px] items-center justify-between rounded-xl border border-gray-100 dark:border-[#334155] bg-[var(--surface-2)]/60 dark:bg-[#1E293B] p-2.5 hover:bg-gray-100/70 dark:hover:bg-[#273549] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">
@@ -836,7 +836,7 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <UtensilsCrossed className="h-4 w-4 text-[#005F5F]" />
-                  <h4 className="text-xs font-bold text-gray-900">Today's Mess Highlights</h4>
+                  <h4 className="text-xs font-bold text-[var(--text)]">Today's Mess Highlights</h4>
                 </div>
                 <button
                   onClick={() => navigate('/food')}
@@ -849,22 +849,22 @@ export const HomePage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {todayDining.lunch?.menu ? (
-                  <div className="rounded-xl bg-white p-2 border border-gray-100 space-y-0.5 shadow-2xs">
+                  <div className="rounded-xl bg-[var(--surface)] p-2 border border-[var(--border)] space-y-0.5 shadow-2xs">
                     <span className="text-[10px] font-bold text-[#005F5F] uppercase tracking-wider block">
                       Lunch
                     </span>
-                    <p className="text-xs font-semibold text-gray-800 truncate">
+                    <p className="text-xs font-semibold text-[var(--text)] truncate">
                       {todayDining.lunch.menu}
                     </p>
                   </div>
                 ) : null}
 
                 {todayDining.dinner?.menu ? (
-                  <div className="rounded-xl bg-white p-2 border border-gray-100 space-y-0.5 shadow-2xs">
+                  <div className="rounded-xl bg-[var(--surface)] p-2 border border-[var(--border)] space-y-0.5 shadow-2xs">
                     <span className="text-[10px] font-bold text-indigo-700 uppercase tracking-wider block">
                       Dinner
                     </span>
-                    <p className="text-xs font-semibold text-gray-800 truncate">
+                    <p className="text-xs font-semibold text-[var(--text)] truncate">
                       {todayDining.dinner.menu}
                     </p>
                   </div>
@@ -876,18 +876,12 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* Edit Name Modal */}
-      {showEditNameModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-gray-900">Your Full Name</h3>
-              <button
-                onClick={() => setShowEditNameModal(false)}
-                className="rounded-full p-1 text-gray-400 hover:bg-gray-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+      <BottomSheet
+        open={showEditNameModal}
+        onClose={() => setShowEditNameModal(false)}
+        title="Your Full Name"
+        subtitle="Your PG owner will see this change"
+      >
             <form onSubmit={handleSaveName} className="space-y-3">
               <div>
                 <input
@@ -897,11 +891,11 @@ export const HomePage: React.FC = () => {
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value.slice(0, 100))}
                   autoFocus
-                  className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-900 focus:border-[#008080] focus:outline-none"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--text)] focus:border-[#008080] focus:outline-none"
                 />
                 <div className="flex justify-between items-center mt-1 px-1">
-                  <p className="text-[11px] text-gray-400">Your PG owner will see this change</p>
-                  <span className={`text-[10px] tabular-nums font-mono ${nameInput.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <p className="text-[11px] text-[var(--muted)]">Your PG owner will see this change</p>
+                  <span className={`text-[10px] tabular-nums font-mono ${nameInput.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {nameInput.length}/100
                   </span>
                 </div>
@@ -910,7 +904,7 @@ export const HomePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowEditNameModal(false)}
-                  className="flex-1 rounded-xl border border-gray-200 bg-white py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                  className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold text-[var(--text-2)]"
                 >
                   Cancel
                 </button>
@@ -923,9 +917,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
 
       {/* Rent Payment Modal */}
       {showPayModal && (

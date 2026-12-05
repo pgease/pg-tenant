@@ -89,7 +89,29 @@ export const DocumentsPage: React.FC = () => {
     }
   };
 
+  const pollTimerRef = React.useRef<number | null>(null);
+
+  const startKycPolling = () => {
+    if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+    let attempts = 0;
+    pollTimerRef.current = window.setInterval(() => {
+      attempts += 1;
+      void loadDocuments(true);
+      if (attempts >= 12 && pollTimerRef.current) {
+        window.clearInterval(pollTimerRef.current);
+        pollTimerRef.current = null;
+      }
+    }, 5000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (pollTimerRef.current) window.clearInterval(pollTimerRef.current);
+    };
+  }, []);
+
   const openDigioUrl = async (url: string) => {
+    startKycPolling();
     try {
       const capBrowser = (window as any).Capacitor?.Plugins?.Browser;
       if (capBrowser?.open) {
@@ -146,23 +168,23 @@ export const DocumentsPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
         </button>
 
-        <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-primary">
+        <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
           KYC & Legal
         </span>
       </div>
 
       {/* KYC Verification Status (TW-03, TW-11) */}
       {!isLinkedTenant ? (
-        <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/50 p-5 text-center space-y-1.5">
-          <ShieldCheck className="h-7 w-7 text-gray-400 mx-auto" />
-          <h3 className="text-xs font-bold text-brandText">Aadhaar KYC</h3>
-          <p className="text-[11px] text-gray-500 max-w-xs mx-auto">
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-5 text-center space-y-1.5">
+          <ShieldCheck className="h-7 w-7 text-[var(--muted)] mx-auto" />
+          <h3 className="text-xs font-bold text-[var(--text)]">Aadhaar KYC</h3>
+          <p className="text-[11px] text-[var(--muted)] max-w-xs mx-auto">
             You are not linked to a PG yet. Once your PG owner adds you, your Aadhaar KYC status will appear here.
           </p>
         </div>
@@ -218,10 +240,10 @@ export const DocumentsPage: React.FC = () => {
 
           {/* 3-step KYC progress indicator */}
           <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-gray-50 dark:bg-[#1E293B] p-2 text-[10px] font-semibold">
-            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isRequested || isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
+            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isRequested && !isInProgress && !isKycVerified ? 'animate-pulse bg-teal-100 dark:bg-teal-900/60 text-[#008080] dark:text-teal-200' : isRequested || isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
               <span>1. Requested</span>
             </div>
-            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
+            <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isInProgress && !isKycVerified ? 'animate-pulse bg-teal-100 dark:bg-teal-900/60 text-[#008080] dark:text-teal-200' : isInProgress || isKycVerified ? 'bg-teal-50 dark:bg-teal-950/60 text-[#008080] dark:text-teal-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
               <span>2. DigiLocker</span>
             </div>
             <div className={`flex items-center justify-center gap-1 rounded-lg py-1 ${isKycVerified ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-200' : 'text-gray-400 dark:text-[#64748B]'}`}>
@@ -262,23 +284,25 @@ export const DocumentsPage: React.FC = () => {
                 </p>
               )}
               {kycData?.directLink ? (
-                <div className="flex gap-2">
+                <div className="space-y-1.5">
                   <button
                     type="button"
                     onClick={() => openDigioUrl(kycData.directLink)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#008080] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#006666] transition-colors"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#008080] py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#006666] transition-colors"
                   >
-                    <span>Verify with DigiLocker</span>
+                    <span>Open DigiLocker</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </button>
-                  <button
-                    type="button"
-                    disabled={refreshing}
-                    onClick={handleGenerateAndOpenLink}
-                    className="rounded-xl border border-gray-200 dark:border-[#273244] px-3 py-2.5 text-xs font-semibold text-gray-700 dark:text-[#CBD5E1] disabled:opacity-60"
-                  >
-                    {refreshing ? 'Refreshing...' : 'New link'}
-                  </button>
+                  <div className="text-center">
+                    <button
+                      type="button"
+                      disabled={refreshing}
+                      onClick={handleGenerateAndOpenLink}
+                      className="text-[11px] font-semibold text-[#008080] dark:text-teal-300 underline disabled:opacity-60"
+                    >
+                      {refreshing ? 'Generating new link...' : 'Get new link'}
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <button
@@ -310,20 +334,20 @@ export const DocumentsPage: React.FC = () => {
 
       {/* Agreements Section (TW-14) */}
       <div className="space-y-2.5">
-        <h3 className="text-xs font-bold text-brandText uppercase tracking-wider px-1">
+        <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider px-1">
           Rental Agreements
         </h3>
 
         {loading ? (
           <div className="flex flex-col items-center justify-center py-10">
             <Loader2 className="h-6 w-6 animate-spin text-primary mb-2" />
-            <p className="text-xs text-gray-400">Loading documents...</p>
+            <p className="text-xs text-[var(--muted)]">Loading documents...</p>
           </div>
         ) : agreements.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/50 p-6 text-center space-y-2">
-            <FileText className="h-8 w-8 text-gray-400 mx-auto" />
-            <p className="text-xs font-semibold text-brandText">No Agreement Added Yet</p>
-            <p className="text-[11px] text-gray-400 max-w-xs mx-auto">
+          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-6 text-center space-y-2">
+            <FileText className="h-8 w-8 text-[var(--muted)] mx-auto" />
+            <p className="text-xs font-semibold text-[var(--text)]">No Agreement Added Yet</p>
+            <p className="text-[11px] text-[var(--muted)] max-w-xs mx-auto">
               Your PG owner is preparing your rental agreement for {propertyDetails?.property?.name || 'your stay'}. Once generated, you can review and e-sign it here.
             </p>
           </div>
@@ -346,16 +370,16 @@ export const DocumentsPage: React.FC = () => {
             return (
               <div
                 key={doc.id || idx}
-                className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3"
+                className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-50 text-primary">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-primary">
                       <FileSignature className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-brandText">{doc.title || 'Room Lease Agreement'}</h4>
-                      <p className="text-[11px] text-gray-400">
+                      <h4 className="text-xs font-bold text-[var(--text)]">{doc.title || 'Room Lease Agreement'}</h4>
+                      <p className="text-[11px] text-[var(--muted)]">
                         {doc.startDate
                           ? `Valid from ${formatDateToDDMMYYYY(doc.startDate)}`
                           : 'Active Tenancy'}
@@ -364,15 +388,15 @@ export const DocumentsPage: React.FC = () => {
                   </div>
 
                   {isSigned ? (
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
                       Signed
                     </span>
                   ) : isReadyToSign ? (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-700">
+                    <span className="rounded-full bg-amber-50 dark:bg-amber-950/40 px-2.5 py-0.5 text-[10px] font-bold text-amber-700">
                       Pending Signature
                     </span>
                   ) : (
-                    <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-bold text-gray-600">
+                    <span className="rounded-full bg-gray-100 dark:bg-[#1E293B] px-2.5 py-0.5 text-[10px] font-bold text-[var(--text-2)]">
                       Draft
                     </span>
                   )}
@@ -380,14 +404,14 @@ export const DocumentsPage: React.FC = () => {
 
                 {/* Key Terms */}
                 {(doc.monthlyRent || doc.securityDeposit) && (
-                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-gray-50/70 p-2.5 text-[11px] text-gray-600">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[var(--surface-2)] p-2.5 text-[11px] text-[var(--text-2)]">
                     <div>
-                      <span className="text-[10px] text-gray-400 block">Monthly Rent</span>
-                      <span className="font-semibold text-brandText">₹{Number(doc.monthlyRent || 0).toLocaleString('en-IN')}</span>
+                      <span className="text-[10px] text-[var(--muted)] block">Monthly Rent</span>
+                      <span className="font-semibold text-[var(--text)]">₹{Number(doc.monthlyRent || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-gray-400 block">Deposit</span>
-                      <span className="font-semibold text-brandText">₹{Number(doc.securityDeposit || 0).toLocaleString('en-IN')}</span>
+                      <span className="text-[10px] text-[var(--muted)] block">Deposit</span>
+                      <span className="font-semibold text-[var(--text)]">₹{Number(doc.securityDeposit || 0).toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                 )}
@@ -416,7 +440,7 @@ export const DocumentsPage: React.FC = () => {
                       href={downloadUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs font-bold text-primary hover:bg-gray-50 shadow-sm transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-bold text-primary hover:bg-gray-50 shadow-sm transition-colors"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download Signed PDF</span>

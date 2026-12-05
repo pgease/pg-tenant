@@ -48,6 +48,10 @@
     --text: #0f172a;
     --text-2: #475569;
     --muted: #64748b;
+    --tint-success-bg: #ecfdf5;
+    --tint-warning-bg: #fffbeb;
+    --tint-danger-bg: #fff1f2;
+    --tint-info-bg: #f0f9ff;
   }
 
   html.dark {
@@ -58,6 +62,10 @@
     --text: #f1f5f9;
     --text-2: #cbd5e1;
     --muted: #94a3b8;
+    --tint-success-bg: rgba(6, 78, 59, 0.35);
+    --tint-warning-bg: rgba(120, 53, 15, 0.35);
+    --tint-danger-bg: rgba(136, 19, 55, 0.35);
+    --tint-info-bg: rgba(12, 74, 110, 0.35);
   }
 
   html, body {
@@ -138,46 +146,9 @@
 }
 
 .keyboard-open .login-logo-box {
-  height: 48px !important;
-  width: 48px !important;
-  margin-bottom: 6px !important;
-}
-
-/* Dark theme token fallbacks across tenant pages & modals (A3) */
-html.dark .bg-white:not(.dark\:bg-transparent):not([class*="dark:bg-"]) {
-  background-color: var(--surface) !important;
-}
-html.dark .bg-gray-50:not([class*="dark:bg-"]),
-html.dark .bg-slate-50:not([class*="dark:bg-"]),
-html.dark .bg-gray-50\/50:not([class*="dark:bg-"]),
-html.dark .bg-gray-50\/70:not([class*="dark:bg-"]) {
-  background-color: var(--surface-2) !important;
-}
-html.dark .border-gray-100:not([class*="dark:border-"]),
-html.dark .border-gray-200:not([class*="dark:border-"]),
-html.dark .border-slate-200:not([class*="dark:border-"]) {
-  border-color: var(--border) !important;
-}
-html.dark .text-gray-900:not([class*="dark:text-"]),
-html.dark .text-slate-900:not([class*="dark:text-"]),
-html.dark .text-brandText:not([class*="dark:text-"]) {
-  color: var(--text) !important;
-}
-html.dark .text-gray-700:not([class*="dark:text-"]),
-html.dark .text-gray-600:not([class*="dark:text-"]),
-html.dark .text-slate-700:not([class*="dark:text-"]),
-html.dark .text-slate-600:not([class*="dark:text-"]) {
-  color: var(--text-2) !important;
-}
-html.dark .text-gray-500:not([class*="dark:text-"]),
-html.dark .text-gray-400:not([class*="dark:text-"]),
-html.dark .text-brandText-muted:not([class*="dark:text-"]) {
-  color: var(--muted) !important;
-}
-
-/* Raise remaining fixed-inset-0 modals above bottom nav (A10) */
-.fixed.inset-0.z-50 {
-  z-index: 130 !important;
+  height: 40px !important;
+  width: 40px !important;
+  margin-bottom: 0 !important;
 }
 
 /* Global fallback for no-scrollbar */

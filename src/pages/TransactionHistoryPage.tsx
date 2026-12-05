@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { BottomSheet } from '../components/shared/UiKit';
 import {
   CreditCard,
   ArrowLeft,
@@ -12,7 +13,6 @@ import {
   Filter,
   Printer,
   ExternalLink,
-  X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
@@ -155,7 +155,7 @@ export const TransactionHistoryPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
@@ -164,7 +164,7 @@ export const TransactionHistoryPage: React.FC = () => {
         <button
           onClick={loadHistory}
           disabled={loading}
-          className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
         >
           <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin text-primary' : ''}`} />
           <span>Refresh</span>
@@ -174,8 +174,8 @@ export const TransactionHistoryPage: React.FC = () => {
       {/* Total Paid Summary Card */}
       <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div>
-          <span className="text-[11px] font-semibold text-gray-500">Total Rent Paid to Date</span>
-          <p className="text-xl font-black text-brandText mt-0.5">
+          <span className="text-[11px] font-semibold text-[var(--muted)]">Total Rent Paid to Date</span>
+          <p className="text-xl font-black text-[var(--text)] mt-0.5">
             ₹{totalPaid.toLocaleString('en-IN')}
           </p>
           <p className="text-[10px] text-teal-800 font-medium mt-0.5">
@@ -191,11 +191,11 @@ export const TransactionHistoryPage: React.FC = () => {
       {/* Month Filter Dropdown */}
       {monthOptions.length > 0 && (
         <div className="flex items-center justify-end gap-1.5">
-          <Calendar className="h-3.5 w-3.5 text-gray-400 shrink-0" />
+          <Calendar className="h-3.5 w-3.5 text-[var(--muted)] shrink-0" />
           <select
             value={monthFilter}
             onChange={(e) => setMonthFilter(e.target.value)}
-            className="h-8 rounded-lg border border-gray-200 bg-white px-2 text-xs font-medium text-gray-700 shadow-xs focus:outline-none focus:ring-1 focus:ring-primary"
+            className="h-8 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-medium text-[var(--text-2)] shadow-xs focus:outline-none focus:ring-1 focus:ring-primary"
           >
             <option value="all">All Months</option>
             {monthOptions.map((m) => (
@@ -259,14 +259,14 @@ export const TransactionHistoryPage: React.FC = () => {
         ) : loading ? (
           <ListSkeleton rows={4} />
         ) : filteredTransactions.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-3">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-primary">
+          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-primary">
               <CreditCard className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-brandText">
+            <h3 className="text-sm font-bold text-[var(--text)]">
               {transactions.length === 0 ? 'No Transactions Yet' : 'No Transactions Match Filter'}
             </h3>
-            <p className="text-xs text-gray-400 max-w-xs mx-auto">
+            <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
               {transactions.length === 0
                 ? isLinkedTenant
                   ? 'When you pay your monthly rent or submit UTR payment proofs, your official records will appear here.'
@@ -329,12 +329,12 @@ export const TransactionHistoryPage: React.FC = () => {
                     <div
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
                         isSuccess
-                          ? 'bg-emerald-50 text-emerald-600'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600'
                           : isUnderReview
-                          ? 'bg-amber-50 text-amber-600'
+                          ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600'
                           : isRejected
-                          ? 'bg-rose-50 text-rose-600'
-                          : 'bg-gray-100 text-gray-500'
+                          ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600'
+                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
                       }`}
                     >
                       {isSuccess ? (
@@ -349,7 +349,7 @@ export const TransactionHistoryPage: React.FC = () => {
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-brandText truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
                         {tx.title || 'Rent Payment'}
                       </h4>
                       <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1.5 mt-0.5">
@@ -373,7 +373,7 @@ export const TransactionHistoryPage: React.FC = () => {
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="text-xs sm:text-base font-black text-brandText">
+                    <span className="text-xs sm:text-base font-black text-[var(--text)]">
                       ₹{Number(tx.amount).toLocaleString('en-IN')}
                     </span>
                     <span
@@ -386,7 +386,7 @@ export const TransactionHistoryPage: React.FC = () => {
 
                 {/* Rejection Warning Box */}
                 {isRejected && (
-                  <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-3 text-xs text-rose-900 flex items-start gap-2.5">
+                  <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-900 flex items-start gap-2.5">
                     <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                     <div className="min-w-0">
                       <span className="font-bold text-rose-950">Payment Proof Rejected by PG Manager</span>
@@ -398,9 +398,9 @@ export const TransactionHistoryPage: React.FC = () => {
                 )}
 
                 {/* Footer metadata & receipt action */}
-                <div className="flex flex-wrap items-center justify-between border-t border-gray-50 pt-2.5 gap-2 text-[11px] text-gray-500">
+                <div className="flex flex-wrap items-center justify-between border-t border-gray-50 pt-2.5 gap-2 text-[11px] text-[var(--muted)]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-teal-50 text-teal-800 px-2 py-0.5 text-[10px] font-bold">
+                    <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-800 px-2 py-0.5 text-[10px] font-bold">
                       {tx.paymentMethod?.toLowerCase().includes('easebuzz') || tx.paymentMethod === 'online'
                         ? 'Easebuzz UPI'
                         : tx.paymentMethod?.toLowerCase().includes('cash')
@@ -408,7 +408,7 @@ export const TransactionHistoryPage: React.FC = () => {
                         : tx.paymentMethod || 'Manual UPI'}
                     </span>
                     {displayUtr && (
-                      <span className="text-[10px] font-mono text-gray-500 truncate max-w-[170px]" title={displayUtr}>
+                      <span className="text-[10px] font-mono text-[var(--muted)] truncate max-w-[170px]" title={displayUtr}>
                         Ref: {displayUtr}
                       </span>
                     )}
@@ -416,7 +416,7 @@ export const TransactionHistoryPage: React.FC = () => {
 
                   <div className="flex items-center gap-2">
                     {tx.receiptNumber && (
-                      <span className="text-[10px] font-mono text-gray-400">
+                      <span className="text-[10px] font-mono text-[var(--muted)]">
                         #{tx.receiptNumber}
                       </span>
                     )}
@@ -455,75 +455,60 @@ export const TransactionHistoryPage: React.FC = () => {
       </SwipeTabs>
 
       {/* In-App Official Payment Receipt Modal */}
-      {selectedReceipt && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedReceipt(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-2xl border border-gray-200 bg-white text-gray-900 shadow-xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between bg-[#008080] px-5 py-4 text-white">
-              <div>
-                <p className="text-[10px] uppercase tracking-wider text-white/80 font-semibold">PG Ease Payment Receipt</p>
-                <h3 className="text-base font-bold">
-                  #{selectedReceipt.receiptNumber || `RCP_${selectedReceipt.id.slice(0, 8).toUpperCase()}`}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedReceipt(null)}
-                className="rounded-full p-1.5 text-white/80 hover:bg-white/15 hover:text-white"
-                aria-label="Close receipt"
-              >
-                <X className="h-4 w-4" />
-              </button>
+      <BottomSheet
+        open={Boolean(selectedReceipt)}
+        onClose={() => setSelectedReceipt(null)}
+        title={
+          selectedReceipt
+            ? `#${selectedReceipt.receiptNumber || `RCP_${selectedReceipt.id.slice(0, 8).toUpperCase()}`}`
+            : 'Payment Receipt'
+        }
+        subtitle="PG Ease Payment Receipt"
+      >
+        {selectedReceipt && (
+          <div className="space-y-4 text-xs">
+            <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50 px-4 py-3 flex items-center justify-between">
+              <span className="font-semibold text-emerald-900 dark:text-emerald-200">Amount Paid</span>
+              <span className="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                ₹{Number(selectedReceipt.amount || 0).toLocaleString('en-IN')}
+              </span>
             </div>
 
-            <div className="p-5 space-y-4 text-xs">
-              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex items-center justify-between">
-                <span className="font-semibold text-emerald-900">Amount Paid</span>
-                <span className="text-lg font-extrabold text-emerald-700 tabular-nums">
-                  ₹{Number(selectedReceipt.amount || 0).toLocaleString('en-IN')}
-                </span>
+            <div className="divide-y divide-[var(--border)]">
+              <div className="py-2 flex justify-between gap-3">
+                <span className="text-[var(--muted)]">Description</span>
+                <span className="font-semibold text-[var(--text)] text-right">{selectedReceipt.title || 'Rent Payment'}</span>
               </div>
-
-              <div className="divide-y divide-gray-100">
+              {(selectedReceipt.subtitle || propertyDetails?.property?.name) && (
                 <div className="py-2 flex justify-between gap-3">
-                  <span className="text-gray-500">Description</span>
-                  <span className="font-semibold text-gray-900 text-right">{selectedReceipt.title || 'Rent Payment'}</span>
+                  <span className="text-[var(--muted)]">PG / Room</span>
+                  <span className="font-medium text-[var(--text)] text-right">
+                    {selectedReceipt.subtitle || propertyDetails?.property?.name}
+                  </span>
                 </div>
-                {(selectedReceipt.subtitle || propertyDetails?.property?.name) && (
-                  <div className="py-2 flex justify-between gap-3">
-                    <span className="text-gray-500">PG / Room</span>
-                    <span className="font-medium text-gray-900 text-right">
-                      {selectedReceipt.subtitle || propertyDetails?.property?.name}
-                    </span>
-                  </div>
-                )}
-                <div className="py-2 flex justify-between gap-3">
-                  <span className="text-gray-500">Period</span>
-                  <span className="font-medium text-gray-900">{selectedReceipt.period || '—'}</span>
+              )}
+              <div className="py-2 flex justify-between gap-3">
+                  <span className="text-[var(--muted)]">Period</span>
+                  <span className="font-medium text-[var(--text)]">{selectedReceipt.period || '—'}</span>
                 </div>
                 <div className="py-2 flex justify-between gap-3">
-                  <span className="text-gray-500">Date</span>
-                  <span className="font-medium text-gray-900">{formatDDMMYYYY(selectedReceipt.date)}</span>
+                  <span className="text-[var(--muted)]">Date</span>
+                  <span className="font-medium text-[var(--text)]">{formatDDMMYYYY(selectedReceipt.date)}</span>
                 </div>
                 <div className="py-2 flex justify-between gap-3">
-                  <span className="text-gray-500">Payment Mode</span>
-                  <span className="font-medium text-gray-900">{selectedReceipt.paymentMethod || 'Online'}</span>
+                  <span className="text-[var(--muted)]">Payment Mode</span>
+                  <span className="font-medium text-[var(--text)]">{selectedReceipt.paymentMethod || 'Online'}</span>
                 </div>
                 {(selectedReceipt.utr || selectedReceipt.transactionId) && (
                   <div className="py-2 flex justify-between gap-3">
-                    <span className="text-gray-500">UTR / Ref</span>
-                    <span className="font-mono text-gray-800 text-right break-all">
+                    <span className="text-[var(--muted)]">UTR / Ref</span>
+                    <span className="font-mono text-[var(--text)] text-right break-all">
                       {selectedReceipt.utr || selectedReceipt.transactionId}
                     </span>
                   </div>
                 )}
                 <div className="py-2 flex justify-between gap-3">
-                  <span className="text-gray-500">Status</span>
+                  <span className="text-[var(--muted)]">Status</span>
                   <span className="font-bold text-emerald-700">{selectedReceipt.status}</span>
                 </div>
               </div>
@@ -542,7 +527,7 @@ export const TransactionHistoryPage: React.FC = () => {
                     href={selectedReceipt.receiptUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] px-3 py-2.5 text-xs font-semibold text-[var(--text-2)]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     Web Link
@@ -550,9 +535,8 @@ export const TransactionHistoryPage: React.FC = () => {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+        )}
+      </BottomSheet>
     </div>
   );
 };

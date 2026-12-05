@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BottomSheet } from '../components/shared/UiKit';
 import {
   Building2,
   Wifi,
@@ -14,8 +15,6 @@ import {
   Users,
   Calendar,
   ShieldCheck,
-  X,
-  Keyboard,
   Package,
   ChevronRight,
   ExternalLink,
@@ -163,12 +162,12 @@ export const MyPgPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="pt-12 pb-16 text-center space-y-4 animate-fade-in">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] shadow-sm border border-teal-100">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] shadow-sm border border-teal-100">
           <Building2 className="h-7 w-7" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-gray-900">Sign In to View Your PG Stay</h2>
-          <p className="text-xs text-gray-500 mt-1 max-w-xs mx-auto leading-relaxed">
+          <h2 className="text-base font-bold text-[var(--text)]">Sign In to View Your PG Stay</h2>
+          <p className="text-xs text-[var(--muted)] mt-1 max-w-xs mx-auto leading-relaxed">
             Please log in with your registered phone number to view your room, roommates, food menu and Wi-Fi.
           </p>
         </div>
@@ -181,7 +180,7 @@ export const MyPgPage: React.FC = () => {
           </button>
           <button
             onClick={() => navigate('/search')}
-            className="flex-1 rounded-xl border border-gray-200 bg-white py-2.5 text-xs font-bold text-[#1F2937] shadow-sm hover:bg-gray-50 transition-all"
+            className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold text-[#1F2937] shadow-sm hover:bg-gray-50 transition-all"
           >
             Explore PGs
           </button>
@@ -211,26 +210,12 @@ export const MyPgPage: React.FC = () => {
       />
 
       {/* Manual Invite Code Modal */}
-      {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Keyboard className="h-5 w-5 text-[#008080]" />
-                <h3 className="text-sm font-bold text-gray-900">Enter Invite Code</h3>
-              </div>
-              <button
-                onClick={() => setShowInviteModal(false)}
-                className="rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-gray-500 leading-relaxed">
-              Enter the PG property code (e.g. PROP-...) shared by your hostel manager.
-            </p>
-
+      <BottomSheet
+        open={showInviteModal}
+        onClose={() => setShowInviteModal(false)}
+        title="Enter Invite Code"
+        subtitle="Enter the PG property code shared by your hostel manager."
+      >
             <form onSubmit={handleManualLink} className="space-y-3">
               <input
                 type="text"
@@ -239,7 +224,7 @@ export const MyPgPage: React.FC = () => {
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value.slice(0, 20).toUpperCase())}
                 autoFocus
-                className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-bold text-gray-900 placeholder:text-gray-400 focus:border-[#008080] focus:outline-none uppercase tracking-widest text-center"
+                className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-bold text-[var(--text)] placeholder:text-gray-400 focus:border-[#008080] focus:outline-none uppercase tracking-widest text-center"
               />
 
               {inviteError && (
@@ -250,7 +235,7 @@ export const MyPgPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowInviteModal(false)}
-                  className="flex-1 rounded-xl border border-gray-200 bg-white py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                  className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold text-[var(--text-2)]"
                 >
                   Cancel
                 </button>
@@ -263,9 +248,7 @@ export const MyPgPage: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
 
       {/* ------------------------------------------------------------------ */}
       {/* SCENARIO 1: Tenant is LINKED to an active PG -> Show Full PG Hub   */}
@@ -310,25 +293,25 @@ export const MyPgPage: React.FC = () => {
             </div>
 
             {/* Inner Rent & Outstanding Breakdown Card */}
-            <div className="rounded-2xl bg-white p-4 text-gray-900 shadow-sm space-y-3">
-              <div className="grid grid-cols-2 gap-3 pb-2.5 border-b border-gray-100">
+            <div className="rounded-2xl bg-[var(--surface)] p-4 text-[var(--text)] shadow-sm space-y-3">
+              <div className="grid grid-cols-2 gap-3 pb-2.5 border-b border-[var(--border)]">
                 {/* 1. Monthly Rent (Contracted) */}
                 <div>
-                  <span className="text-[11px] font-semibold text-gray-500 block">Monthly Rent</span>
+                  <span className="text-[11px] font-semibold text-[var(--muted)] block">Monthly Rent</span>
                   <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-base font-black text-gray-900">
+                    <span className="text-base font-black text-[var(--text)]">
                       ₹{monthlyRent.toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[11px] font-medium text-gray-400">/mo</span>
+                    <span className="text-[11px] font-medium text-[var(--muted)]">/mo</span>
                   </div>
                   <div className="mt-1">
                     {isRentPaid ? (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
                         <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                         <span>Paid</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 border border-rose-200/80 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/40 border border-rose-200/80 px-2 py-0.5 text-[10px] font-bold text-rose-700">
                         <AlertCircle className="h-3 w-3 text-rose-600" />
                         <span>Unpaid</span>
                       </span>
@@ -337,8 +320,8 @@ export const MyPgPage: React.FC = () => {
                 </div>
 
                 {/* 2. Outstanding Balance / Dues */}
-                <div className="border-l border-gray-100 pl-3">
-                  <span className="text-[11px] font-semibold text-gray-500 block">
+                <div className="border-l border-[var(--border)] pl-3">
+                  <span className="text-[11px] font-semibold text-[var(--muted)] block">
                     {balanceDue > 0 ? 'Pending Dues' : 'Current Dues'}
                   </span>
                   <div className="flex items-baseline gap-1 mt-0.5">
@@ -354,7 +337,7 @@ export const MyPgPage: React.FC = () => {
                         <span>Action Required</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
                         <CheckCircle2 className="h-3 w-3 text-emerald-600" />
                         <span>Cleared</span>
                       </span>
@@ -366,7 +349,7 @@ export const MyPgPage: React.FC = () => {
               {/* Itemized extra dues (Wifi, Laundry, Joining fee, etc.) if any pending */}
               {otherDuesList.length > 0 && balanceDue > 0 && (
                 <div className="pt-1 pb-1">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1.5 flex items-center justify-between">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5 flex items-center justify-between">
                     <span>Due Breakdown</span>
                     <span>{otherDuesList.length} item{otherDuesList.length === 1 ? '' : 's'}</span>
                   </div>
@@ -374,9 +357,9 @@ export const MyPgPage: React.FC = () => {
                     {otherDuesList.map((d: any, i: number) => (
                       <span
                         key={d.id || i}
-                        className="inline-flex items-center gap-1 rounded-md bg-rose-50/70 border border-rose-200/70 px-2 py-0.5 text-[10px] font-medium text-rose-900"
+                        className="inline-flex items-center gap-1 rounded-md bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 px-2 py-0.5 text-[10px] font-medium text-rose-900"
                       >
-                        <span className="text-gray-600">{d.title || d.dueType}:</span>
+                        <span className="text-[var(--text-2)]">{d.title || d.dueType}:</span>
                         <span className="font-bold text-rose-700">₹{Number(d.amount).toLocaleString('en-IN')}</span>
                       </span>
                     ))}
@@ -385,12 +368,12 @@ export const MyPgPage: React.FC = () => {
               )}
 
               {/* Sub-bar: Security Deposit & Action Button */}
-              <div className="flex flex-col items-stretch gap-3 border-t border-gray-100 pt-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
-                <div className="flex items-center gap-1.5 text-[11px] text-gray-500">
-                  <span className="font-semibold text-gray-700">Deposit:</span>
-                  <span className="font-bold text-gray-900">₹{securityDeposit.toLocaleString('en-IN')}</span>
+              <div className="flex flex-col items-stretch gap-3 border-t border-[var(--border)] pt-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
+                <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted)]">
+                  <span className="font-semibold text-[var(--text-2)]">Deposit:</span>
+                  <span className="font-bold text-[var(--text)]">₹{securityDeposit.toLocaleString('en-IN')}</span>
                   {securityDeposit > 0 && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${isSecurityPaid ? 'text-emerald-700 bg-emerald-50' : 'text-[#005F5F] bg-[#E6F3F3]'}`}>
+                    <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded ${isSecurityPaid ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40' : 'text-[#005F5F] bg-[#E6F3F3]'}`}>
                       {isSecurityPaid ? '(Settled ✓)' : '(Pending)'}
                     </span>
                   )}
@@ -408,7 +391,7 @@ export const MyPgPage: React.FC = () => {
                   ) : (
                     <button
                       onClick={() => navigate('/payments')}
-                      className="rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-100 active:scale-95 transition-all cursor-pointer"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-1.5 text-xs font-bold text-[var(--text-2)] hover:bg-gray-100 active:scale-95 transition-all cursor-pointer"
                     >
                       View Ledger
                     </button>
@@ -429,12 +412,12 @@ export const MyPgPage: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-xs text-gray-900">Agreements & Aadhaar KYC</span>
+                  <span className="font-bold text-xs text-[var(--text)]">Agreements & Aadhaar KYC</span>
                   <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
                     Compliance
                   </span>
                 </div>
-                <p className="text-[11px] text-gray-600 mt-0.5">
+                <p className="text-[11px] text-[var(--text-2)] mt-0.5">
                   View DigiLocker KYC verification & digital tenancy agreement
                 </p>
               </div>
@@ -453,12 +436,12 @@ export const MyPgPage: React.FC = () => {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-xs text-gray-900">Items Given to Me</span>
+                  <span className="font-bold text-xs text-[var(--text)]">Items Given to Me</span>
                   <span className="rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-bold text-teal-800">
                     Annexure A
                   </span>
                 </div>
-                <p className="text-[11px] text-gray-600 mt-0.5">
+                <p className="text-[11px] text-[var(--text-2)] mt-0.5">
                   View bed & room furniture, electronics, keys & move-in condition
                 </p>
               </div>
@@ -468,119 +451,119 @@ export const MyPgPage: React.FC = () => {
 
           {/* Quick Actions 4x2 Grid */}
           <div className="space-y-2.5">
-            <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider px-1">
+            <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider px-1">
               PG Features & Services
             </h3>
 
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
               <button
                 onClick={() => navigate('/wifi')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[#008080] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
                   <Wifi className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">WiFi</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">WiFi</span>
               </button>
 
               <button
                 onClick={() => navigate('/food')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
                   <Utensils className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Meals</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Meals</span>
               </button>
 
               <button
                 onClick={() => navigate('/payments')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[#008080] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
                   <CreditCard className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Rent</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Rent</span>
               </button>
 
               <button
                 onClick={() => navigate('/complaints')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-red-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-red-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 text-red-500 mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-500 mb-1.5">
                   <MessageSquareWarning className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Complaints</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Complaints</span>
               </button>
 
               <button
                 onClick={() => navigate('/guests')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-blue-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-blue-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 mb-1.5">
                   <Users className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Guests</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Guests</span>
               </button>
 
               <button
                 onClick={() => navigate('/night-out')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-1.5">
                   <Moon className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Night Out</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Night Out</span>
               </button>
 
               <button
                 onClick={() => navigate('/announcements')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
                   <BellRing className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center leading-tight">Notice Board</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center leading-tight">Notice Board</span>
               </button>
 
               <button
                 onClick={() => navigate('/notice')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#005F5F] mb-1.5">
                   <Calendar className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Notice</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Notice</span>
               </button>
 
               <button
                 onClick={() => setShowStaffModal(true)}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 text-[#008080] mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
                   <UserCheck className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Staff</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Staff</span>
               </button>
 
               <button
                 onClick={() => setShowSecurityModal(true)}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-emerald-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-emerald-200 active:scale-95 transition-all"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 mb-1.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 mb-1.5">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Facilities</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Facilities</span>
               </button>
 
               <button
                 onClick={() => navigate('/documents')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
+                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
               >
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-1.5">
                   <FileText className="h-5 w-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-900 text-center">Docs</span>
+                <span className="text-[11px] font-bold text-[var(--text)] text-center">Docs</span>
               </button>
             </div>
           </div>
@@ -591,16 +574,16 @@ export const MyPgPage: React.FC = () => {
         /* ------------------------------------------------------------------ */
         <div className="space-y-4 animate-fade-in">
           {/* Main Hero Card: No Active PG Stay */}
-          <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm text-center space-y-4">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm text-center space-y-4">
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E6F7F7] text-[#008080]">
               <Bed className="h-9 w-9 stroke-[1.8]" />
             </div>
 
             <div>
-              <h2 className="text-xl font-black tracking-tight text-gray-900">
+              <h2 className="text-xl font-black tracking-tight text-[var(--text)]">
                 No Active PG Stay
               </h2>
-              <p className="mt-2 text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
+              <p className="mt-2 text-xs text-[var(--muted)] leading-relaxed max-w-xs mx-auto">
                 Ask your PG owner to add you as a tenant in their PG Ease Manager app using your registered mobile number.
               </p>
             </div>
@@ -615,7 +598,7 @@ export const MyPgPage: React.FC = () => {
                   <span>Sign In to View Your PG</span>
                 </button>
               ) : (
-                <div className="rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs font-semibold text-teal-900 leading-relaxed">
+                <div className="rounded-2xl border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-4 py-3 text-xs font-semibold text-teal-900 leading-relaxed">
                   Ask your PG owner to add you as a tenant in their PG Ease Manager app.
                 </div>
               )}
@@ -623,7 +606,7 @@ export const MyPgPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/search')}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-[#008080] bg-white py-3 text-xs font-bold text-[#008080] hover:bg-teal-50 active:scale-[0.98] transition-all tap-target"
+                className="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-[#008080] bg-[var(--surface)] py-3 text-xs font-bold text-[#008080] hover:bg-teal-50 active:scale-[0.98] transition-all tap-target"
               >
                 <Globe className="h-4 w-4" />
                 <span>Explore Available PGs</span>
@@ -632,12 +615,12 @@ export const MyPgPage: React.FC = () => {
           </div>
 
           {/* "What you get in My PG" Section */}
-          <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-sm space-y-4">
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6F3F3] text-[#005F5F]">
                 <Star className="h-4 w-4 fill-amber-400 stroke-amber-500" />
               </span>
-              <h3 className="text-sm font-bold text-gray-900">What you get in My PG</h3>
+              <h3 className="text-sm font-bold text-[var(--text)]">What you get in My PG</h3>
             </div>
 
             <div className="space-y-3.5 pt-1">
@@ -646,8 +629,8 @@ export const MyPgPage: React.FC = () => {
                   <Wifi className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-900">Instant PG WiFi Credentials</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                  <h4 className="text-xs font-bold text-[var(--text)]">Instant PG WiFi Credentials</h4>
+                  <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-relaxed">
                     One-tap access to your property WiFi password & network
                   </p>
                 </div>
@@ -658,8 +641,8 @@ export const MyPgPage: React.FC = () => {
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-900">Digital Rent Dues & Receipts</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                  <h4 className="text-xs font-bold text-[var(--text)]">Digital Rent Dues & Receipts</h4>
+                  <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-relaxed">
                     Track monthly rent, pay securely & download rent receipts
                   </p>
                 </div>
@@ -670,8 +653,8 @@ export const MyPgPage: React.FC = () => {
                   <Utensils className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-900">Daily Food Menu & Timing</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                  <h4 className="text-xs font-bold text-[var(--text)]">Daily Food Menu & Timing</h4>
+                  <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-relaxed">
                     Breakfast, lunch & dinner timings with live daily meals
                   </p>
                 </div>
@@ -682,8 +665,8 @@ export const MyPgPage: React.FC = () => {
                   <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-gray-900">Direct Staff & Owner Contacts</h4>
-                  <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                  <h4 className="text-xs font-bold text-[var(--text)]">Direct Staff & Owner Contacts</h4>
+                  <p className="text-[11px] text-[var(--muted)] mt-0.5 leading-relaxed">
                     Instant access to property caretaker, manager & emergency helpline
                   </p>
                 </div>

@@ -181,12 +181,12 @@ export const PaymentsPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="pt-12 pb-16 text-center space-y-4 animate-fade-in">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] shadow-sm">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] shadow-sm">
           <CreditCard className="h-7 w-7" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-gray-900">Sign In to View Payments</h2>
-          <p className="text-xs text-gray-500 mt-1 max-w-xs mx-auto">
+          <h2 className="text-base font-bold text-[var(--text)]">Sign In to View Payments</h2>
+          <p className="text-xs text-[var(--muted)] mt-1 max-w-xs mx-auto">
             Please log in with your phone to view rent dues, pay online, and download receipts.
           </p>
         </div>
@@ -203,12 +203,12 @@ export const PaymentsPage: React.FC = () => {
   if (!isLinkedTenant) {
     return (
       <div className="pt-12 pb-16 text-center space-y-4 animate-fade-in">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] shadow-sm">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] shadow-sm">
           <CreditCard className="h-7 w-7" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-gray-900">No Active PG Stay Linked</h2>
-          <p className="text-xs text-gray-500 mt-1 max-w-xs mx-auto leading-relaxed">
+          <h2 className="text-base font-bold text-[var(--text)]">No Active PG Stay Linked</h2>
+          <p className="text-xs text-[var(--muted)] mt-1 max-w-xs mx-auto leading-relaxed">
             Your monthly rent dues and receipts will appear here once your PG manager adds your phone number.
           </p>
         </div>
@@ -216,7 +216,7 @@ export const PaymentsPage: React.FC = () => {
           <button
             onClick={() => checkTenancy()}
             disabled={isCheckingTenancy}
-            className="flex-1 rounded-xl border border-teal-200 bg-white py-2.5 text-xs font-bold text-[#008080] shadow-sm hover:bg-teal-50"
+            className="flex-1 rounded-xl border border-teal-200 bg-[var(--surface)] py-2.5 text-xs font-bold text-[#008080] shadow-sm hover:bg-teal-50"
           >
             {isCheckingTenancy ? 'Syncing...' : 'Sync Status'}
           </button>
@@ -244,7 +244,7 @@ export const PaymentsPage: React.FC = () => {
   return (
     <div className="space-y-5 pt-1 pb-8 animate-fade-in">
       {alreadyPaidNotice && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 flex items-center justify-between gap-3">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="h-9 w-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
               <Check className="h-5 w-5" />
@@ -311,7 +311,7 @@ export const PaymentsPage: React.FC = () => {
           <button
             type="button"
             onClick={() => openPaymentForItem('all')}
-            className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-xs font-black text-[#008080] shadow-lg hover:bg-teal-50 active:scale-95 transition-all shrink-0 cursor-pointer"
+            className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--surface)] px-6 py-3.5 text-xs font-black text-[#008080] shadow-lg hover:bg-teal-50 active:scale-95 transition-all shrink-0 cursor-pointer"
           >
             <CreditCard className="h-4 w-4 text-[#008080]" />
             <span>{balanceDue > 0 ? `Pay All (₹${balanceDue.toLocaleString('en-IN')})` : 'Advance Payment'}</span>
@@ -319,7 +319,7 @@ export const PaymentsPage: React.FC = () => {
         </div>
       </div>
 
-      <p className="px-1 text-[11px] text-gray-500">
+      <p className="px-1 text-[11px] text-[var(--muted)]">
         Rent is paid to your PG Owner. PG Ease does not hold your money.{' '}
         <a
           href="https://pgease.com/refund-policy/tenants"
@@ -336,29 +336,29 @@ export const PaymentsPage: React.FC = () => {
       {/* ==================================================================== */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+          <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider flex items-center gap-1.5">
             <Receipt className="h-4 w-4 text-[#008080]" />
             <span>Itemised Dues</span>
           </h3>
-          <span className="text-[11px] text-gray-500 font-medium">Due by {nextDueText}</span>
+          <span className="text-[11px] text-[var(--muted)] font-medium">Due by {nextDueText}</span>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-100">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100">
           {/* 1. Monthly Room Rent */}
           <div className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center gap-3 min-w-0 pr-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#008080]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/50 text-[#008080]">
                 <Home className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">Room Rent</p>
-                <p className="text-[11px] text-gray-500 truncate">Monthly accommodation charges</p>
+                <p className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">Room Rent</p>
+                <p className="text-[11px] text-[var(--muted)] truncate">Monthly accommodation charges</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <div className="text-right">
-                <span className="block text-sm sm:text-base font-black text-gray-900 tabular-nums">
+                <span className="block text-sm sm:text-base font-black text-[var(--text)] tabular-nums">
                   ₹{monthlyRent.toLocaleString('en-IN')}
                 </span>
                 <span
@@ -389,18 +389,18 @@ export const PaymentsPage: React.FC = () => {
           {/* 2. Security Deposit */}
           <div className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors">
             <div className="flex items-center gap-3 min-w-0 pr-2">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">Security Deposit</p>
-                <p className="text-[11px] text-gray-500 truncate">Refundable caution deposit</p>
+                <p className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">Security Deposit</p>
+                <p className="text-[11px] text-[var(--muted)] truncate">Refundable caution deposit</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <div className="text-right">
-                <span className="block text-sm sm:text-base font-black text-gray-900 tabular-nums">
+                <span className="block text-sm sm:text-base font-black text-[var(--text)] tabular-nums">
                   ₹{securityDepositAmount.toLocaleString('en-IN')}
                 </span>
                 <span
@@ -428,14 +428,14 @@ export const PaymentsPage: React.FC = () => {
           {otherDuesList.map((due) => (
             <div key={due.id} className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors">
               <div className="flex items-center gap-3 min-w-0 pr-2">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700">
                   <Zap className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-bold text-gray-900 truncate">
+                  <p className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
                     {due.title || due.dueType || 'Utilities & Maintenance'}
                   </p>
-                  <p className="text-[11px] text-gray-500 truncate">
+                  <p className="text-[11px] text-[var(--muted)] truncate">
                     {due.dueDate ? `Due ${formatDateToDDMMYYYY(due.dueDate)}` : 'Utility charge'}
                   </p>
                 </div>
@@ -443,7 +443,7 @@ export const PaymentsPage: React.FC = () => {
 
               <div className="flex items-center gap-3 shrink-0">
                 <div className="text-right">
-                  <span className="block text-sm sm:text-base font-black text-gray-900 tabular-nums">
+                  <span className="block text-sm sm:text-base font-black text-[var(--text)] tabular-nums">
                     ₹{Number(due.amount || 0).toLocaleString('en-IN')}
                   </span>
                   <span
@@ -469,17 +469,17 @@ export const PaymentsPage: React.FC = () => {
           ))}
 
           {otherDuesList.length === 0 && (
-            <div className="flex items-center justify-between p-4 text-xs text-gray-500">
+            <div className="flex items-center justify-between p-4 text-xs text-[var(--muted)]">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-slate-500">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--muted)]">
                   <Zap className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-bold text-gray-800">Electricity & Maintenance</p>
-                  <p className="text-[11px] text-gray-400">Included in rent or no pending meter charges</p>
+                  <p className="font-bold text-[var(--text)]">Electricity & Maintenance</p>
+                  <p className="text-[11px] text-[var(--muted)]">Included in rent or no pending meter charges</p>
                 </div>
               </div>
-              <span className="rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5">
+              <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 text-[10px] font-bold px-2 py-0.5">
                 Cleared
               </span>
             </div>
@@ -492,7 +492,7 @@ export const PaymentsPage: React.FC = () => {
       {/* ==================================================================== */}
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+          <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider flex items-center gap-1.5">
             <Tag className="h-4 w-4 text-[#008080]" />
             <span>Bills by Category</span>
           </h3>
@@ -513,7 +513,7 @@ export const PaymentsPage: React.FC = () => {
               className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 selectedCategoryTab === tab.id
                   ? 'bg-[#008080] text-white shadow-xs'
-                  : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
+                  : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-2)] hover:bg-gray-50'
               }`}
             >
               {tab.label}
@@ -522,15 +522,15 @@ export const PaymentsPage: React.FC = () => {
         </div>
 
         {/* Tab Content Cards */}
-        <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-3">
           {(selectedCategoryTab === 'all' || selectedCategoryTab === 'rent') && (
             <div className="flex items-center justify-between py-2 border-b border-gray-50">
               <div>
-                <p className="text-xs font-bold text-gray-900">Monthly Room Rent</p>
-                <p className="text-[11px] text-gray-400">Due monthly on {nextDueText}</p>
+                <p className="text-xs font-bold text-[var(--text)]">Monthly Room Rent</p>
+                <p className="text-[11px] text-[var(--muted)]">Due monthly on {nextDueText}</p>
               </div>
               <div className="text-right">
-                <span className="font-black text-gray-900 text-sm tabular-nums">
+                <span className="font-black text-[var(--text)] text-sm tabular-nums">
                   ₹{monthlyRent.toLocaleString('en-IN')}
                 </span>
                 <p className="text-[10px] font-bold text-emerald-600">{isRentPaid ? 'Settled' : 'Unpaid'}</p>
@@ -541,11 +541,11 @@ export const PaymentsPage: React.FC = () => {
           {(selectedCategoryTab === 'all' || selectedCategoryTab === 'deposit') && (
             <div className="flex items-center justify-between py-2 border-b border-gray-50">
               <div>
-                <p className="text-xs font-bold text-gray-900">Refundable Security Deposit</p>
-                <p className="text-[11px] text-gray-400">One-time security deposit held</p>
+                <p className="text-xs font-bold text-[var(--text)]">Refundable Security Deposit</p>
+                <p className="text-[11px] text-[var(--muted)]">One-time security deposit held</p>
               </div>
               <div className="text-right">
-                <span className="font-black text-gray-900 text-sm tabular-nums">
+                <span className="font-black text-[var(--text)] text-sm tabular-nums">
                   ₹{securityDepositAmount.toLocaleString('en-IN')}
                 </span>
                 <p className="text-[10px] font-bold text-emerald-600">{isSecurityPaid ? 'Held in Vault' : 'Pending'}</p>
@@ -558,11 +558,11 @@ export const PaymentsPage: React.FC = () => {
               otherDuesList.map((d) => (
                 <div key={d.id} className="flex items-center justify-between py-2 border-b border-gray-50 last:border-b-0">
                   <div>
-                    <p className="text-xs font-bold text-gray-900">{d.title || d.dueType}</p>
-                    <p className="text-[11px] text-gray-400">Meter / Utility split</p>
+                    <p className="text-xs font-bold text-[var(--text)]">{d.title || d.dueType}</p>
+                    <p className="text-[11px] text-[var(--muted)]">Meter / Utility split</p>
                   </div>
                   <div className="text-right">
-                    <span className="font-black text-gray-900 text-sm tabular-nums">
+                    <span className="font-black text-[var(--text)] text-sm tabular-nums">
                       ₹{Number(d.amount).toLocaleString('en-IN')}
                     </span>
                     <p className="text-[10px] font-bold text-amber-600">{d.isPaid ? 'Paid' : 'Due'}</p>
@@ -570,7 +570,7 @@ export const PaymentsPage: React.FC = () => {
                 </div>
               ))
             ) : (
-              <p className="text-xs text-gray-400 py-1">No additional utility or electricity dues billed.</p>
+              <p className="text-xs text-[var(--muted)] py-1">No additional utility or electricity dues billed.</p>
             )
           )}
         </div>
@@ -581,7 +581,7 @@ export const PaymentsPage: React.FC = () => {
       {/* ==================================================================== */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold text-gray-900 uppercase tracking-wider flex items-center gap-1.5">
+          <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider flex items-center gap-1.5">
             <FileText className="h-4 w-4 text-[#008080]" />
             <span>Payment History</span>
           </h3>
@@ -594,7 +594,7 @@ export const PaymentsPage: React.FC = () => {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-100">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100">
           {transactions.length > 0 ? (
             transactions.slice(0, 5).map((tx) => {
               const amount = Number(tx.amount || tx.rentAmount || 0);
@@ -607,14 +607,14 @@ export const PaymentsPage: React.FC = () => {
               return (
                 <div key={tx.id} className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors">
                   <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700">
                       <Check className="h-4 w-4 stroke-[3]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-gray-900 truncate">
+                      <p className="text-xs font-bold text-[var(--text)] truncate">
                         {tx.title || 'Rent Settlement'}
                       </p>
-                      <p className="text-[11px] text-gray-500 truncate">
+                      <p className="text-[11px] text-[var(--muted)] truncate">
                         {formattedDate} · <span className="uppercase font-semibold">{mode}</span>
                       </p>
                     </div>
@@ -629,7 +629,7 @@ export const PaymentsPage: React.FC = () => {
                       type="button"
                       onClick={() => handleDownloadReceipt(tx)}
                       disabled={downloadingReceiptId === tx.id}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-[#008080] hover:bg-teal-50 transition-colors"
+                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[#008080] hover:bg-teal-50 transition-colors"
                       title="Download receipt PDF"
                     >
                       <Download className="h-4 w-4" />
@@ -639,7 +639,7 @@ export const PaymentsPage: React.FC = () => {
               );
             })
           ) : (
-            <div className="p-8 text-center text-xs text-gray-400">
+            <div className="p-8 text-center text-xs text-[var(--muted)]">
               No previous transactions recorded yet.
             </div>
           )}

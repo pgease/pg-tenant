@@ -84,7 +84,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
       title="Search Filters"
       subtitle="Refine your PG search"
       icon={
-        <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
+        <div className="h-8 w-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary font-bold">
           <SlidersHorizontal className="h-4 w-4" />
         </div>
       }
@@ -93,7 +93,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-4 py-3 text-xs font-bold text-brandText hover:bg-gray-50 active:scale-95 tap-target"
+            className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs font-bold text-[var(--text)] hover:bg-gray-50 active:scale-95 tap-target"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -112,7 +112,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
       <div className="space-y-5">
           {/* 1. Gender Allowed */}
           <div>
-            <label className="block text-xs font-bold text-brandText uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[var(--text)] uppercase tracking-wider mb-2">
               PG Type (Gender)
             </label>
             <div className="grid grid-cols-4 gap-2">
@@ -126,7 +126,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                     className={`rounded-xl py-2 px-1 text-xs font-bold transition-all tap-target ${
                       active
                         ? 'bg-primary text-white shadow-sm'
-                        : 'border border-gray-200 bg-gray-50/50 text-brandText-muted hover:text-brandText'
+                        : 'border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:text-brandText'
                     }`}
                   >
                     {g.label}
@@ -139,7 +139,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
           {/* 2. Monthly Rent Range */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-brandText uppercase tracking-wider">
+              <label className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
                 Monthly Rent Range
               </label>
               <span className="text-xs font-black text-primary">
@@ -157,7 +157,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 className="w-full accent-primary h-2 bg-gray-200 rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-brandText-muted font-medium">
+              <div className="flex justify-between text-[10px] text-[var(--muted)] font-medium">
                 <span>₹3,000</span>
                 <span>₹15,000</span>
                 <span>₹30,000+</span>
@@ -167,7 +167,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
 
           {/* 3. Sharing Room Type */}
           <div>
-            <label className="block text-xs font-bold text-brandText uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[var(--text)] uppercase tracking-wider mb-2">
               Room Sharing
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -181,7 +181,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                     className={`rounded-xl py-2.5 px-3 text-xs font-bold transition-all tap-target ${
                       active
                         ? 'border-2 border-primary bg-primary-50 text-primary shadow-sm'
-                        : 'border border-gray-200 bg-white text-brandText-muted hover:text-brandText'
+                        : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-brandText'
                     }`}
                   >
                     {st.label}
@@ -193,7 +193,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
 
           {/* 4. Amenities */}
           <div>
-            <label className="block text-xs font-bold text-brandText uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-[var(--text)] uppercase tracking-wider mb-2">
               Included Amenities & Food
             </label>
             <div className="flex flex-wrap gap-2">
@@ -207,7 +207,7 @@ export const FilterDrawer: React.FC<FilterDrawerProps> = ({
                     className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all tap-target ${
                       isSelected
                         ? 'bg-primary text-white shadow-sm'
-                        : 'border border-gray-200 bg-gray-50/50 text-brandText-muted hover:border-gray-300'
+                        : 'border border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-gray-300'
                     }`}
                   >
                     {isSelected && <Check className="h-3 w-3 stroke-[3]" />}

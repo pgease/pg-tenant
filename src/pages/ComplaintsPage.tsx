@@ -165,7 +165,7 @@ export const ComplaintsPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
@@ -174,7 +174,7 @@ export const ComplaintsPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={loadComplaints}
-            className="flex items-center gap-1 rounded-xl border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-600 hover:bg-gray-50 active:scale-95 transition-all"
+            className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
             title="Refresh Complaints"
           >
             <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} />
@@ -192,7 +192,7 @@ export const ComplaintsPage: React.FC = () => {
       </div>
 
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
           <span>{successMsg}</span>
         </div>
@@ -200,18 +200,18 @@ export const ComplaintsPage: React.FC = () => {
 
       {/* Raise Complaint Form */}
       {showRaiseForm ? (
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3.5">
-          <div className="flex items-center gap-2 border-b border-gray-100 pb-2.5">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-3.5">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2.5">
             <MessageSquareWarning className="h-5 w-5 text-primary" />
-            <h3 className="text-sm font-bold text-brandText">Raise a Maintenance Issue</h3>
+            <h3 className="text-sm font-bold text-[var(--text)]">Raise a Maintenance Issue</h3>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Issue Category</label>
+            <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Issue Category</label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3 py-2 text-xs font-medium text-brandText focus:border-primary focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
             >
               {CATEGORIES.filter((c) => c !== 'All').map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -221,8 +221,8 @@ export const ComplaintsPage: React.FC = () => {
 
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="text-xs font-bold text-gray-700">Subject</label>
-              <span className={`text-[10px] tabular-nums font-mono ${subject.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+              <label className="text-xs font-bold text-[var(--text-2)]">Subject</label>
+              <span className={`text-[10px] tabular-nums font-mono ${subject.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                 {subject.length}/100
               </span>
             </div>
@@ -232,18 +232,18 @@ export const ComplaintsPage: React.FC = () => {
               placeholder="e.g. Bathroom tap leaking, WiFi router blinking red"
               value={subject}
               onChange={(e) => setSubject(e.target.value.slice(0, 100))}
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-brandText placeholder:text-gray-400 focus:border-primary focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text)] placeholder:text-gray-400 focus:border-primary focus:outline-none"
               required
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Priority</label>
+              <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Priority</label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3 py-2 text-xs font-medium text-brandText focus:border-primary focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -252,9 +252,9 @@ export const ComplaintsPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Upload Photo (Optional)</label>
-              <label className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 bg-gray-50/50 px-3 py-2 text-xs font-medium text-gray-600 cursor-pointer hover:bg-gray-100">
-                <Upload className="h-3.5 w-3.5 text-gray-400" />
+              <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Upload Photo (Optional)</label>
+              <label className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text-2)] cursor-pointer hover:bg-gray-100">
+                <Upload className="h-3.5 w-3.5 text-[var(--muted)]" />
                 <span className="truncate">{selectedFile ? selectedFile.name : 'Choose Image'}</span>
                 <input
                   type="file"
@@ -268,8 +268,8 @@ export const ComplaintsPage: React.FC = () => {
 
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="text-xs font-bold text-gray-700">Description</label>
-              <span className={`text-[10px] tabular-nums font-mono ${description.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+              <label className="text-xs font-bold text-[var(--text-2)]">Description</label>
+              <span className={`text-[10px] tabular-nums font-mono ${description.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                 {description.length}/254
               </span>
             </div>
@@ -280,7 +280,7 @@ export const ComplaintsPage: React.FC = () => {
               value={description}
               onFocus={(e) => setTimeout(() => e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 200)}
               onChange={(e) => setDescription(e.target.value.slice(0, 254))}
-              className="w-full rounded-xl border border-gray-200 p-3 text-xs font-medium text-brandText placeholder:text-gray-400 focus:border-primary focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border)] p-3 text-xs font-medium text-[var(--text)] placeholder:text-gray-400 focus:border-primary focus:outline-none"
               required
             />
           </div>
@@ -289,7 +289,7 @@ export const ComplaintsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowRaiseForm(false)}
-              className="flex-1 rounded-xl border border-gray-200 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-50"
+              className="flex-1 rounded-xl border border-[var(--border)] py-2.5 text-xs font-bold text-[var(--text-2)] hover:bg-gray-50"
             >
               Cancel
             </button>
@@ -316,17 +316,17 @@ export const ComplaintsPage: React.FC = () => {
           {loading ? (
             <div className="space-y-2">
               <ListSkeleton rows={3} />
-              <p className="text-center text-xs font-medium text-gray-500">Loading complaints...</p>
+              <p className="text-center text-xs font-medium text-[var(--muted)]">Loading complaints...</p>
             </div>
           ) : loadError ? (
             <InlineError message="Could not load complaints." onRetry={loadComplaints} />
           ) : filtered.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-3">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-primary">
+            <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-3">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-primary">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h3 className="text-sm font-bold text-brandText">No Complaints Filed</h3>
-              <p className="text-xs text-gray-400 max-w-xs mx-auto">
+              <h3 className="text-sm font-bold text-[var(--text)]">No Complaints Filed</h3>
+              <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
                 {isLinkedTenant
                   ? 'Your room has no active complaints. If anything requires fixing, tap New Complaint above.'
                   : 'Sign in to an active PG stay to file and track maintenance complaints.'}
@@ -391,22 +391,45 @@ export const ComplaintsPage: React.FC = () => {
 
                   <p className="text-xs text-gray-600 dark:text-[#CBD5E1] leading-relaxed">{item.description}</p>
 
-                  {/* Status Timeline (Raised -> In Progress -> Resolved) */}
-                  <div className="flex items-center gap-2 text-[10px] text-gray-500 dark:text-[#94A3B8] pt-1">
-                    <span className="font-semibold text-teal-700 dark:text-teal-300">Raised</span>
-                    <span>→</span>
-                    <span className={item.status === 'in_progress' || item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-sky-700 dark:text-sky-300' : 'opacity-50'}>
-                      In Progress
-                    </span>
-                    <span>→</span>
-                    <span className={item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-emerald-700 dark:text-emerald-300' : 'opacity-50'}>
-                      Resolved
-                    </span>
-                  </div>
+                  {/* Status Timeline (Raised -> In Progress -> Resolved) with timestamps */}
+                  {(() => {
+                    const hist: any[] = Array.isArray((item as any).statusHistory) ? (item as any).statusHistory : [];
+                    const findTs = (targets: string[]) => {
+                      const entry = hist.find((h) => targets.includes(String(h.toStatus || h.status || '').toLowerCase()));
+                      return entry?.createdAt
+                        ? new Date(entry.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+                        : null;
+                    };
+                    const raisedTs = item.createdAt
+                      ? new Date(item.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+                      : null;
+                    const progTs = findTs(['in_progress']);
+                    const resTs = findTs(['resolved', 'closed']);
+                    return (
+                      <div className="grid grid-cols-3 gap-1 pt-1 text-[10px] text-gray-500 dark:text-[#94A3B8]">
+                        <div>
+                          <span className="font-semibold text-teal-700 dark:text-teal-300 block">Raised</span>
+                          {raisedTs && <span className="text-[9px] opacity-80">{raisedTs}</span>}
+                        </div>
+                        <div className="text-center">
+                          <span className={item.status === 'in_progress' || item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-sky-700 dark:text-sky-300 block' : 'opacity-50 block'}>
+                            In Progress
+                          </span>
+                          {progTs && <span className="text-[9px] opacity-80">{progTs}</span>}
+                        </div>
+                        <div className="text-right">
+                          <span className={item.status === 'resolved' || item.status === 'closed' ? 'font-semibold text-emerald-700 dark:text-emerald-300 block' : 'opacity-50 block'}>
+                            Resolved
+                          </span>
+                          {resTs && <span className="text-[9px] opacity-80">{resTs}</span>}
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Owner Remarks */}
                   {(item as any).remarks && (
-                    <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/40 px-3 py-2 text-xs text-teal-950 dark:text-teal-200">
+                    <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/50/70 dark:bg-teal-950/40 px-3 py-2 text-xs text-teal-950 dark:text-teal-200">
                       <span className="font-bold">Owner: </span>
                       <span>{(item as any).remarks}</span>
                     </div>
@@ -424,7 +447,7 @@ export const ComplaintsPage: React.FC = () => {
                     </a>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-gray-50 pt-2 text-[10px] text-gray-400">
+                  <div className="flex items-center justify-between border-t border-gray-50 pt-2 text-[10px] text-[var(--muted)]">
                     <span className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />
                       {new Date(item.createdAt).toLocaleDateString('en-IN', {
@@ -488,7 +511,7 @@ export const ComplaintsPage: React.FC = () => {
             </p>
 
             {(selectedComplaint as any).remarks && (
-              <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50/70 dark:bg-teal-950/40 px-3 py-2.5 text-xs text-teal-950 dark:text-teal-200">
+              <div className="rounded-xl border border-teal-200/70 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/50/70 dark:bg-teal-950/40 px-3 py-2.5 text-xs text-teal-950 dark:text-teal-200">
                 <span className="font-bold">Owner Remark: </span>
                 <span>{(selectedComplaint as any).remarks}</span>
               </div>
@@ -500,25 +523,35 @@ export const ComplaintsPage: React.FC = () => {
               </h4>
               {Array.isArray((selectedComplaint as any).statusHistory) &&
               (selectedComplaint as any).statusHistory.length > 0 ? (
-                <div className="space-y-2">
-                  {(selectedComplaint as any).statusHistory.map((h: any, idx: number) => (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-gray-100 dark:border-[#273244] bg-gray-50 dark:bg-[#1E293B] px-3 py-2 text-xs space-y-0.5"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold capitalize text-gray-900 dark:text-[#F1F5F9]">
-                          {String(h.status || '').replace('_', ' ')}
-                        </span>
-                        <span className="text-[10px] text-gray-400 dark:text-[#94A3B8]">
-                          {h.createdAt ? new Date(h.createdAt).toLocaleString('en-IN') : ''}
-                        </span>
+                <div className="relative pl-4 space-y-3 border-l-2 border-[#008080]/30 dark:border-teal-700/50 ml-1.5">
+                  {(selectedComplaint as any).statusHistory.map((h: any, idx: number) => {
+                    const st = String(h.toStatus || h.status || 'open').replace(/_/g, ' ');
+                    return (
+                      <div key={idx} className="relative text-xs">
+                        <span className="absolute -left-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-[#008080] ring-2 ring-white dark:ring-[#111827]" />
+                        <div className="rounded-xl border border-gray-100 dark:border-[#273244] bg-gray-50 dark:bg-[#1E293B] px-3 py-2 space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold capitalize text-gray-900 dark:text-[#F1F5F9]">
+                              {st}
+                            </span>
+                            <span className="text-[10px] text-gray-400 dark:text-[#94A3B8]">
+                              {h.createdAt ? new Date(h.createdAt).toLocaleString('en-IN') : ''}
+                            </span>
+                          </div>
+                          {h.changedBy && (
+                            <p className="text-[10px] text-gray-500 dark:text-[#94A3B8]">
+                              Updated by {h.changedBy}
+                            </p>
+                          )}
+                          {h.remark && (
+                            <p className="text-[11px] text-gray-700 dark:text-[#CBD5E1] bg-white dark:bg-[#111827] rounded-lg px-2.5 py-1.5 border border-gray-100 dark:border-[#273244]">
+                              {h.remark}
+                            </p>
+                          )}
+                        </div>
                       </div>
-                      {h.remark && (
-                        <p className="text-[11px] text-gray-600 dark:text-[#CBD5E1]">{h.remark}</p>
-                      )}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="rounded-xl border border-gray-100 dark:border-[#273244] bg-gray-50 dark:bg-[#1E293B] px-3 py-2.5 text-xs text-gray-500 dark:text-[#94A3B8]">

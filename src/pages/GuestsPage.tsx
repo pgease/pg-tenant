@@ -195,7 +195,7 @@ export const GuestsPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
@@ -205,7 +205,7 @@ export const GuestsPage: React.FC = () => {
           <button
             onClick={loadData}
             disabled={loading}
-            className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
             title="Refresh"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-primary' : ''}`} />
@@ -224,7 +224,7 @@ export const GuestsPage: React.FC = () => {
 
       {/* Success Notification */}
       {successMsg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-semibold text-emerald-800 flex items-center gap-2.5 animate-slide-up shadow-xs">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-xs font-semibold text-emerald-800 flex items-center gap-2.5 animate-slide-up shadow-xs">
           <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -233,10 +233,10 @@ export const GuestsPage: React.FC = () => {
       {/* Tenancy & Information Banner */}
       <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">
         <div className="min-w-0 flex-1 pr-2">
-          <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
+          <span className="text-[11px] font-semibold text-[var(--muted)] uppercase tracking-wider">
             Visitor Management
           </span>
-          <h2 className="text-base sm:text-lg font-bold text-brandText mt-0.5 break-words">
+          <h2 className="text-base sm:text-lg font-bold text-[var(--text)] mt-0.5 break-words">
             Guest Passes & Visitor Log
           </h2>
           <p className="text-xs text-teal-800 font-medium mt-0.5 break-words">
@@ -253,21 +253,21 @@ export const GuestsPage: React.FC = () => {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-teal-100 bg-white p-4 sm:p-5 shadow-sm space-y-4 animate-fade-in"
+          className="rounded-3xl border border-teal-100 bg-[var(--surface)] p-4 sm:p-5 shadow-sm space-y-4 animate-fade-in"
         >
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
             <div>
-              <h3 className="text-sm font-bold text-brandText flex items-center gap-2">
+              <h3 className="text-sm font-bold text-[var(--text)] flex items-center gap-2">
                 <Users className="h-4 w-4 text-primary" /> Request Visitor Pass
               </h3>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-[var(--muted)] mt-0.5">
                 Notifies your PG manager on WhatsApp immediately for instant gate entry.
               </p>
             </div>
           </div>
 
           {formError && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800 flex items-start gap-2">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 dark:bg-rose-950/40 p-3 text-xs text-rose-800 flex items-start gap-2">
               <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
               <span>{formError}</span>
             </div>
@@ -276,8 +276,8 @@ export const GuestsPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="space-y-1">
               <div className="flex justify-between items-center">
-                <label className="text-xs font-semibold text-gray-700">Guest Name *</label>
-                <span className={`text-[10px] tabular-nums font-mono ${guestName.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                <label className="text-xs font-semibold text-[var(--text-2)]">Guest Name *</label>
+                <span className={`text-[10px] tabular-nums font-mono ${guestName.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                   {guestName.length}/100
                 </span>
               </div>
@@ -288,28 +288,28 @@ export const GuestsPage: React.FC = () => {
                 onChange={(e) => setGuestName(e.target.value.slice(0, 100))}
                 placeholder="e.g. Rahul Sharma"
                 required
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Mobile Number (10 digits)</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Mobile Number (10 digits)</label>
               <input
                 type="tel"
                 value={guestPhone}
                 onChange={(e) => setGuestPhone(e.target.value)}
                 placeholder="e.g. 9876543210"
                 maxLength={10}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Relationship</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Relationship</label>
               <select
                 value={relationship}
                 onChange={(e) => setRelationship(e.target.value)}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               >
                 <option value="Friend">Friend</option>
                 <option value="Parent">Parent</option>
@@ -321,11 +321,11 @@ export const GuestsPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Gender</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Gender</label>
               <select
                 value={guestGender}
                 onChange={(e) => setGuestGender(e.target.value as any)}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               >
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -334,21 +334,21 @@ export const GuestsPage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Total Visitors</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Total Visitors</label>
               <input
                 type="number"
                 min={1}
                 max={10}
                 value={numberOfGuests}
                 onChange={(e) => setNumberOfGuests(Number(e.target.value) || 1)}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
               <div className="flex justify-between items-center">
-                <label className="text-xs font-semibold text-gray-700">Purpose of Visit</label>
-                <span className={`text-[10px] tabular-nums font-mono ${purpose.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                <label className="text-xs font-semibold text-[var(--text-2)]">Purpose of Visit</label>
+                <span className={`text-[10px] tabular-nums font-mono ${purpose.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                   {purpose.length}/254
                 </span>
               </div>
@@ -358,51 +358,51 @@ export const GuestsPage: React.FC = () => {
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value.slice(0, 254))}
                 placeholder="e.g. Study, Family visit, Weekend stay"
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Expected Arrival Date *</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Expected Arrival Date *</label>
               <NativeDatePicker
                 value={arrivalDate}
                 onChange={setArrivalDate}
                 min={todayKolkata}
                 placeholder="dd/mm/yyyy"
                 required
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus-within:border-primary focus-within:ring-1 focus-within:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Arrival Time *</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Arrival Time *</label>
               <input
                 type="time"
                 value={arrivalTime}
                 onChange={(e) => setArrivalTime(e.target.value)}
                 required
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Expected Departure Date</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Expected Departure Date</label>
               <NativeDatePicker
                 value={departureDate}
                 onChange={setDepartureDate}
                 min={arrivalDate || todayKolkata}
                 placeholder="dd/mm/yyyy"
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus-within:border-primary focus-within:ring-1 focus-within:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary shadow-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-gray-700">Departure Time</label>
+              <label className="text-xs font-semibold text-[var(--text-2)]">Departure Time</label>
               <input
                 type="time"
                 value={departureTime}
                 onChange={(e) => setDepartureTime(e.target.value)}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white px-3.5 text-xs text-brandText focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
               />
             </div>
           </div>
@@ -411,7 +411,7 @@ export const GuestsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 active:scale-95 transition-all"
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-xs font-semibold text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
             >
               Cancel
             </button>
@@ -444,7 +444,7 @@ export const GuestsPage: React.FC = () => {
           className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
             statusFilter === 'all'
               ? 'bg-primary text-white shadow-xs'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)] hover:bg-gray-200'
           }`}
         >
           All ({counts.all})
@@ -455,7 +455,7 @@ export const GuestsPage: React.FC = () => {
           className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
             statusFilter === 'pending'
               ? 'bg-amber-600 text-white shadow-xs'
-              : 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+              : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 hover:bg-amber-100'
           }`}
         >
           Under Review ({counts.pending})
@@ -466,7 +466,7 @@ export const GuestsPage: React.FC = () => {
           className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
             statusFilter === 'approved'
               ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 hover:bg-emerald-100'
           }`}
         >
           Approved ({counts.approved})
@@ -478,7 +478,7 @@ export const GuestsPage: React.FC = () => {
             className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
               statusFilter === 'rejected'
                 ? 'bg-rose-600 text-white shadow-xs'
-                : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+                : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 hover:bg-rose-100'
             }`}
           >
             Rejected ({counts.rejected})
@@ -493,14 +493,14 @@ export const GuestsPage: React.FC = () => {
         ) : loading ? (
           <ListSkeleton rows={3} />
         ) : filteredGuests.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-gray-200 bg-gray-50/50 p-10 text-center space-y-3">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-primary">
+          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-10 text-center space-y-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-primary">
               <Users className="h-6 w-6" />
             </div>
-            <h3 className="text-sm font-bold text-brandText">
+            <h3 className="text-sm font-bold text-[var(--text)]">
               {guestList.length === 0 ? 'No Guest Passes Yet' : 'No Guest Passes Match Filter'}
             </h3>
-            <p className="text-xs text-gray-400 max-w-xs mx-auto">
+            <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
               {guestList.length === 0
                 ? isLinkedTenant
                   ? 'Planning to have friends or family visit? Register a guest pass in advance for smooth gate entry.'
@@ -533,12 +533,12 @@ export const GuestsPage: React.FC = () => {
             const isRejected = st === 'rejected';
 
             const badgeConfig = isApproved
-              ? { label: 'Approved', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70' }
+              ? { label: 'Approved', badgeClass: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70' }
               : isPending
-              ? { label: 'Under Review', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70' }
+              ? { label: 'Under Review', badgeClass: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800/70' }
               : isRejected
-              ? { label: 'Rejected', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70' }
-              : { label: st, badgeClass: 'bg-gray-100 text-gray-700 border-gray-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700' };
+              ? { label: 'Rejected', badgeClass: 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800/70' }
+              : { label: st, badgeClass: 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)] border-[var(--border)] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700' };
 
             const guestItems = Array.isArray(req.guests) && req.guests.length > 0 ? req.guests : [];
             const primaryName = req.guestName || (guestItems[0]?.name) || 'Guest Visitor';
@@ -554,12 +554,12 @@ export const GuestsPage: React.FC = () => {
                     <div
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${
                         isApproved
-                          ? 'bg-emerald-50 text-emerald-600'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600'
                           : isPending
-                          ? 'bg-amber-50 text-amber-600'
+                          ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600'
                           : isRejected
-                          ? 'bg-rose-50 text-rose-600'
-                          : 'bg-gray-100 text-gray-500'
+                          ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-600'
+                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
                       }`}
                     >
                       {isApproved ? (
@@ -575,24 +575,24 @@ export const GuestsPage: React.FC = () => {
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-xs sm:text-sm font-bold text-brandText truncate">
+                        <h4 className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
                           {primaryName}
                         </h4>
                         {req.relationship && (
-                          <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-600">
+                          <span className="rounded-md bg-gray-100 dark:bg-[#1E293B] px-1.5 py-0.5 text-[10px] font-medium text-[var(--text-2)]">
                             {req.relationship}
                           </span>
                         )}
                         {Number(req.numberOfGuests) > 1 && (
-                          <span className="rounded-md bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
+                          <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-800">
                             +{Number(req.numberOfGuests) - 1} more
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-gray-500 mt-0.5 flex items-center gap-1.5">
+                      <p className="text-[11px] text-[var(--muted)] mt-0.5 flex items-center gap-1.5">
                         {primaryPhone ? (
                           <>
-                            <Phone className="h-3 w-3 text-gray-400" />
+                            <Phone className="h-3 w-3 text-[var(--muted)]" />
                             <span>{primaryPhone}</span>
                             <span className="text-gray-300">•</span>
                           </>
@@ -610,7 +610,7 @@ export const GuestsPage: React.FC = () => {
                 </div>
 
                 {/* Visit Timeline Info */}
-                <div className="rounded-xl border border-gray-100 dark:border-[#334155] bg-gray-50/70 dark:bg-[#1E293B] p-2.5 text-xs text-gray-700 dark:text-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-xl border border-gray-100 dark:border-[#334155] bg-[var(--surface-2)]/70 dark:bg-[#1E293B] p-2.5 text-xs text-gray-700 dark:text-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5 text-primary dark:text-teal-300" />
                     <span>Arrival: <strong>{formatDDMMYYYY(req.expectedArrival)}</strong></span>
@@ -624,7 +624,7 @@ export const GuestsPage: React.FC = () => {
 
                 {/* Owner remarks if rejected or commented */}
                 {req.ownerRemarks && (
-                  <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/50 p-2.5 text-xs text-amber-900 dark:text-amber-200">
+                  <div className="rounded-xl border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/40/80 dark:bg-amber-950/50 p-2.5 text-xs text-amber-900 dark:text-amber-200">
                     <span className="font-bold">Manager Remarks: </span>
                     <span>{req.ownerRemarks}</span>
                   </div>

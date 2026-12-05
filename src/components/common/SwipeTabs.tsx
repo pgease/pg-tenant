@@ -113,7 +113,7 @@ export function SwipeTabs<T extends string>({
               {tab.badge !== undefined && tab.badge > 0 && (
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none shrink-0 ${
-                    active ? 'bg-white/20 text-white' : 'bg-teal-50 text-[#008080] dark:bg-teal-950 dark:text-teal-300'
+                    active ? 'bg-white/20 text-white' : 'bg-teal-50 dark:bg-teal-950/50 text-[#008080] dark:bg-teal-950 dark:text-teal-300'
                   }`}
                 >
                   {tab.badge > 99 ? '99+' : tab.badge}

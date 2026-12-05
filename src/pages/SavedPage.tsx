@@ -52,11 +52,11 @@ export const SavedPage: React.FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="flex flex-col items-center justify-center pt-20 text-center px-4 animate-fade-in">
-        <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] mb-4 shadow-sm">
+        <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-4 shadow-sm">
           <Bookmark className="h-10 w-10 fill-[#008080]" />
         </div>
-        <h2 className="text-xl font-bold text-gray-900">Save Your Favorite PGs</h2>
-        <p className="mt-2 max-w-xs text-xs text-gray-500 leading-relaxed">
+        <h2 className="text-xl font-bold text-[var(--text)]">Save Your Favorite PGs</h2>
+        <p className="mt-2 max-w-xs text-xs text-[var(--muted)] leading-relaxed">
           Sign in to save and compare verified properties, track prices, and access your shortlisted PGs on any device.
         </p>
 
@@ -76,8 +76,8 @@ export const SavedPage: React.FC = () => {
       {/* Header with dynamic count and Pull-to-refresh (T6) */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div>
-          <h2 className="text-lg font-bold text-gray-900">Saved Properties</h2>
-          <p className="text-xs text-gray-500">
+          <h2 className="text-lg font-bold text-[var(--text)]">Saved Properties</h2>
+          <p className="text-xs text-[var(--muted)]">
             {savedPgs.length} {savedPgs.length === 1 ? 'property' : 'properties'} saved
           </p>
         </div>
@@ -86,7 +86,7 @@ export const SavedPage: React.FC = () => {
           type="button"
           onClick={fetchSaved}
           disabled={loading}
-          className="flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50 shadow-2xs cursor-pointer"
+          className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50 shadow-2xs cursor-pointer"
           title="Refresh saved properties"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-[#008080]' : ''}`} />
@@ -101,11 +101,11 @@ export const SavedPage: React.FC = () => {
       ) : savedPgs.length === 0 ? (
         /* Empty state (T6) */
         <div className="flex flex-col items-center justify-center pt-16 text-center px-4 animate-fade-in">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] mb-4 shadow-sm">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-4 shadow-sm">
             <Bookmark className="h-10 w-10 text-[#008080]" />
           </div>
-          <h3 className="text-lg font-bold text-gray-900">No saved properties yet</h3>
-          <p className="mt-2 max-w-xs text-xs text-gray-500 leading-relaxed">
+          <h3 className="text-lg font-bold text-[var(--text)]">No saved properties yet</h3>
+          <p className="mt-2 max-w-xs text-xs text-[var(--muted)] leading-relaxed">
             Shortlist verified PGs while browsing to compare sharing types and book visits.
           </p>
 
@@ -144,10 +144,10 @@ export const SavedPage: React.FC = () => {
               <div
                 key={pg.id}
                 onClick={() => navigate(targetUrl)}
-                className="group cursor-pointer rounded-2xl border border-gray-100 bg-white overflow-hidden shadow-sm hover:shadow-md hover:border-teal-100 transition-all active:scale-[0.99]"
+                className="group cursor-pointer rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:shadow-md hover:border-teal-100 transition-all active:scale-[0.99]"
               >
                 {/* 16:9 Image Container */}
-                <div className="relative aspect-video w-full bg-slate-100 overflow-hidden flex items-center justify-center">
+                <div className="relative aspect-video w-full bg-slate-100 dark:bg-[#1E293B] overflow-hidden flex items-center justify-center">
                   {coverPhoto ? (
                     <img
                       src={coverPhoto}
@@ -163,7 +163,7 @@ export const SavedPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={(e) => handleUnsave(e, pg.id)}
-                    className="absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#008080] shadow-md hover:scale-105 active:scale-90 transition-all cursor-pointer"
+                    className="absolute top-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface)] text-[#008080] shadow-md hover:scale-105 active:scale-90 transition-all cursor-pointer"
                     title="Remove from saved"
                     aria-label="Remove from saved"
                   >
@@ -184,11 +184,11 @@ export const SavedPage: React.FC = () => {
                 <div className="p-4 space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold text-gray-900 group-hover:text-[#008080] transition-colors truncate">
+                      <h3 className="text-sm sm:text-base font-bold text-[var(--text)] group-hover:text-[#008080] transition-colors truncate">
                         {pg.name}
                       </h3>
-                      <p className="flex items-center gap-1 text-xs text-gray-500 mt-0.5">
-                        <MapPin className="h-3.5 w-3.5 text-gray-400 shrink-0" />
+                      <p className="flex items-center gap-1 text-xs text-[var(--muted)] mt-0.5">
+                        <MapPin className="h-3.5 w-3.5 text-[var(--muted)] shrink-0" />
                         <span className="truncate">{locationStr}</span>
                       </p>
                     </div>
@@ -196,11 +196,11 @@ export const SavedPage: React.FC = () => {
 
                   {/* Sharing types available */}
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[10.5px] font-semibold text-gray-500">Sharing:</span>
+                    <span className="text-[10.5px] font-semibold text-[var(--muted)]">Sharing:</span>
                     {(sharingTypes.length > 0 ? sharingTypes : ['Single', 'Double', 'Triple']).map((type) => (
                       <span
                         key={type}
-                        className="rounded-lg bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-[#008080]"
+                        className="rounded-lg bg-teal-50 dark:bg-teal-950/50 px-2 py-0.5 text-[10px] font-bold text-[#008080]"
                       >
                         {type}
                       </span>
@@ -208,14 +208,14 @@ export const SavedPage: React.FC = () => {
                   </div>
 
                   {/* Action Buttons: View Details + Book Visit (T6) */}
-                  <div className="pt-2 border-t border-gray-100 flex items-center gap-2">
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center gap-2">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         navigate(targetUrl);
                       }}
-                      className="flex-1 rounded-xl border border-teal-200 bg-white py-2 px-3 text-xs font-bold text-[#008080] hover:bg-teal-50 transition-colors text-center cursor-pointer"
+                      className="flex-1 rounded-xl border border-teal-200 bg-[var(--surface)] py-2 px-3 text-xs font-bold text-[#008080] hover:bg-teal-50 transition-colors text-center cursor-pointer"
                     >
                       View Details
                     </button>

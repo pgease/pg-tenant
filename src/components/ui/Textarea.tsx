@@ -76,7 +76,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       <div className="relative w-full">
         <textarea
           className={cn(
-            "w-full rounded-xl border border-gray-200 bg-white p-3 text-xs text-brandText focus:border-primary focus:outline-none resize-none transition-colors disabled:opacity-50",
+            "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs text-[var(--text)] focus:border-primary focus:outline-none resize-none transition-colors disabled:opacity-50",
             className,
           )}
           ref={ref}
@@ -94,7 +94,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 "text-[11px] tabular-nums transition-colors",
                 isAtLimit
                   ? "text-red-500 font-semibold"
-                  : "text-gray-400 font-normal",
+                  : "text-[var(--muted)] font-normal",
               )}
             >
               {charCount}/{effectiveMaxLength}

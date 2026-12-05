@@ -108,12 +108,12 @@ export const PaymentResultPage: React.FC = () => {
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-100 text-emerald-600 shadow-sm animate-bounce-short">
               <CheckCircle2 className="h-9 w-9" />
             </div>
-            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
+            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 text-xs font-bold text-emerald-700 border border-emerald-200">
               <ShieldCheck className="h-3.5 w-3.5" />
               UPI Auto-Verified
             </span>
-            <h1 className="text-xl font-black text-brandText mt-2">Rent Payment Received!</h1>
-            <p className="text-xs text-brandText-muted max-w-xs mt-0.5">
+            <h1 className="text-xl font-black text-[var(--text)] mt-2">Rent Payment Received!</h1>
+            <p className="text-xs text-[var(--muted)] max-w-xs mt-0.5">
               Your dues have been cleared and your PG manager has been alerted.
             </p>
           </div>
@@ -122,11 +122,11 @@ export const PaymentResultPage: React.FC = () => {
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-red-100 text-red-600 shadow-sm">
               <AlertCircle className="h-9 w-9" />
             </div>
-            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-700 border border-red-200">
+            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-red-50 dark:bg-red-950/40 px-3 py-1 text-xs font-bold text-red-700 border border-red-200">
               Transaction Incomplete
             </span>
-            <h1 className="text-xl font-black text-brandText mt-2">Payment Did Not Complete</h1>
-            <p className="text-xs text-brandText-muted max-w-xs mt-0.5">
+            <h1 className="text-xl font-black text-[var(--text)] mt-2">Payment Did Not Complete</h1>
+            <p className="text-xs text-[var(--muted)] max-w-xs mt-0.5">
               The UPI transaction was cancelled, declined, or timed out. No amount was deducted.
             </p>
           </div>
@@ -135,11 +135,11 @@ export const PaymentResultPage: React.FC = () => {
             <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-100 text-amber-600 shadow-sm">
               <Clock className="h-9 w-9 animate-spin" />
             </div>
-            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200">
+            <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-amber-50 dark:bg-amber-950/40 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200">
               Confirming with UPI Network
             </span>
-            <h1 className="text-xl font-black text-brandText mt-2">Verifying Payment...</h1>
-            <p className="text-xs text-brandText-muted max-w-xs mt-0.5">
+            <h1 className="text-xl font-black text-[var(--text)] mt-2">Verifying Payment...</h1>
+            <p className="text-xs text-[var(--muted)] max-w-xs mt-0.5">
               We are checking your transaction status with the bank. This takes 5 to 15 seconds.
             </p>
           </div>
@@ -147,10 +147,10 @@ export const PaymentResultPage: React.FC = () => {
       </div>
 
       {/* 2. TRANSACTION SUMMARY CARD */}
-      <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-          <span className="text-xs font-semibold text-brandText-muted">Amount</span>
-          <span className="text-2xl font-black text-brandText">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm space-y-4">
+        <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
+          <span className="text-xs font-semibold text-[var(--muted)]">Amount</span>
+          <span className="text-2xl font-black text-[var(--text)]">
             ₹{payment?.amount ? Number(payment.amount).toLocaleString('en-IN') : '—'}
           </span>
         </div>
@@ -158,12 +158,12 @@ export const PaymentResultPage: React.FC = () => {
         <div className="space-y-2.5 text-xs">
           {txnid && (
             <div className="flex items-center justify-between">
-              <span className="text-brandText-muted">Order ID</span>
-              <div className="flex items-center gap-1.5 font-mono font-bold text-brandText">
+              <span className="text-[var(--muted)]">Order ID</span>
+              <div className="flex items-center gap-1.5 font-mono font-bold text-[var(--text)]">
                 <span>{txnid}</span>
                 <button
                   onClick={() => copyToClipboard(txnid, 'txnid')}
-                  className="text-gray-400 hover:text-primary"
+                  className="text-[var(--muted)] hover:text-primary"
                 >
                   {copiedField === 'txnid' ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                 </button>
@@ -173,12 +173,12 @@ export const PaymentResultPage: React.FC = () => {
 
           {payment?.utr && (
             <div className="flex items-center justify-between">
-              <span className="text-brandText-muted">Bank UTR</span>
-              <div className="flex items-center gap-1.5 font-mono font-bold text-brandText">
+              <span className="text-[var(--muted)]">Bank UTR</span>
+              <div className="flex items-center gap-1.5 font-mono font-bold text-[var(--text)]">
                 <span>{payment.utr}</span>
                 <button
                   onClick={() => copyToClipboard(payment.utr!, 'utr')}
-                  className="text-gray-400 hover:text-primary"
+                  className="text-[var(--muted)] hover:text-primary"
                 >
                   {copiedField === 'utr' ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                 </button>
@@ -188,18 +188,18 @@ export const PaymentResultPage: React.FC = () => {
 
           {payment?.easepayid && (
             <div className="flex items-center justify-between">
-              <span className="text-brandText-muted">Easebuzz ID</span>
-              <span className="font-mono text-brandText">{payment.easepayid}</span>
+              <span className="text-[var(--muted)]">Easebuzz ID</span>
+              <span className="font-mono text-[var(--text)]">{payment.easepayid}</span>
             </div>
           )}
 
           <div className="flex items-center justify-between">
-            <span className="text-brandText-muted">Payment Method</span>
-            <span className="font-medium text-brandText">UPI Instant Gateway</span>
+            <span className="text-[var(--muted)]">Payment Method</span>
+            <span className="font-medium text-[var(--text)]">UPI Instant Gateway</span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-brandText-muted">Status</span>
+            <span className="text-[var(--muted)]">Status</span>
             <span
               className={`font-bold ${
                 isSuccess
@@ -217,13 +217,13 @@ export const PaymentResultPage: React.FC = () => {
         {isPending && (
           <div className="pt-2 space-y-2">
             {pollingStatus === 'timeout' && (
-              <p className="text-[11px] text-amber-700 bg-amber-50 p-2 rounded-xl text-center border border-amber-200">
+              <p className="text-[11px] text-amber-700 bg-amber-50 dark:bg-amber-950/40 p-2 rounded-xl text-center border border-amber-200">
                 Transaction is taking a little longer than usual to confirm. Tap below to refresh or check your UPI app.
               </p>
             )}
             <button
               onClick={() => fetchStatus()}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-gray-200 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] py-2.5 text-xs font-semibold text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
             >
               <RefreshCw className="h-3.5 w-3.5 animate-spin" />
               <span>Check Status Again</span>
@@ -246,9 +246,9 @@ export const PaymentResultPage: React.FC = () => {
 
             <button
               onClick={() => navigate('/payments')}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3.5 text-xs font-bold text-brandText hover:bg-gray-50 active:scale-[0.98] transition-all tap-target"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3.5 text-xs font-bold text-[var(--text)] hover:bg-gray-50 active:scale-[0.98] transition-all tap-target"
             >
-              <Home className="h-4 w-4 text-brandText-muted" />
+              <Home className="h-4 w-4 text-[var(--muted)]" />
               <span>Back to Rent Dues</span>
             </button>
           </>
@@ -264,7 +264,7 @@ export const PaymentResultPage: React.FC = () => {
 
             <button
               onClick={() => navigate('/my-pg')}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3.5 text-xs font-bold text-brandText hover:bg-gray-50 active:scale-[0.98] transition-all tap-target"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] py-3.5 text-xs font-bold text-[var(--text)] hover:bg-gray-50 active:scale-[0.98] transition-all tap-target"
             >
               <span>Go to My Stay</span>
             </button>

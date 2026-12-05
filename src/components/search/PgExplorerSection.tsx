@@ -160,26 +160,26 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
       {/* Optional Section Header */}
       {!hideTitle && title && (
         <div>
-          <h2 className="text-lg font-bold tracking-tight text-brandText">{title}</h2>
-          {subtitle && <p className="text-xs text-gray-500 mt-0.5">{subtitle}</p>}
+          <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">{title}</h2>
+          {subtitle && <p className="text-xs text-[var(--muted)] mt-0.5">{subtitle}</p>}
         </div>
       )}
 
       {/* 1. Search Bar with Sliders Icon Inside */}
       <div className="relative flex items-center">
-        <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
         <input
           type="text"
           maxLength={100}
           placeholder="Search by location, PG name..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value.slice(0, 100))}
-          className="w-full rounded-2xl border border-gray-200 bg-white pl-11 pr-11 py-3 text-xs font-semibold text-brandText placeholder:text-gray-400 focus:border-primary focus:outline-none transition-all shadow-sm"
+          className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] pl-11 pr-11 py-3 text-xs font-semibold text-[var(--text)] placeholder:text-gray-400 focus:border-primary focus:outline-none transition-all shadow-sm"
         />
         <button
           type="button"
           onClick={() => setShowFilters(true)}
-          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-primary transition-colors tap-target flex items-center justify-center"
+          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-primary transition-colors tap-target flex items-center justify-center"
           title="Open Filters"
         >
           <SlidersHorizontal className="h-4 w-4" />
@@ -192,7 +192,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
         <button
           type="button"
           onClick={() => setShowFilters(true)}
-          className="flex-shrink-0 flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50/70 px-3.5 py-1.5 text-xs font-bold text-teal-800 transition-all active:scale-95 whitespace-nowrap min-w-fit"
+          className="flex-shrink-0 flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-3.5 py-1.5 text-xs font-bold text-teal-800 transition-all active:scale-95 whitespace-nowrap min-w-fit"
         >
           <Filter className="h-3 w-3 text-primary" />
           <span>Filters</span>
@@ -205,7 +205,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
           className={`flex-shrink-0 flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-w-fit ${
             isNearMe
               ? 'bg-primary text-white shadow-sm'
-              : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+              : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
           }`}
         >
           <Crosshair className="h-3 w-3" />
@@ -219,7 +219,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
           className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-w-fit ${
             under10k
               ? 'bg-primary text-white shadow-sm'
-              : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+              : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
           }`}
         >
           Under ₹10K
@@ -232,7 +232,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
           className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-w-fit ${
             withFood
               ? 'bg-primary text-white shadow-sm'
-              : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+              : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
           }`}
         >
           With Food
@@ -245,7 +245,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
           className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-w-fit ${
             acRooms
               ? 'bg-primary text-white shadow-sm'
-              : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+              : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
           }`}
         >
           AC Rooms
@@ -262,7 +262,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
               className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all active:scale-95 whitespace-nowrap min-w-fit ${
                 isSelected
                   ? 'bg-teal-700 text-white shadow-sm'
-                  : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
               }`}
             >
               {city}
@@ -273,7 +273,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
 
       {/* 3. Results Count Indicator (Shown ONLY after successful load when items exist) */}
       {!loading && !loadError && properties.length > 0 && (
-        <div className="px-1 text-xs text-gray-500 font-medium">
+        <div className="px-1 text-xs text-[var(--muted)] font-medium">
           <span>
             {properties.length} {properties.length === 1 ? 'PG' : 'PGs'} found in{' '}
             {selectedCity === 'All' ? 'All Cities' : selectedCity}
@@ -285,7 +285,7 @@ export const PgExplorerSection: React.FC<PgExplorerSectionProps> = ({
       {loading ? (
         <div className="space-y-2">
           <ListSkeleton rows={3} />
-          <p className="text-center text-xs font-semibold text-gray-500">Loading verified properties...</p>
+          <p className="text-center text-xs font-semibold text-[var(--muted)]">Loading verified properties...</p>
         </div>
       ) : loadError ? (
         <div className="ms-card p-6">

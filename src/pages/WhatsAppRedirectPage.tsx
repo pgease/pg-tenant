@@ -102,12 +102,12 @@ export const WhatsAppRedirectPage: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] p-6 text-center">
-      <div className="h-12 w-12 rounded-2xl bg-teal-50 flex items-center justify-center text-teal-600 mb-4 animate-bounce">
+      <div className="h-12 w-12 rounded-2xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-teal-600 mb-4 animate-bounce">
         <MessageSquare className="h-6 w-6" />
       </div>
       <Loader2 className="h-6 w-6 animate-spin text-teal-600 mb-2" />
-      <h2 className="text-sm font-bold text-gray-800">Redirecting to your request...</h2>
-      <p className="text-xs text-gray-500 mt-1">Opening your PG Ease resident record.</p>
+      <h2 className="text-sm font-bold text-[var(--text)]">Redirecting to your request...</h2>
+      <p className="text-xs text-[var(--muted)] mt-1">Opening your PG Ease resident record.</p>
     </div>
   );
 };

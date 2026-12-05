@@ -163,13 +163,13 @@ export const NotificationsPage: React.FC = () => {
   const getTypeBg = (type: NotificationItem['type']) => {
     switch (type) {
       case 'notice':
-        return 'bg-purple-50';
+        return 'bg-purple-50 dark:bg-purple-950/40';
       case 'complaint':
-        return 'bg-amber-50';
+        return 'bg-amber-50 dark:bg-amber-950/40';
       case 'payment':
-        return 'bg-emerald-50';
+        return 'bg-emerald-50 dark:bg-emerald-950/40';
       default:
-        return 'bg-teal-50';
+        return 'bg-teal-50 dark:bg-teal-950/50';
     }
   };
 
@@ -180,14 +180,14 @@ export const NotificationsPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => navigate(-1)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 transition-colors cursor-pointer"
             aria-label="Back"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
           <div>
-            <h2 className="text-lg font-bold text-gray-900">Notifications</h2>
-            <p className="text-xs text-gray-500">Rent reminders, notices & stay updates</p>
+            <h2 className="text-lg font-bold text-[var(--text)]">Notifications</h2>
+            <p className="text-xs text-[var(--muted)]">Rent reminders, notices & stay updates</p>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ export const NotificationsPage: React.FC = () => {
           <button
             type="button"
             onClick={markAllAsRead}
-            className="flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50/50 px-3 py-1.5 text-xs font-bold text-[#008080] hover:bg-teal-50 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 dark:bg-teal-950/50 px-3 py-1.5 text-xs font-bold text-[#008080] hover:bg-teal-50 transition-colors cursor-pointer"
           >
             <CheckCheck className="h-3.5 w-3.5" />
             <span>Mark all read</span>
@@ -206,16 +206,16 @@ export const NotificationsPage: React.FC = () => {
       {loading ? (
         <div className="flex flex-col items-center justify-center py-20">
           <Loader2 className="h-7 w-7 animate-spin text-[#008080] mb-2" />
-          <p className="text-xs font-medium text-gray-500">Checking for updates...</p>
+          <p className="text-xs font-medium text-[var(--muted)]">Checking for updates...</p>
         </div>
       ) : notifications.length === 0 ? (
         /* Empty State (T7) */
         <div className="flex flex-col items-center justify-center pt-16 text-center px-4 animate-fade-in">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 text-[#008080] mb-4 shadow-sm">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-4 shadow-sm">
             <Bell className="h-10 w-10 text-[#008080]" />
           </div>
-          <h3 className="text-lg font-bold text-gray-900">No notifications yet</h3>
-          <p className="mt-2 max-w-xs text-xs text-gray-500 leading-relaxed">
+          <h3 className="text-lg font-bold text-[var(--text)]">No notifications yet</h3>
+          <p className="mt-2 max-w-xs text-xs text-[var(--muted)] leading-relaxed">
             We'll notify you about rent reminders, notices, and updates here.
           </p>
         </div>
@@ -228,11 +228,11 @@ export const NotificationsPage: React.FC = () => {
 
             return (
               <div key={groupTitle} className="space-y-2">
-                <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
                   {groupTitle}
                 </h3>
 
-                <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-100">
+                <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100">
                   {items.map((item) => (
                     <div
                       key={item.id}
@@ -286,7 +286,7 @@ export const NotificationsPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted)] hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
                         title="Delete notification"
                         aria-label="Delete notification"
                       >

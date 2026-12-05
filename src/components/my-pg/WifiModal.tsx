@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { X, Wifi, Copy, Check, Shield, Eye, EyeOff } from 'lucide-react';
+import { Wifi, Copy, Check, Shield, Eye, EyeOff } from 'lucide-react';
+import { BottomSheet } from '../shared/UiKit';
 
 interface WifiModalProps {
   isOpen: boolean;
@@ -28,46 +29,36 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose, wifiData 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="flex flex-col w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
-              <Wifi className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brandText">Floor Wi-Fi Credentials</h2>
-              <p className="text-[11px] text-brandText-muted">High-Speed Resident Internet</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText tap-target"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <BottomSheet
+      open={isOpen}
+      onClose={onClose}
+      title="Floor Wi-Fi Credentials"
+      subtitle="High-Speed Resident Internet"
+      icon={
+        <div className="h-8 w-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary font-bold shrink-0">
+          <Wifi className="h-4 w-4" />
         </div>
-
+      }
+    >
         {/* Content */}
-        <div className="p-6 space-y-5">
+        <div className="space-y-5">
           {ssid ? (
             <>
               <div className="flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-primary-50 to-teal-50/50 border border-teal-100 text-center">
-                <div className="h-16 w-16 rounded-full bg-white flex items-center justify-center text-primary shadow-sm mb-3">
+                <div className="h-16 w-16 rounded-full bg-[var(--surface)] flex items-center justify-center text-primary shadow-sm mb-3">
                   <Wifi className="h-8 w-8" />
                 </div>
-                <span className="text-xs font-semibold text-brandText-muted">Network Name (SSID)</span>
-                <p className="text-lg font-black text-brandText tracking-tight">{ssid}</p>
+                <span className="text-xs font-semibold text-[var(--muted)]">Network Name (SSID)</span>
+                <p className="text-lg font-black text-[var(--text)] tracking-tight">{ssid}</p>
               </div>
 
-              <div className="rounded-2xl border border-gray-200 bg-gray-50/50 p-4 space-y-3">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-bold text-brandText-muted uppercase tracking-wider block">
+                    <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider block">
                       Wi-Fi Password
                     </span>
-                    <span className="text-base font-mono font-bold text-brandText">
+                    <span className="text-base font-mono font-bold text-[var(--text)]">
                       {password ? (showPassword ? password : '••••••••••••') : 'Open Network'}
                     </span>
                   </div>
@@ -77,7 +68,7 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose, wifiData 
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="rounded-lg bg-white p-2 text-gray-500 border border-gray-200 hover:bg-gray-100"
+                        className="rounded-lg bg-[var(--surface)] p-2 text-[var(--muted)] border border-[var(--border)] hover:bg-gray-100"
                         title={showPassword ? 'Hide Password' : 'Show Password'}
                       >
                         {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -94,30 +85,29 @@ export const WifiModal: React.FC<WifiModalProps> = ({ isOpen, onClose, wifiData 
                 </div>
 
                 {wifiData?.details && (
-                  <p className="text-[11px] text-brandText-muted border-t border-gray-200/60 pt-2">
+                  <p className="text-[11px] text-[var(--muted)] border-t border-gray-200/60 pt-2">
                     {wifiData.details}
                   </p>
                 )}
               </div>
             </>
           ) : (
-            <div className="p-6 text-center space-y-2 rounded-2xl bg-gray-50 border border-dashed border-gray-200">
+            <div className="p-6 text-center space-y-2 rounded-2xl bg-[var(--surface-2)] border border-dashed border-[var(--border)]">
               <Wifi className="h-10 w-10 text-gray-300 mx-auto" />
-              <p className="text-xs font-bold text-brandText">Your PG hasn't added Wi-Fi details yet</p>
-              <p className="text-[11px] text-gray-400">
+              <p className="text-xs font-bold text-[var(--text)]">Your PG hasn't added Wi-Fi details yet</p>
+              <p className="text-[11px] text-[var(--muted)]">
                 Contact your property caretaker to obtain the network name and access key.
               </p>
             </div>
           )}
 
-          <div className="rounded-xl bg-teal-50/50 p-3 flex items-center gap-2 border border-teal-100/60">
+          <div className="rounded-xl bg-teal-50 dark:bg-teal-950/50 p-3 flex items-center gap-2 border border-teal-100/60">
             <Shield className="h-4 w-4 text-primary flex-shrink-0" />
-            <p className="text-[11px] text-brandText-muted leading-tight">
+            <p className="text-[11px] text-[var(--muted)] leading-tight">
               Please do not share resident Wi-Fi with outside visitors to keep network speeds optimal.
             </p>
           </div>
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 };

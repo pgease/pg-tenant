@@ -89,7 +89,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         type={type}
         maxLength={effectiveMaxLength}
         className={cn(
-          "w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-brandText focus:border-primary focus:outline-none transition-colors disabled:opacity-50",
+          "w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs text-[var(--text)] focus:border-primary focus:outline-none transition-colors disabled:opacity-50",
           className,
         )}
         ref={ref}
@@ -111,7 +111,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 "text-[11px] tabular-nums transition-colors",
                 isAtLimit
                   ? "text-red-500 font-semibold"
-                  : "text-gray-400 font-normal",
+                  : "text-[var(--muted)] font-normal",
               )}
             >
               {charCount}/{effectiveMaxLength}

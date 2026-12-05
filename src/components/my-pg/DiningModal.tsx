@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { X, Utensils, Clock, Coffee, Sun, Sunset, Moon, Loader2 } from 'lucide-react';
+import { Utensils, Clock, Coffee, Sun, Sunset, Moon, Loader2 } from 'lucide-react';
+import { BottomSheet } from '../shared/UiKit';
 import { tenantService } from '../../services/tenantService';
 
 interface DiningModalProps {
@@ -127,29 +128,19 @@ export const DiningModal: React.FC<DiningModalProps> = ({ isOpen, onClose }) => 
   const dinnerTime = formatMealTime(dayRecord?.dinner, '8:00 PM – 10:30 PM');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="flex flex-col w-full max-w-md max-h-[92dvh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 font-bold">
-              <Utensils className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brandText">Dining & Food Menu</h2>
-              <p className="text-[11px] text-brandText-muted">Weekly Schedule & Serving Timings</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText tap-target"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <BottomSheet
+      open={isOpen}
+      onClose={onClose}
+      title="Dining & Food Menu"
+      subtitle="Weekly Schedule & Serving Timings"
+      icon={
+        <div className="h-8 w-8 rounded-xl bg-amber-50 dark:bg-amber-950/40 flex items-center justify-center text-amber-700 font-bold shrink-0">
+          <Utensils className="h-4 w-4" />
         </div>
-
+      }
+    >
         {/* Days Selector Carousel */}
-        <div className="flex overflow-x-auto gap-2 px-5 py-3 border-b border-gray-100 bg-gray-50/50 no-scrollbar">
+        <div className="flex overflow-x-auto gap-2 py-2 border-b border-[var(--border)] bg-[var(--surface-2)] rounded-xl px-2 no-scrollbar">
           {DAYS.map((day) => {
             const isSelected = selectedDay === day;
             return (
@@ -159,7 +150,7 @@ export const DiningModal: React.FC<DiningModalProps> = ({ isOpen, onClose }) => 
                 className={`flex-shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-all tap-target ${
                   isSelected
                     ? 'bg-primary text-white shadow-md shadow-primary/20 scale-105'
-                    : 'bg-white text-brandText-muted border border-gray-200 hover:text-brandText'
+                    : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)] hover:text-brandText'
                 }`}
               >
                 {day.slice(0, 3)}
@@ -177,76 +168,75 @@ export const DiningModal: React.FC<DiningModalProps> = ({ isOpen, onClose }) => 
           ) : (
             <>
               {/* Breakfast */}
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-1.5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-amber-600 font-bold text-xs">
                     <Coffee className="h-4 w-4" />
                     <span>Breakfast</span>
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] font-semibold text-brandText-muted">
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--muted)]">
                     <Clock className="h-3 w-3" />
                     {breakfastTime}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-brandText pl-6 pt-1">
+                <p className="text-xs font-medium text-[var(--text)] pl-6 pt-1">
                   {breakfastText}
                 </p>
               </div>
 
               {/* Lunch */}
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-1.5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-primary font-bold text-xs">
                     <Sun className="h-4 w-4" />
                     <span>Lunch</span>
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] font-semibold text-brandText-muted">
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--muted)]">
                     <Clock className="h-3 w-3" />
                     {lunchTime}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-brandText pl-6 pt-1">
+                <p className="text-xs font-medium text-[var(--text)] pl-6 pt-1">
                   {lunchText}
                 </p>
               </div>
 
               {/* Evening Snacks */}
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-1.5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-amber-700 font-bold text-xs">
                     <Sunset className="h-4 w-4" />
                     <span>Evening Snacks & Chai</span>
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] font-semibold text-brandText-muted">
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--muted)]">
                     <Clock className="h-3 w-3" />
                     {snacksTime}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-brandText pl-6 pt-1">
+                <p className="text-xs font-medium text-[var(--text)] pl-6 pt-1">
                   {snacksText}
                 </p>
               </div>
 
               {/* Dinner */}
-              <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-1.5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-1.5">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-indigo-600 font-bold text-xs">
                     <Moon className="h-4 w-4" />
                     <span>Dinner</span>
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] font-semibold text-brandText-muted">
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--muted)]">
                     <Clock className="h-3 w-3" />
                     {dinnerTime}
                   </span>
                 </div>
-                <p className="text-xs font-medium text-brandText pl-6 pt-1">
+                <p className="text-xs font-medium text-[var(--text)] pl-6 pt-1">
                   {dinnerText}
                 </p>
               </div>
             </>
           )}
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 };

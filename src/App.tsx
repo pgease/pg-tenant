@@ -38,7 +38,7 @@ const RootRoute: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 text-gray-400">
+      <div className="flex flex-col items-center justify-center py-32 text-[var(--muted)]">
         <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
         <span className="text-xs font-semibold">Loading PG Ease...</span>
       </div>
@@ -59,7 +59,7 @@ function RequireAuth({ children }: { children: React.ReactElement }) {
   const location = useLocation();
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center py-32 text-gray-400">
+      <div className="flex flex-col items-center justify-center py-32 text-[var(--muted)]">
         <Loader2 className="h-8 w-8 animate-spin text-primary mb-2" />
         <span className="text-xs font-semibold">Loading PG Ease...</span>
       </div>

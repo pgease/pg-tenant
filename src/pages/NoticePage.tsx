@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BottomSheet } from '../components/shared/UiKit';
 import {
   Calendar,
   ArrowLeft,
@@ -10,7 +11,6 @@ import {
   ShieldAlert,
   ThumbsUp,
   MessageSquare,
-  X,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
@@ -200,19 +200,19 @@ export const NoticePage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
         </button>
 
-        <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-primary">
+        <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
           {noticeDays}-Day Policy
         </span>
       </div>
 
       {msg && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
           <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600" />
           <span>{msg}</span>
         </div>
@@ -221,7 +221,7 @@ export const NoticePage: React.FC = () => {
       {isUnderNotice ? (
         <>
           {/* Active Notice Status Card */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 shadow-sm space-y-4">
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-5 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-amber-900 font-bold text-sm">
               <Clock className="h-5 w-5 text-amber-600" />
@@ -234,13 +234,13 @@ export const NoticePage: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-2 text-xs bg-white/90 p-3 rounded-xl border border-amber-200/60">
             <div>
-              <span className="text-[10px] text-gray-500 block font-semibold">NOTICE SERVED</span>
-              <span className="font-bold text-gray-900">
+              <span className="text-[10px] text-[var(--muted)] block font-semibold">NOTICE SERVED</span>
+              <span className="font-bold text-[var(--text)]">
                 {noticeStartedDate ? formatDateToDDMMYYYY(noticeStartedDate) : 'Recently'}
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-gray-500 block font-semibold">SCHEDULED VACATE</span>
+              <span className="text-[10px] text-[var(--muted)] block font-semibold">SCHEDULED VACATE</span>
               <span className="font-bold text-amber-900 underline">
                 {vacateDateVal ? formatDateToDDMMYYYY(vacateDateVal) : 'Scheduled'}
               </span>
@@ -264,7 +264,7 @@ export const NoticePage: React.FC = () => {
               setShowCancelConfirmModal(true);
             }}
             disabled={submitting}
-            className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-white py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100/50 disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-[var(--surface)] py-2.5 text-xs font-bold text-amber-800 hover:bg-amber-100/50 disabled:opacity-50"
           >
             {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
             <span>Cancel Notice Request</span>
@@ -273,15 +273,15 @@ export const NoticePage: React.FC = () => {
 
         {/* CHECKOUT INVENTORY INSPECTION & SETTLEMENT CARD */}
         {checkoutSummary && (
-          <div className="rounded-2xl border border-teal-200 bg-white p-5 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div className="rounded-2xl border border-teal-200 bg-[var(--surface)] p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/50 text-teal-700">
                   <PackageCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-gray-900">Checkout Inspection & Deductions</h4>
-                  <p className="text-[11px] text-gray-500">
+                  <h4 className="text-sm font-bold text-[var(--text)]">Checkout Inspection & Deductions</h4>
+                  <p className="text-[11px] text-[var(--muted)]">
                     Inspected on {checkoutSummary.inspectedAt || 'Recent Inspection'}
                   </p>
                 </div>
@@ -304,14 +304,14 @@ export const NoticePage: React.FC = () => {
 
             {/* Checklist Items */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold text-gray-700 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-[var(--text-2)] uppercase tracking-wider block">
                 Inspected Items ({checkoutSummary.items.length})
               </span>
-              <div className="divide-y divide-gray-100 border border-gray-100 rounded-xl overflow-hidden bg-gray-50/50 text-xs">
+              <div className="divide-y divide-gray-100 border border-[var(--border)] rounded-xl overflow-hidden bg-[var(--surface-2)] text-xs">
                 {checkoutSummary.items.map((item, idx) => (
                   <div key={idx} className="p-2.5 px-3 flex items-center justify-between">
                     <div>
-                      <span className="font-semibold text-gray-900 block">{item.name}</span>
+                      <span className="font-semibold text-[var(--text)] block">{item.name}</span>
                       {item.note && <p className="text-[10px] text-rose-600 mt-0.5">{item.note}</p>}
                     </div>
 
@@ -324,7 +324,7 @@ export const NoticePage: React.FC = () => {
                             ? 'bg-amber-100 text-amber-800'
                             : item.status === 'missing'
                             ? 'bg-rose-100 text-rose-800'
-                            : 'bg-gray-100 text-gray-600'
+                            : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)]'
                         }`}
                       >
                         {item.status}
@@ -341,15 +341,15 @@ export const NoticePage: React.FC = () => {
             </div>
 
             {/* Settlement Totals Card */}
-            <div className="rounded-xl border border-gray-200 bg-gray-50/80 p-3.5 space-y-2 text-xs">
-              <div className="flex justify-between items-center text-gray-600">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 space-y-2 text-xs">
+              <div className="flex justify-between items-center text-[var(--text-2)]">
                 <span>Security Deposit Held:</span>
-                <span className="font-bold text-gray-900">
+                <span className="font-bold text-[var(--text)]">
                   ₹{checkoutSummary.securityDeposit.toLocaleString('en-IN')}
                 </span>
               </div>
               {checkoutSummary.pendingRentDues > 0 && (
-                <div className="flex justify-between items-center text-gray-600">
+                <div className="flex justify-between items-center text-[var(--text-2)]">
                   <span>Pending Dues:</span>
                   <span className="font-bold text-rose-600">
                     -₹{checkoutSummary.pendingRentDues.toLocaleString('en-IN')}
@@ -357,15 +357,15 @@ export const NoticePage: React.FC = () => {
                 </div>
               )}
               {checkoutSummary.totalDeductions > 0 && (
-                <div className="flex justify-between items-center text-gray-600">
+                <div className="flex justify-between items-center text-[var(--text-2)]">
                   <span>Inventory Deductions:</span>
                   <span className="font-bold text-rose-600">
                     -₹{checkoutSummary.totalDeductions.toLocaleString('en-IN')}
                   </span>
                 </div>
               )}
-              <div className="pt-2 border-t border-gray-200 flex justify-between items-center font-bold">
-                <span className="text-gray-900">
+              <div className="pt-2 border-t border-[var(--border)] flex justify-between items-center font-bold">
+                <span className="text-[var(--text)]">
                   {checkoutSummary.isBalanceDue ? 'Balance Due:' : 'Net Refund Amount:'}
                 </span>
                 <span
@@ -384,12 +384,12 @@ export const NoticePage: React.FC = () => {
 
             {/* User Acknowledgment status or Actions */}
             {checkoutSummary.status === 'agreed' ? (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800 flex items-center gap-2">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3 text-xs text-emerald-800 flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
                 <span>You have accepted the inventory inspection and final refund settlement.</span>
               </div>
             ) : checkoutSummary.status === 'disputed' ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 space-y-1">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-3 text-xs text-amber-800 space-y-1">
                 <div className="flex items-center gap-2 font-bold">
                   <ShieldAlert className="h-4 w-4 text-amber-600 flex-shrink-0" />
                   <span>Dispute Recorded</span>
@@ -414,7 +414,7 @@ export const NoticePage: React.FC = () => {
                   type="button"
                   onClick={() => setDisputeModalOpen(true)}
                   disabled={acknowledging}
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 py-3 text-xs font-bold text-amber-900 hover:bg-amber-100 active:scale-95 transition-all disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/40 py-3 text-xs font-bold text-amber-900 hover:bg-amber-100 active:scale-95 transition-all disabled:opacity-50"
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-amber-700" />
                   <span>Raise Dispute</span>
@@ -426,15 +426,15 @@ export const NoticePage: React.FC = () => {
         </>
       ) : (
         /* Raise Notice Form */
-        <form onSubmit={handleRaiseNotice} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-3.5">
-          <div className="flex items-center gap-2 border-b border-gray-100 pb-2.5">
+        <form onSubmit={handleRaiseNotice} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-3.5">
+          <div className="flex items-center gap-2 border-b border-[var(--border)] pb-2.5">
             <Calendar className="h-5 w-5 text-primary" />
-            <h3 className="text-sm font-bold text-brandText">Submit Checkout Notice</h3>
+            <h3 className="text-sm font-bold text-[var(--text)]">Submit Checkout Notice</h3>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">
-              Expected Vacate Date <span className="font-normal text-gray-500">(Min. {noticeDays} days notice)</span>
+            <label className="text-xs font-bold text-[var(--text-2)] block mb-1">
+              Expected Vacate Date <span className="font-normal text-[var(--muted)]">(Min. {noticeDays} days notice)</span>
             </label>
             <NativeDatePicker
               value={vacateDate}
@@ -442,19 +442,19 @@ export const NoticePage: React.FC = () => {
               placeholder="dd/mm/yyyy"
               min={minVacateDate}
               required
-              className="w-full rounded-xl border border-gray-200 px-3 py-2 text-xs font-medium text-brandText bg-white focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20"
+              className="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--text)] bg-[var(--surface)] focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/20"
             />
-            <p className="text-[10px] text-gray-400 mt-1">
+            <p className="text-[10px] text-[var(--muted)] mt-1">
               Earliest allowed vacate date is {formatDateToDDMMYYYY(minVacateDate)} based on your PG notice rules.
             </p>
           </div>
 
           <div>
-            <label className="text-xs font-bold text-gray-700 block mb-1">Reason for Move Out</label>
+            <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Reason for Move Out</label>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3 py-2 text-xs font-medium text-brandText focus:border-primary focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
             >
               <option value="">Select reason...</option>
               <option value="job_relocation">Job Relocation</option>
@@ -467,8 +467,8 @@ export const NoticePage: React.FC = () => {
 
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="text-xs font-bold text-gray-700">Remarks or Feedback</label>
-              <span className={`text-[10px] tabular-nums font-mono ${remarks.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+              <label className="text-xs font-bold text-[var(--text-2)]">Remarks or Feedback</label>
+              <span className={`text-[10px] tabular-nums font-mono ${remarks.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                 {remarks.length}/254
               </span>
             </div>
@@ -478,7 +478,7 @@ export const NoticePage: React.FC = () => {
               value={remarks}
               onChange={(e) => setRemarks(e.target.value.slice(0, 254))}
               placeholder="Any additional information for the property manager..."
-              className="w-full rounded-xl border border-gray-200 p-2.5 text-xs font-medium text-brandText focus:border-primary focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border)] p-2.5 text-xs font-medium text-[var(--text)] focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -494,44 +494,33 @@ export const NoticePage: React.FC = () => {
       )}
 
       {/* Policy Details */}
-      <div className="rounded-2xl bg-gray-50 p-4 border border-gray-100 space-y-2 text-xs text-gray-600">
-        <h4 className="font-bold text-brandText flex items-center gap-1.5">
+      <div className="rounded-2xl bg-[var(--surface-2)] p-4 border border-[var(--border)] space-y-2 text-xs text-[var(--text-2)]">
+        <h4 className="font-bold text-[var(--text)] flex items-center gap-1.5">
           <AlertCircle className="h-4 w-4 text-primary" />
           Notice Period Policy
         </h4>
-        <ul className="list-disc list-inside space-y-1 text-[11px] text-gray-500">
+        <ul className="list-disc list-inside space-y-1 text-[11px] text-[var(--muted)]">
           <li>As per standard PG agreement, minimum 30 days notice is mandatory.</li>
           <li>Security deposit is calculated against room inspection and refunded after handover.</li>
         </ul>
       </div>
 
       {/* Raise Dispute Modal */}
-      {disputeModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl space-y-4 animate-scale-up">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-              <div className="flex items-center gap-2">
-                <ShieldAlert className="h-5 w-5 text-amber-600" />
-                <h3 className="text-sm font-bold text-gray-900">Dispute Inspection Item</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDisputeModalOpen(false)}
-                className="h-8 w-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-gray-600 leading-relaxed">
+      <BottomSheet
+        open={disputeModalOpen}
+        onClose={() => setDisputeModalOpen(false)}
+        title="Dispute Inspection Item"
+        subtitle="Describe your clarification for the owner"
+      >
+            <p className="text-xs text-[var(--text-2)] leading-relaxed">
               If an item was marked damaged or missing incorrectly, describe your clarification below. The owner will be notified to review the deduction before closing settlement.
             </p>
 
             <form onSubmit={handleDispute} className="space-y-3">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-bold text-gray-700">Clarification Details</label>
-                  <span className={`text-[10px] tabular-nums font-mono ${disputeText.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <label className="text-xs font-bold text-[var(--text-2)]">Clarification Details</label>
+                  <span className={`text-[10px] tabular-nums font-mono ${disputeText.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {disputeText.length}/254
                   </span>
                 </div>
@@ -541,7 +530,7 @@ export const NoticePage: React.FC = () => {
                   placeholder="e.g. The almirah key was already bent when I moved in, please check move-in photos."
                   value={disputeText}
                   onChange={(e) => setDisputeText(e.target.value.slice(0, 254))}
-                  className="w-full rounded-2xl border border-gray-200 p-3 text-xs focus:border-teal-600 focus:outline-none"
+                  className="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] p-3 text-xs focus:border-teal-600 focus:outline-none"
                   required
                 />
               </div>
@@ -550,7 +539,7 @@ export const NoticePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDisputeModalOpen(false)}
-                  className="flex-1 rounded-xl border border-gray-200 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+                  className="flex-1 rounded-xl border border-[var(--border)] py-2.5 text-xs font-semibold text-[var(--text-2)]"
                 >
                   Cancel
                 </button>
@@ -563,40 +552,20 @@ export const NoticePage: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
       {/* Notice Cancel Confirmation Dialog (TW-18) */}
-      {showCancelConfirmModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (!submitting) setShowCancelConfirmModal(false);
-          }}
-        >
-          <div
-            className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-2xl space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-700 font-bold shrink-0">
-                <AlertCircle className="h-5 w-5" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-gray-900">Cancel Notice Request?</h3>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  Are you sure you want to cancel your checkout notice? Your active PG stay will continue normally.
-                </p>
-              </div>
-            </div>
-
+      <BottomSheet
+        open={showCancelConfirmModal}
+        onClose={() => { if (!submitting) setShowCancelConfirmModal(false); }}
+        title="Cancel Notice Request?"
+        subtitle="Your active PG stay will continue normally."
+      >
             <div className="flex gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setShowCancelConfirmModal(false)}
                 disabled={submitting}
-                className="flex-1 rounded-xl border border-gray-200 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="flex-1 rounded-xl border border-[var(--border)] py-2.5 text-xs font-bold text-[var(--text-2)] disabled:opacity-50"
               >
                 Keep Notice
               </button>
@@ -610,9 +579,7 @@ export const NoticePage: React.FC = () => {
                 <span>Yes, Cancel</span>
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
     </div>
   );
 };

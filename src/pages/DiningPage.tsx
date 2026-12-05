@@ -212,15 +212,15 @@ export const DiningPage: React.FC = () => {
       type: 'Breakfast',
       icon: Coffee,
       slot: currentDayMenu.breakfast,
-      color: 'border-amber-200 bg-amber-50 text-amber-800',
-      badgeBg: 'bg-amber-50 text-amber-900 border-amber-200',
+      color: 'border-amber-200 bg-amber-50 dark:bg-amber-950/40 text-amber-800',
+      badgeBg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-900 border-amber-200',
     },
     {
       type: 'Lunch',
       icon: Sun,
       slot: currentDayMenu.lunch,
-      color: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-      badgeBg: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+      color: 'border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800',
+      badgeBg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 border-emerald-200',
     },
     {
       type: 'Dinner',
@@ -237,7 +237,7 @@ export const DiningPage: React.FC = () => {
       <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-brandText tap-target"
+          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back</span>
@@ -248,12 +248,12 @@ export const DiningPage: React.FC = () => {
             type="button"
             onClick={() => loadDining(true)}
             disabled={isRefreshing}
-            className="p-1.5 rounded-full text-gray-400 hover:text-brandText hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-full text-[var(--muted)] hover:text-brandText hover:bg-gray-100 transition-colors"
             title="Refresh Menu"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-primary' : ''}`} />
           </button>
-          <span className="max-w-[48vw] truncate rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-primary">
+          <span className="max-w-[48vw] truncate rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
             {propertyDetails?.property?.name || 'Mess Dining'}
           </span>
         </div>
@@ -272,7 +272,7 @@ export const DiningPage: React.FC = () => {
               className={`flex-shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-all tap-target flex items-center gap-1.5 ${
                 isSelected
                   ? 'bg-primary text-white shadow-sm'
-                  : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50'
               }`}
             >
               <span>{day.dayName}</span>
@@ -292,9 +292,9 @@ export const DiningPage: React.FC = () => {
 
       {/* Meal Slots Feed */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-12 rounded-2xl border border-gray-100 bg-white space-y-2">
+        <div className="flex flex-col items-center justify-center py-12 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-2">
           <Loader2 className="h-6 w-6 animate-spin text-primary" />
-          <p className="text-xs text-gray-400 font-medium">Loading food menu from PG manager...</p>
+          <p className="text-xs text-[var(--muted)] font-medium">Loading food menu from PG manager...</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -352,8 +352,8 @@ export const DiningPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <span className="flex items-center gap-1 text-[11px] text-gray-500 font-medium">
-                    <Clock className="h-3 w-3 text-gray-400" />
+                  <span className="flex items-center gap-1 text-[11px] text-[var(--muted)] font-medium">
+                    <Clock className="h-3 w-3 text-[var(--muted)]" />
                     {slot.slot.timeRange}
                   </span>
                 </div>
@@ -363,14 +363,14 @@ export const DiningPage: React.FC = () => {
                     {slot.slot.items.map((item, idx) => (
                       <span
                         key={idx}
-                        className="rounded-lg bg-gray-50 px-2.5 py-1 text-xs font-medium text-brandText border border-gray-100 hover:border-gray-200 transition-colors"
+                        className="rounded-lg bg-[var(--surface-2)] px-2.5 py-1 text-xs font-medium text-[var(--text)] border border-[var(--border)] hover:border-gray-200 transition-colors"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
                 ) : slot.slot.menuText ? (
-                  <p className="text-xs font-medium text-brandText pt-1 pl-0.5">
+                  <p className="text-xs font-medium text-[var(--text)] pt-1 pl-0.5">
                     {slot.slot.menuText}
                   </p>
                 ) : (
@@ -388,12 +388,12 @@ export const DiningPage: React.FC = () => {
       )}
 
       {/* Mess Guidelines */}
-      <div className="rounded-2xl bg-gray-50 p-4 border border-gray-100 space-y-2 text-xs text-gray-600">
-        <h4 className="font-bold text-brandText flex items-center gap-1.5">
+      <div className="rounded-2xl bg-[var(--surface-2)] p-4 border border-[var(--border)] space-y-2 text-xs text-[var(--text-2)]">
+        <h4 className="font-bold text-[var(--text)] flex items-center gap-1.5">
           <AlertCircle className="h-4 w-4 text-primary" />
           Mess Rules & Timings
         </h4>
-        <ul className="list-disc list-inside space-y-1 text-[11px] text-gray-500">
+        <ul className="list-disc list-inside space-y-1 text-[11px] text-[var(--muted)]">
           <li>Please inform the mess manager 2 hours before meal time if skipping.</li>
           <li>Outside food is permitted only in designated dining areas.</li>
           <li>Utensils must be placed on the return rack after dining.</li>

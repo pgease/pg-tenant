@@ -45,6 +45,12 @@ export const PgDetailPage: React.FC = () => {
       .then((data) => {
         setProperty(data);
         if (data.isBookmarked) setIsSaved(true);
+        try {
+          const sentTs = Number(localStorage.getItem(`pgease_inquiry_sent_${data.id}`) || 0);
+          if (sentTs && Date.now() - sentTs < 24 * 60 * 60 * 1000) {
+            setInquirySent(true);
+          }
+        } catch {}
       })
       .catch((err) => {
         console.error('Failed to load PG details:', err);
@@ -52,6 +58,31 @@ export const PgDetailPage: React.FC = () => {
       })
       .finally(() => setLoading(false));
   }, [idOrSlug]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !property?.id || inquirySent || inquirySending) return;
+    let pendingId: string | null = null;
+    try {
+      pendingId = sessionStorage.getItem('pgease_pending_inquiry');
+    } catch {}
+    if (pendingId === property.id) {
+      try {
+        sessionStorage.removeItem('pgease_pending_inquiry');
+      } catch {}
+      setInquirySending(true);
+      searchService
+        .sendInquiry(property.id)
+        .then(() => {
+          setInquirySent(true);
+          try {
+            localStorage.setItem(`pgease_inquiry_sent_${property.id}`, String(Date.now()));
+          } catch {}
+          toast({ title: 'Inquiry sent', description: 'The owner will contact you on your registered number.' });
+        })
+        .catch(() => {})
+        .finally(() => setInquirySending(false));
+    }
+  }, [isAuthenticated, property?.id, inquirySent, inquirySending]);
 
   const handleShare = async () => {
     const slug = property?.slug || idOrSlug;
@@ -94,7 +125,7 @@ export const PgDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-28 text-brandText-muted">
+      <div className="flex flex-col items-center justify-center py-28 text-[var(--muted)]">
         <Loader2 className="h-10 w-10 animate-spin text-primary mb-3" />
         <p className="text-xs font-semibold">Loading PG details & pricing...</p>
       </div>
@@ -103,10 +134,10 @@ export const PgDetailPage: React.FC = () => {
 
   if (error || !property) {
     return (
-      <div className="rounded-3xl border border-dashed border-gray-200 bg-white p-8 text-center space-y-4 pt-16">
+      <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)] p-8 text-center space-y-4 pt-16">
         <AlertCircle className="h-12 w-12 text-amber-500 mx-auto" />
-        <h2 className="text-base font-bold text-brandText">Property Not Available</h2>
-        <p className="text-xs text-brandText-muted max-w-xs mx-auto">
+        <h2 className="text-base font-bold text-[var(--text)]">Property Not Available</h2>
+        <p className="text-xs text-[var(--muted)] max-w-xs mx-auto">
           {error || 'This property may have been unpublished by the owner or removed from public listing.'}
         </p>
         <button
@@ -144,9 +175,9 @@ export const PgDetailPage: React.FC = () => {
   const fourPrice = property.fourSharingPrice || pricing?.fourSharing?.withFood || pricing?.fourSharing?.withoutFood;
 
   const sharingTiers = [
-    { key: 'single', label: '1 Sharing (Single)', base: singlePrice, variants: pricing?.single, tone: 'bg-teal-50/60 border-teal-100/80 text-[#008080] dark:bg-teal-950/40 dark:border-teal-800/60 dark:text-teal-200' },
-    { key: 'double', label: '2 Sharing (Double)', base: doublePrice, variants: pricing?.double, tone: 'bg-amber-50/60 border-amber-100/80 text-amber-700 dark:bg-amber-950/40 dark:border-amber-800/60 dark:text-amber-200' },
-    { key: 'triple', label: '3 Sharing (Triple)', base: triplePrice, variants: pricing?.triple, tone: 'bg-slate-50 border-slate-200/80 text-slate-700 dark:bg-slate-800/80 dark:border-slate-700 dark:text-slate-200' },
+    { key: 'single', label: '1 Sharing (Single)', base: singlePrice, variants: pricing?.single, tone: 'bg-teal-50 dark:bg-teal-950/50 border-teal-100/80 text-[#008080] dark:bg-teal-950/40 dark:border-teal-800/60 dark:text-teal-200' },
+    { key: 'double', label: '2 Sharing (Double)', base: doublePrice, variants: pricing?.double, tone: 'bg-amber-50 dark:bg-amber-950/40 border-amber-100/80 text-amber-700 dark:bg-amber-950/40 dark:border-amber-800/60 dark:text-amber-200' },
+    { key: 'triple', label: '3 Sharing (Triple)', base: triplePrice, variants: pricing?.triple, tone: 'bg-[var(--surface-2)] border-slate-200/80 text-[var(--text-2)] dark:bg-slate-800/80 dark:border-slate-700 dark:text-slate-200' },
     { key: 'fourSharing', label: '4 Sharing (Four)', base: fourPrice, variants: pricing?.fourSharing, tone: 'bg-indigo-50/60 border-indigo-100/80 text-indigo-700 dark:bg-indigo-950/40 dark:border-indigo-800/60 dark:text-indigo-200' },
   ].filter((t) => Boolean(t.base || t.variants?.withFood || t.variants?.withoutFood || t.variants?.withAc || t.variants?.withoutAc));
 
@@ -202,7 +233,7 @@ export const PgDetailPage: React.FC = () => {
       <div className="flex items-center justify-between">
         <button
           onClick={() => navigate(-1)}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-brandText hover:bg-gray-200 active:scale-95 transition-all tap-target"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1E293B] text-[var(--text)] hover:bg-gray-200 active:scale-95 transition-all tap-target"
           title="Back"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -211,7 +242,7 @@ export const PgDetailPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleShare}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-brandText hover:bg-gray-200 active:scale-95 transition-all tap-target"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 dark:bg-[#1E293B] text-[var(--text)] hover:bg-gray-200 active:scale-95 transition-all tap-target"
             title="Share PG"
           >
             {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Share2 className="h-4 w-4" />}
@@ -222,7 +253,7 @@ export const PgDetailPage: React.FC = () => {
             className={`flex h-10 w-10 items-center justify-center rounded-full transition-all active:scale-95 tap-target ${
               isSaved
                 ? 'bg-primary text-white shadow-sm'
-                : 'bg-gray-100 text-brandText hover:bg-gray-200'
+                : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text)] hover:bg-gray-200'
             }`}
             title="Save PG"
           >
@@ -232,8 +263,8 @@ export const PgDetailPage: React.FC = () => {
       </div>
 
       {/* 2. Photo Gallery Carousel */}
-      <div className="relative overflow-hidden rounded-3xl bg-gray-100 shadow-md">
-        <div className="h-64 w-full flex items-center justify-center bg-gray-100">
+      <div className="relative overflow-hidden rounded-3xl bg-gray-100 dark:bg-[#1E293B] shadow-md">
+        <div className="h-64 w-full flex items-center justify-center bg-gray-100 dark:bg-[#1E293B]">
           {photos.length > 0 ? (
             <img
               src={photos[activePhotoIndex]}
@@ -241,7 +272,7 @@ export const PgDetailPage: React.FC = () => {
               className="h-full w-full object-cover transition-all duration-300"
             />
           ) : (
-            <div className="flex flex-col items-center justify-center text-gray-400 p-8 text-center">
+            <div className="flex flex-col items-center justify-center text-[var(--muted)] p-8 text-center">
               <Building className="h-16 w-16 mb-2 text-gray-300" />
               <span className="text-xs font-semibold">No property photos uploaded by owner</span>
             </div>
@@ -278,23 +309,23 @@ export const PgDetailPage: React.FC = () => {
       {/* 3. Title & Basic Info */}
       <div className="space-y-2">
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-primary">
+          <span className="flex items-center gap-1 rounded-full bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 text-xs font-bold text-primary">
             <ShieldCheck className="h-3.5 w-3.5" />
             Verified Listing
           </span>
 
           {property.pgTypeName && (
-            <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-brandText capitalize">
+            <span className="rounded-full bg-gray-100 dark:bg-[#1E293B] px-2.5 py-0.5 text-xs font-semibold text-[var(--text)] capitalize">
               {property.pgTypeName}
             </span>
           )}
 
           {property.averageRating ? (
-            <div className="ml-auto flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg">
+            <div className="ml-auto flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 dark:bg-amber-950/40 px-2 py-0.5 rounded-lg">
               <Star className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
               <span>{property.averageRating.toFixed(1)}</span>
               {property.noOfRatings ? (
-                <span className="text-[10px] text-brandText-muted">
+                <span className="text-[10px] text-[var(--muted)]">
                   ({property.noOfRatings})
                 </span>
               ) : null}
@@ -302,18 +333,18 @@ export const PgDetailPage: React.FC = () => {
           ) : null}
         </div>
 
-        <h1 className="text-2xl font-black tracking-tight text-brandText leading-tight">
+        <h1 className="text-2xl font-black tracking-tight text-[var(--text)] leading-tight">
           {property.name}
         </h1>
 
-        <p className="flex items-start gap-1 text-xs text-brandText-muted leading-relaxed">
+        <p className="flex items-start gap-1 text-xs text-[var(--muted)] leading-relaxed">
           <MapPin className="h-4 w-4 flex-shrink-0 text-primary mt-0.5" />
           <span>{property.address || property.locality || property.cityName || property.city || ''}</span>
         </p>
 
         {/* Embedded Google Map Preview & Directions */}
         <div className="pt-2 space-y-2">
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 h-44 w-full">
+          <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-gray-100 dark:bg-[#1E293B] h-44 w-full">
             <iframe
               title={`${property.name} location map`}
               src={mapEmbedUrl}
@@ -336,12 +367,12 @@ export const PgDetailPage: React.FC = () => {
 
       {/* 4. Room Sharing Rent Tiers (With/Without Food, With/Without AC) */}
       {sharingTiers.length > 0 ? (
-        <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
               Rent by Sharing Type
             </h3>
-            <span className="text-[11px] font-semibold text-[#008080] bg-teal-50 px-2.5 py-0.5 rounded-full border border-teal-100">
+            <span className="text-[11px] font-semibold text-[#008080] bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 rounded-full border border-teal-100">
               Monthly Rent
             </span>
           </div>
@@ -355,7 +386,7 @@ export const PgDetailPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold">{tier.label}</span>
                     {tier.base && (
-                      <span className="text-sm font-black text-brandText">
+                      <span className="text-sm font-black text-[var(--text)]">
                         ₹{Number(tier.base).toLocaleString('en-IN')}/mo
                       </span>
                     )}
@@ -364,26 +395,26 @@ export const PgDetailPage: React.FC = () => {
                     <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-black/5 text-[11px]">
                       {v.withFood ? (
                         <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
-                          <span className="text-gray-600">With Food</span>
-                          <span className="font-bold text-gray-900">₹{Number(v.withFood).toLocaleString('en-IN')}</span>
+                          <span className="text-[var(--text-2)]">With Food</span>
+                          <span className="font-bold text-[var(--text)]">₹{Number(v.withFood).toLocaleString('en-IN')}</span>
                         </div>
                       ) : null}
                       {v.withoutFood ? (
                         <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
-                          <span className="text-gray-600">Without Food</span>
-                          <span className="font-bold text-gray-900">₹{Number(v.withoutFood).toLocaleString('en-IN')}</span>
+                          <span className="text-[var(--text-2)]">Without Food</span>
+                          <span className="font-bold text-[var(--text)]">₹{Number(v.withoutFood).toLocaleString('en-IN')}</span>
                         </div>
                       ) : null}
                       {v.withAc ? (
                         <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
-                          <span className="text-gray-600">With AC</span>
-                          <span className="font-bold text-gray-900">₹{Number(v.withAc).toLocaleString('en-IN')}</span>
+                          <span className="text-[var(--text-2)]">With AC</span>
+                          <span className="font-bold text-[var(--text)]">₹{Number(v.withAc).toLocaleString('en-IN')}</span>
                         </div>
                       ) : null}
                       {v.withoutAc ? (
                         <div className="flex items-center justify-between bg-white/80 rounded-lg px-2 py-1">
-                          <span className="text-gray-600">Without AC</span>
-                          <span className="font-bold text-gray-900">₹{Number(v.withoutAc).toLocaleString('en-IN')}</span>
+                          <span className="text-[var(--text-2)]">Without AC</span>
+                          <span className="font-bold text-[var(--text)]">₹{Number(v.withoutAc).toLocaleString('en-IN')}</span>
                         </div>
                       ) : null}
                     </div>
@@ -396,16 +427,16 @@ export const PgDetailPage: React.FC = () => {
       ) : null}
 
       {/* 5. Amenities & Facilities */}
-      <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
-        <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-3">
+        <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
           Amenities & Facilities
         </h3>
 
         {uniqueAmenities.length > 0 ? (
           <div className="grid grid-cols-2 gap-2.5">
             {uniqueAmenities.map((label, idx) => (
-              <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-brandText">
-                <div className="h-6 w-6 rounded-lg bg-teal-50 flex items-center justify-center text-primary flex-shrink-0">
+              <div key={idx} className="flex items-center gap-2 text-xs font-semibold text-[var(--text)]">
+                <div className="h-6 w-6 rounded-lg bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary flex-shrink-0">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
                 <span>{label}</span>
@@ -413,25 +444,25 @@ export const PgDetailPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <p className="text-xs text-gray-400">Amenities details available upon inquiry with property owner.</p>
+          <p className="text-xs text-[var(--muted)]">Amenities details available upon inquiry with property owner.</p>
         )}
       </div>
 
       {/* 6. PG Guidelines & Restrictions */}
       {(uniqueRestrictions.length > 0 || property.gateClosingTime) && (
-        <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-2.5">
-          <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-2.5">
+          <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
             PG Guidelines & Restrictions
           </h3>
-          <div className="space-y-1.5 text-xs text-brandText-muted">
+          <div className="space-y-1.5 text-xs text-[var(--muted)]">
             {property.gateClosingTime && (
-              <div className="flex items-center gap-2 text-amber-800 font-semibold bg-amber-50 p-2.5 rounded-xl">
+              <div className="flex items-center gap-2 text-amber-800 font-semibold bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl">
                 <Clock className="h-4 w-4 flex-shrink-0 text-amber-700" />
                 <span>Curfew: Gate closes at {property.gateClosingTime}</span>
               </div>
             )}
             {uniqueRestrictions.map((rule, i) => (
-              <p key={i} className="text-gray-700 font-medium">• {rule}</p>
+              <p key={i} className="text-[var(--text-2)] font-medium">• {rule}</p>
             ))}
           </div>
         </div>
@@ -439,15 +470,15 @@ export const PgDetailPage: React.FC = () => {
 
       {/* 7. Nearby Places */}
       {nearbyPlaces.length > 0 && (
-        <div className="rounded-3xl border border-gray-100 bg-white p-5 shadow-card-soft space-y-3">
-          <h3 className="text-xs font-bold text-brandText uppercase tracking-wider">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-3">
+          <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
             Nearby Places
           </h3>
           <div className="flex flex-wrap gap-2">
             {nearbyPlaces.map((place, idx) => (
               <span
                 key={idx}
-                className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-teal-50/60 px-3 py-1.5 text-xs font-semibold text-[#005F5F]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-teal-100 bg-teal-50 dark:bg-teal-950/50 px-3 py-1.5 text-xs font-semibold text-[#005F5F]"
               >
                 <MapPin className="h-3.5 w-3.5 text-[#008080]" />
                 {typeof place === 'string' ? place : (place as any)?.name || String(place)}
@@ -466,6 +497,7 @@ export const PgDetailPage: React.FC = () => {
               disabled={inquirySending || inquirySent}
               onClick={async () => {
                 if (!isAuthenticated) {
+                  try { sessionStorage.setItem('pgease_pending_inquiry', property.id); } catch {}
                   navigate(`/login?redirect=${encodeURIComponent(`/pg/${property.slug || idOrSlug}`)}`);
                   return;
                 }
@@ -473,6 +505,7 @@ export const PgDetailPage: React.FC = () => {
                 try {
                   await searchService.sendInquiry(property.id);
                   setInquirySent(true);
+                  try { localStorage.setItem(`pgease_inquiry_sent_${property.id}`, String(Date.now())); } catch {}
                   toast({ title: 'Inquiry sent', description: 'The owner will reach out to you shortly.' });
                 } catch (err: any) {
                   toast({
@@ -516,6 +549,7 @@ export const PgDetailPage: React.FC = () => {
               disabled={inquirySending || inquirySent}
               onClick={async () => {
                 if (!isAuthenticated) {
+                  try { sessionStorage.setItem('pgease_pending_inquiry', property.id); } catch {}
                   navigate(`/login?redirect=${encodeURIComponent(`/pg/${property.slug || idOrSlug}`)}`);
                   return;
                 }
@@ -523,6 +557,7 @@ export const PgDetailPage: React.FC = () => {
                 try {
                   await searchService.sendInquiry(property.id);
                   setInquirySent(true);
+                  try { localStorage.setItem(`pgease_inquiry_sent_${property.id}`, String(Date.now())); } catch {}
                   toast({ title: 'Inquiry sent', description: 'The owner will contact you on your registered number.' });
                 } catch (err: any) {
                   toast({
@@ -536,7 +571,7 @@ export const PgDetailPage: React.FC = () => {
               }}
               className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3 text-xs font-bold text-white shadow-md active:scale-95 transition-all tap-target disabled:opacity-75"
             >
-              {inquirySending ? 'Sending...' : inquirySent ? 'Inquiry sent ✓' : 'Send Inquiry'}
+              {inquirySending ? 'Sending...' : inquirySent ? 'Inquiry sent ✓ – owner will contact you' : 'Send Inquiry'}
             </button>
             <p className="text-center text-[11px] font-medium text-gray-500 dark:text-[#94A3B8]">
               The owner will contact you on your registered number.

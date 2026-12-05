@@ -54,12 +54,25 @@ export const AppLayout: React.FC = () => {
       const kbOpen = vv ? vv.height < window.innerHeight * 0.82 : false;
       document.body.classList.toggle('keyboard-open', kbOpen);
     };
+    const kb = (window as any).Capacitor?.Plugins?.Keyboard;
+    let showSub: any;
+    let hideSub: any;
+    if (kb?.addListener) {
+      Promise.resolve(kb.addListener('keyboardWillShow', () => document.body.classList.add('keyboard-open'))).then((s) => {
+        showSub = s;
+      }).catch(() => {});
+      Promise.resolve(kb.addListener('keyboardWillHide', () => document.body.classList.remove('keyboard-open'))).then((s) => {
+        hideSub = s;
+      }).catch(() => {});
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.visualViewport?.addEventListener('resize', onViewportResize);
     return () => {
       unsubTheme();
       window.removeEventListener('scroll', onScroll);
       window.visualViewport?.removeEventListener('resize', onViewportResize);
+      try { showSub?.remove?.(); } catch {}
+      try { hideSub?.remove?.(); } catch {}
       document.body.classList.remove('keyboard-open');
     };
   }, []);
@@ -178,33 +191,33 @@ export const AppLayout: React.FC = () => {
 
               {/* Resident Profile Snapshot or Guest Card */}
               {isAuthenticated ? (
-                <div className="rounded-2xl border border-gray-100 bg-white p-3.5 shadow-2xs space-y-1">
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-2xs space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-teal-700 uppercase tracking-wider">Resident</span>
                     {propertyDetails?.room?.roomNumber && (
-                      <span className="text-[10px] font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] font-bold text-[var(--muted)] bg-gray-100 dark:bg-[#1E293B] px-2 py-0.5 rounded-full">
                         Room {propertyDetails.room.roomNumber}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-bold text-gray-900 truncate">
+                  <p className="text-sm font-bold text-[var(--text)] truncate">
                     {tenant?.name || 'Active Resident'}
                   </p>
                   {maskedPhone && (
-                    <p className="text-[11px] text-gray-400 font-mono">
+                    <p className="text-[11px] text-[var(--muted)] font-mono">
                       {maskedPhone}
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-teal-100 bg-teal-50/60 p-3.5 space-y-2.5">
+                <div className="rounded-2xl border border-teal-100 bg-teal-50 dark:bg-teal-950/50 p-3.5 space-y-2.5">
                   <div className="flex items-center gap-2.5">
                     <div className="h-8 w-8 rounded-full bg-[#008080] text-white flex items-center justify-center font-bold text-xs shadow-xs">
                       G
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-gray-900 truncate">Guest Explorer</p>
-                      <p className="text-[10px] text-gray-500 truncate">Browse verified PGs</p>
+                      <p className="text-xs font-bold text-[var(--text)] truncate">Guest Explorer</p>
+                      <p className="text-[10px] text-[var(--muted)] truncate">Browse verified PGs</p>
                     </div>
                   </div>
                   <button
@@ -230,7 +243,7 @@ export const AppLayout: React.FC = () => {
                         `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                           isActive
                             ? 'bg-[#008080] text-white shadow-sm'
-                            : 'text-gray-600 hover:bg-white hover:text-gray-900'
+                            : 'text-[var(--text-2)] hover:bg-white hover:text-gray-900'
                         }`
                       }
                     >
@@ -255,7 +268,7 @@ export const AppLayout: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="pt-4 border-t border-gray-100">
+              <div className="pt-4 border-t border-[var(--border)]">
                 <button
                   type="button"
                   onClick={() => navigate('/login')}

@@ -12,8 +12,9 @@ export const RoomDetailsPage: React.FC = () => {
   const stay = (propertyDetails as any)?.roomTenant || (propertyDetails as any)?.tenancy || {};
   const property = (propertyDetails as any)?.property || {};
   const bedNumber = bed?.bedNumber || stay?.bedNumber;
-  const floorVal = room?.floorName ?? (room?.floor != null ? `Floor ${room.floor}` : room?.floorNumber != null ? `Floor ${room.floorNumber}` : null);
-  const blockVal = room?.block || room?.blockName || null;
+  const rawFloor = String(room?.floorName ?? room?.floor ?? (room?.floorNumber != null ? room.floorNumber : '')).trim();
+  const floorVal = rawFloor ? (/^\d+$/.test(rawFloor) ? `Floor ${rawFloor}` : rawFloor) : null;
+  const blockVal = String(room?.block || room?.blockName || '').trim() || null;
   const floorBlockDisplay = [floorVal, blockVal].filter(Boolean).join(' · ') || '—';
   const sharingDisplay =
     room?.sharingType ||
@@ -85,7 +86,7 @@ export const RoomDetailsPage: React.FC = () => {
                 <IndianRupee className="h-3.5 w-3.5 text-[#008080]" /> Monthly Rent
               </span>
               <p className="font-bold text-gray-900 dark:text-[#F1F5F9]">
-                ₹{Number(stay?.rentAmount || room?.rentPerBed || 0).toLocaleString('en-IN')}/mo
+                ₹{Number(stay?.rentAmount || room?.monthlyRent || 0).toLocaleString('en-IN')}/mo
               </p>
             </div>
           </div>
@@ -125,7 +126,7 @@ export const RoomDetailsPage: React.FC = () => {
                 <p className="text-[11px] text-gray-500 dark:text-[#94A3B8]">See co-residents sharing your room</p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
+            <ChevronRight className="h-4 w-4 text-[var(--muted)]" />
           </button>
         </div>
       )}

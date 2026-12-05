@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { BottomSheet } from '../shared/UiKit';
 import {
-  X,
   CreditCard,
   QrCode,
   Copy,
@@ -406,43 +406,26 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   const displayBank = settlement.bankName || settlement.settlementBankName;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="sheet-full flex flex-col w-full max-w-lg max-h-[100dvh] sm:max-h-[92dvh] rounded-none sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 bg-white shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-teal-50 flex items-center justify-center text-primary border border-teal-100/80 shadow-xs">
-              <CreditCard className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-brandText">Pay Rent & Dues</h2>
-                <span className="rounded-full bg-teal-100/70 px-2 py-0.5 text-[10px] font-bold text-teal-800">
-                  {dues?.period?.label || 'Current Stay'}
-                </span>
-              </div>
-              <p className="text-[11px] text-brandText-muted mt-0.5">Secure payment & rent receipt desk</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText hover:bg-gray-200 transition-colors tap-target"
-            aria-label="Close"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <BottomSheet
+      open={isOpen}
+      onClose={onClose}
+      title={`Pay Rent & Dues (${dues?.period?.label || 'Current Stay'})`}
+      subtitle="Secure payment & rent receipt desk"
+      icon={
+        <div className="h-9 w-9 rounded-2xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary border border-teal-100/80 dark:border-teal-800/50 shrink-0">
+          <CreditCard className="h-4 w-4" />
         </div>
-
+      }
+    >
         {/* Content Container */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <div className="space-y-4">
           {/* Amount Due Card */}
           <div className="rounded-2xl bg-gradient-to-br from-teal-500/10 via-emerald-50/40 to-white dark:from-teal-500/15 dark:via-[#1F2937] dark:to-[#111827] p-4 border border-teal-200/80 dark:border-teal-800/50 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-[11px] font-bold text-teal-800 uppercase tracking-wider">
                 Total Selected Payable
               </span>
-              <p className="text-2xl font-black text-brandText mt-0.5 tracking-tight">
+              <p className="text-2xl font-black text-[var(--text)] mt-0.5 tracking-tight">
                 ₹{payableAmount.toLocaleString('en-IN')}
               </p>
             </div>
@@ -455,9 +438,9 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
           </div>
 
           {/* Interactive Itemized Selection Checklist */}
-          <div className="rounded-2xl border border-gray-200/80 bg-gray-50/70 p-3.5 space-y-2.5 text-xs">
+          <div className="rounded-2xl border border-gray-200/80 bg-[var(--surface-2)] p-3.5 space-y-2.5 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-brandText font-bold text-xs uppercase tracking-wider">
+              <span className="text-[var(--text)] font-bold text-xs uppercase tracking-wider">
                 Select Items to Pay
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -469,7 +452,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     setIncludeSecurity(effectiveSecurity > 0);
                     setIncludeMisc(effectiveMisc > 0);
                   }}
-                  className="text-[10px] font-bold text-primary hover:underline px-2 py-0.5 rounded bg-white border border-gray-200 shadow-2xs"
+                  className="text-[10px] font-bold text-primary hover:underline px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] shadow-2xs"
                 >
                   Select All
                 </button>
@@ -479,7 +462,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                   className={`text-[10px] font-bold px-2 py-0.5 rounded border transition-all ${
                     isCustomAmount
                       ? 'bg-primary text-white border-primary shadow-2xs'
-                      : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-100 shadow-2xs'
+                      : 'bg-[var(--surface)] text-[var(--text-2)] border-[var(--border)] hover:bg-gray-100 shadow-2xs'
                   }`}
                 >
                   Custom Amount
@@ -489,23 +472,23 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
             {/* Custom Amount Field (if toggled) */}
             {isCustomAmount ? (
-              <div className="p-3 bg-white rounded-xl border border-teal-200 space-y-1.5 animate-fade-in">
+              <div className="p-3 bg-[var(--surface)] rounded-xl border border-teal-200 space-y-1.5 animate-fade-in">
                 <label className="text-[11px] font-bold text-teal-900 flex items-center justify-between">
                   <span>Enter Custom Due / Partial Amount (₹)</span>
-                  <span className="text-[10px] text-gray-400 font-normal">e.g. ₹5,000</span>
+                  <span className="text-[10px] text-[var(--muted)] font-normal">e.g. ₹5,000</span>
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-sm font-bold text-gray-400">₹</span>
+                  <span className="absolute left-3 top-2.5 text-sm font-bold text-[var(--muted)]">₹</span>
                   <input
                     type="number"
                     min="1"
                     placeholder="Enter amount to pay"
                     value={customAmountVal}
                     onChange={(e) => setCustomAmountVal(e.target.value)}
-                    className="w-full pl-8 pr-3 py-2 rounded-lg border border-gray-200 text-sm font-black text-brandText focus:border-primary focus:outline-none"
+                    className="w-full pl-8 pr-3 py-2 rounded-lg border border-[var(--border)] text-sm font-black text-[var(--text)] focus:border-primary focus:outline-none"
                   />
                 </div>
-                <p className="text-[10px] text-gray-500">
+                <p className="text-[10px] text-[var(--muted)]">
                   Use this to clear custom security deposit, partial rent, or agreed utility balance.
                 </p>
               </div>
@@ -517,26 +500,26 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     onClick={() => setIncludeRent(!includeRent)}
                     className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
                       includeRent
-                        ? 'bg-white border-teal-500 shadow-xs'
-                        : 'bg-white/60 border-gray-200 opacity-60 hover:opacity-100'
+                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
+                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                        includeRent ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-white'
+                        includeRent ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
                       }`}>
                         {includeRent && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
                           <Home className="h-3.5 w-3.5 text-primary" />
-                          <span className="font-bold text-brandText">{dues?.lineItems?.rent?.title || 'Monthly Room Rent'}</span>
+                          <span className="font-bold text-[var(--text)]">{dues?.lineItems?.rent?.title || 'Monthly Room Rent'}</span>
                         </div>
-                        <span className="text-[10px] text-gray-400 block">{dues?.period?.label || 'Current Month'} cycle</span>
+                        <span className="text-[10px] text-[var(--muted)] block">{dues?.period?.label || 'Current Month'} cycle</span>
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="font-black text-brandText block">₹{effectiveRent.toLocaleString('en-IN')}</span>
+                      <span className="font-black text-[var(--text)] block">₹{effectiveRent.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${dues?.status === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {dues?.status === 'paid' ? 'Paid ✓' : 'Due'}
                       </span>
@@ -550,26 +533,26 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     onClick={() => setIncludeSecurity(!includeSecurity)}
                     className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
                       includeSecurity
-                        ? 'bg-white border-teal-500 shadow-xs'
-                        : 'bg-white/60 border-gray-200 opacity-60 hover:opacity-100'
+                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
+                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                        includeSecurity ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-white'
+                        includeSecurity ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
                       }`}>
                         {includeSecurity && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
                           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-                          <span className="font-bold text-brandText">{dues?.lineItems?.securityDeposit?.title || 'Security Deposit'}</span>
+                          <span className="font-bold text-[var(--text)]">{dues?.lineItems?.securityDeposit?.title || 'Security Deposit'}</span>
                         </div>
-                        <span className="text-[10px] text-gray-400 block">Refundable caution deposit</span>
+                        <span className="text-[10px] text-[var(--muted)] block">Refundable caution deposit</span>
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="font-black text-brandText block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
+                      <span className="font-black text-[var(--text)] block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${isSecurityPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {isSecurityPaid ? 'Secured ✓' : 'Deposit Due'}
                       </span>
@@ -592,22 +575,22 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                       }}
                       className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
                         includeMisc
-                          ? 'bg-white border-teal-500 shadow-xs'
-                          : 'bg-white/60 border-gray-200 opacity-60 hover:opacity-100'
+                          ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
+                          : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                          includeMisc ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-white'
+                          includeMisc ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
                         }`}>
                           {includeMisc && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                         </div>
                         <div>
                           <div className="flex items-center gap-1.5">
                             <Zap className="h-3.5 w-3.5 text-amber-500" />
-                            <span className="font-bold text-brandText">{dues?.lineItems?.miscellaneous?.title || 'Utilities & Maintenance'}</span>
+                            <span className="font-bold text-[var(--text)]">{dues?.lineItems?.miscellaneous?.title || 'Utilities & Maintenance'}</span>
                           </div>
-                          <span className="text-[10px] text-gray-400 block">
+                          <span className="text-[10px] text-[var(--muted)] block">
                             {individualDues.length > 0
                               ? `${selectedDueIds.length} of ${individualDues.length} item(s) selected`
                               : (dues?.lineItems?.miscellaneous?.description || 'Electricity & maintenance dues')}
@@ -615,7 +598,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         </div>
                       </div>
                       <div className="text-right">
-                        <span className="font-black text-brandText block">
+                        <span className="font-black text-[var(--text)] block">
                           ₹{(individualDues.length > 0 && includeMisc ? selectedMiscAmount : effectiveMisc).toLocaleString('en-IN')}
                         </span>
                         <span className="text-[10px] font-bold text-amber-600">Pending</span>
@@ -642,22 +625,22 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                               }}
                               className={`flex items-center justify-between p-2 rounded-xl border text-[11px] cursor-pointer transition-all ${
                                 isSelected
-                                  ? 'bg-amber-50/70 border-amber-300 shadow-2xs'
-                                  : 'bg-white border-gray-200 opacity-60 hover:opacity-100'
+                                  ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 shadow-2xs'
+                                  : 'bg-[var(--surface)] border-[var(--border)] opacity-60 hover:opacity-100'
                               }`}
                             >
                               <div className="flex items-center gap-2">
                                 <div className={`flex h-4 w-4 items-center justify-center rounded border transition-all ${
-                                  isSelected ? 'bg-amber-500 border-amber-500 text-white' : 'border-gray-300 bg-white'
+                                  isSelected ? 'bg-amber-500 border-amber-500 text-white' : 'border-gray-300 bg-[var(--surface)]'
                                 }`}>
                                   {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                                 </div>
                                 <div>
-                                  <span className="font-bold text-brandText">{d.title}</span>
-                                  <span className="text-[10px] text-gray-400 block">{d.type}</span>
+                                  <span className="font-bold text-[var(--text)]">{d.title}</span>
+                                  <span className="text-[10px] text-[var(--muted)] block">{d.type}</span>
                                 </div>
                               </div>
-                              <span className="font-black text-brandText">₹{d.amount.toLocaleString('en-IN')}</span>
+                              <span className="font-black text-[var(--text)]">₹{d.amount.toLocaleString('en-IN')}</span>
                             </div>
                           );
                         })}
@@ -671,12 +654,12 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
           {/* Submission Success View */}
           {submissionSuccess ? (
-            <div className="rounded-2xl bg-teal-50 p-6 text-center border border-teal-200 animate-fade-in space-y-2">
+            <div className="rounded-2xl bg-teal-50 dark:bg-teal-950/50 p-6 text-center border border-teal-200 animate-fade-in space-y-2">
               <CheckCircle2 className="h-14 w-14 text-primary mx-auto" />
-              <h3 className="text-base font-bold text-brandText">
+              <h3 className="text-base font-bold text-[var(--text)]">
                 {successType === 'cash' ? 'Cash Payment Submitted!' : 'Payment Submitted for Verification!'}
               </h3>
-              <p className="text-xs text-brandText-muted max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-[var(--muted)] max-w-sm mx-auto leading-relaxed">
                 {successType === 'cash'
                   ? 'Your cash payment report has been sent to the PG manager. Once confirmed, your rent register and digital receipt will be updated automatically.'
                   : 'Your owner has been notified with your UTR reference. The rent register will update once reconciled.'}
@@ -686,7 +669,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
             <>
               {/* Error banner */}
               {errorMessage && (
-                <div className="flex items-center gap-2 rounded-xl bg-red-50 p-3 text-xs text-red-700 border border-red-200 animate-fade-in">
+                <div className="flex items-center gap-2 rounded-xl bg-red-50 dark:bg-red-950/40 p-3 text-xs text-red-700 border border-red-200 animate-fade-in">
                   <AlertCircle className="h-4 w-4 flex-shrink-0 text-red-500" />
                   <span>{errorMessage}</span>
                 </div>
@@ -697,24 +680,24 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 <div className="space-y-4 animate-fade-in">
                   {gatewayConfig.available ? (
                     <>
-                      <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-xs space-y-3">
+                      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-xs space-y-3">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-brandText-muted">Payment Method</span>
-                          <span className="font-bold text-brandText flex items-center gap-1">
+                          <span className="text-[var(--muted)]">Payment Method</span>
+                          <span className="font-bold text-[var(--text)] flex items-center gap-1">
                             <Sparkles className="h-3.5 w-3.5 text-primary" />
                             Easebuzz Instant UPI
                           </span>
                         </div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-brandText-muted">Supported UPI Apps</span>
-                          <span className="font-medium text-brandText">GPay • PhonePe • Paytm • BHIM</span>
+                          <span className="text-[var(--muted)]">Supported UPI Apps</span>
+                          <span className="font-medium text-[var(--text)]">GPay • PhonePe • Paytm • BHIM</span>
                         </div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-brandText-muted">Settlement</span>
-                          <span className="font-medium text-brandText">Direct to PG Owner Bank Account</span>
+                          <span className="text-[var(--muted)]">Settlement</span>
+                          <span className="font-medium text-[var(--text)]">Direct to PG Owner Bank Account</span>
                         </div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-brandText-muted">Convenience Fee</span>
+                          <span className="text-[var(--muted)]">Convenience Fee</span>
                           <span className="font-bold text-emerald-600">₹0 (Zero Extra Fee)</span>
                         </div>
                       </div>
@@ -740,17 +723,17 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         )}
                       </button>
 
-                      <p className="text-center text-[11px] text-brandText-muted flex items-center justify-center gap-1.5">
+                      <p className="text-center text-[11px] text-[var(--muted)] flex items-center justify-center gap-1.5">
                         <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                         256-bit encrypted checkout with instant receipt generation
                       </p>
                     </>
                   ) : (
-                    <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-3 text-center">
+                    <div className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-3 text-center">
                       <AlertCircle className="h-7 w-7 text-amber-600 mx-auto" />
                       <div>
-                        <h3 className="text-xs font-bold text-brandText">Instant UPI Gateway Not Configured</h3>
-                        <p className="text-[11px] text-brandText-muted mt-1 leading-relaxed">
+                        <h3 className="text-xs font-bold text-[var(--text)]">Instant UPI Gateway Not Configured</h3>
+                        <p className="text-[11px] text-[var(--muted)] mt-1 leading-relaxed">
                           Your PG manager accepts direct payments. You can scan their Standee QR code, transfer via UPI/Bank, or submit cash handover details below.
                         </p>
                       </div>
@@ -781,8 +764,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               {paymentMode === 'upi' && (
                 <form onSubmit={handleManualUpiSubmit} className="space-y-4 animate-fade-in">
                   {/* Step 1: Direct Transfer Details */}
-                  <div className="rounded-2xl border border-gray-100 bg-white p-4 space-y-3 shadow-xs">
-                    <span className="text-[10px] font-bold text-brandText-muted uppercase tracking-wider block">
+                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 shadow-xs">
+                    <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider block">
                       Step 1: Direct UPI / Bank Transfer
                     </span>
 
@@ -796,7 +779,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                             className="h-44 w-44 object-contain rounded-lg"
                           />
                         </div>
-                        <p className="text-[10px] text-gray-500 mt-1.5 font-medium">Scan using any UPI app (GPay, PhonePe, Paytm)</p>
+                        <p className="text-[10px] text-[var(--muted)] mt-1.5 font-medium">Scan using any UPI app (GPay, PhonePe, Paytm)</p>
                       </div>
                     )}
 
@@ -813,15 +796,15 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         )}
 
                         {/* Copy UPI ID */}
-                        <div className="flex items-center justify-between rounded-xl bg-gray-50 px-3.5 py-2.5 border border-gray-200">
+                        <div className="flex items-center justify-between rounded-xl bg-[var(--surface-2)] px-3.5 py-2.5 border border-[var(--border)]">
                           <div>
-                            <span className="text-[10px] text-brandText-muted block">Owner UPI ID</span>
-                            <span className="text-xs font-bold text-brandText font-mono break-anywhere">{upiId}</span>
+                            <span className="text-[10px] text-[var(--muted)] block">Owner UPI ID</span>
+                            <span className="text-xs font-bold text-[var(--text)] font-mono break-anywhere">{upiId}</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => copyToClipboard(upiId, 'upi')}
-                            className="flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-primary border border-gray-200 hover:bg-primary-50 tap-target"
+                            className="flex items-center gap-1 rounded-lg bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-primary border border-[var(--border)] hover:bg-primary-50 tap-target"
                           >
                             {copiedField === 'upi' ? <Check className="h-3 w-3 text-emerald-600" /> : <Copy className="h-3 w-3" />}
                             {copiedField === 'upi' ? 'Copied' : 'Copy'}
@@ -829,34 +812,34 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         </div>
                       </div>
                     ) : (
-                      <div className="text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-200/80">
+                      <div className="text-xs text-[var(--muted)] bg-[var(--surface-2)] p-3 rounded-xl border border-gray-200/80">
                         Direct UPI not published. If you paid directly to owner's bank account or cash, submit your reference below.
                       </div>
                     )}
 
                     {/* Bank Details View (if owner added Bank Account) */}
                     {Boolean(displayAccountNum || displayIfsc) && (
-                      <div className="rounded-xl border border-gray-200/80 bg-gray-50/70 p-3 space-y-2 text-xs">
-                        <span className="text-[10px] font-bold text-brandText-muted uppercase tracking-wider block flex items-center gap-1">
-                          <Building2 className="h-3.5 w-3.5 text-gray-500" /> Bank Account Details
+                      <div className="rounded-xl border border-gray-200/80 bg-[var(--surface-2)] p-3 space-y-2 text-xs">
+                        <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider block flex items-center gap-1">
+                          <Building2 className="h-3.5 w-3.5 text-[var(--muted)]" /> Bank Account Details
                         </span>
                         {displayBank && (
                           <div className="flex justify-between">
-                            <span className="text-brandText-muted">Bank:</span>
-                            <span className="font-semibold text-brandText">{displayBank}</span>
+                            <span className="text-[var(--muted)]">Bank:</span>
+                            <span className="font-semibold text-[var(--text)]">{displayBank}</span>
                           </div>
                         )}
                         {displayHolder && (
                           <div className="flex justify-between">
-                            <span className="text-brandText-muted">Account Holder:</span>
-                            <span className="font-semibold text-brandText">{displayHolder}</span>
+                            <span className="text-[var(--muted)]">Account Holder:</span>
+                            <span className="font-semibold text-[var(--text)]">{displayHolder}</span>
                           </div>
                         )}
                         {displayAccountNum && (
                           <div className="flex justify-between items-center">
-                            <span className="text-brandText-muted">Account No:</span>
+                            <span className="text-[var(--muted)]">Account No:</span>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-brandText">{displayAccountNum}</span>
+                              <span className="font-mono font-bold text-[var(--text)]">{displayAccountNum}</span>
                               <button
                                 type="button"
                                 onClick={() => copyToClipboard(displayAccountNum, 'acc')}
@@ -870,9 +853,9 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         )}
                         {displayIfsc && (
                           <div className="flex justify-between items-center">
-                            <span className="text-brandText-muted">IFSC Code:</span>
+                            <span className="text-[var(--muted)]">IFSC Code:</span>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-brandText">{displayIfsc}</span>
+                              <span className="font-mono font-bold text-[var(--text)]">{displayIfsc}</span>
                               <button
                                 type="button"
                                 onClick={() => copyToClipboard(displayIfsc, 'ifsc')}
@@ -889,15 +872,15 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                   </div>
 
                   {/* Step 2: Upload Proof & UTR */}
-                  <div className="rounded-2xl border border-gray-100 bg-white p-4 space-y-3 shadow-xs">
-                    <span className="text-[10px] font-bold text-brandText-muted uppercase tracking-wider block">
+                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 shadow-xs">
+                    <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider block">
                       Step 2: Submit Payment Confirmation
                     </span>
 
                     {/* Amount Paid */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-semibold text-brandText-muted">
+                        <label className="text-[11px] font-semibold text-[var(--muted)]">
                           Amount Paid (₹)
                         </label>
                         <span className="text-[10px] text-teal-700 font-semibold">
@@ -908,13 +891,13 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         type="text"
                         readOnly
                         value={`₹${payableAmount.toLocaleString('en-IN')}`}
-                        className="w-full rounded-xl border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-xs font-bold text-brandText select-none"
+                        className="w-full rounded-xl border border-[var(--border)] bg-gray-100 dark:bg-[#1E293B] px-3.5 py-2.5 text-xs font-bold text-[var(--text)] select-none"
                       />
                     </div>
 
                     {/* 12-digit UTR Input */}
                     <div>
-                      <label className="block text-[11px] font-semibold text-brandText-muted mb-1">
+                      <label className="block text-[11px] font-semibold text-[var(--muted)] mb-1">
                         12-digit UTR / Ref Number <span className="font-normal">(Optional if screenshot attached)</span>
                       </label>
                       <input
@@ -923,22 +906,22 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         placeholder="e.g. 429182749102"
                         value={utrNumber}
                         onChange={(e) => setUtrNumber(e.target.value.replace(/\D/g, ''))}
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-xs font-mono font-semibold text-brandText focus:border-primary focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-mono font-semibold text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
                       />
-                      <p className="text-[10px] text-gray-400 mt-1">Found in your payment app as UPI Transaction ID or Ref ID.</p>
+                      <p className="text-[10px] text-[var(--muted)] mt-1">Found in your payment app as UPI Transaction ID or Ref ID.</p>
                     </div>
 
                     {/* Screenshot File Upload */}
                     <div>
-                      <label className="block text-[11px] font-semibold text-brandText-muted mb-1">
+                      <label className="block text-[11px] font-semibold text-[var(--muted)] mb-1">
                         Payment Screenshot / Receipt <span className="font-normal">(Optional if UTR provided)</span>
                       </label>
-                      <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-4 cursor-pointer hover:border-primary hover:bg-teal-50/30 transition-all">
+                      <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4 cursor-pointer hover:border-primary hover:bg-teal-50/30 transition-all">
                         <Upload className="h-5 w-5 text-primary mb-1" />
-                        <span className="text-xs font-semibold text-brandText text-center truncate max-w-[280px]">
+                        <span className="text-xs font-semibold text-[var(--text)] text-center truncate max-w-[280px]">
                           {screenshotFile ? screenshotFile.name : 'Tap to upload screenshot'}
                         </span>
-                        <span className="text-[10px] text-brandText-muted mt-0.5">PNG, JPG up to 10MB</span>
+                        <span className="text-[10px] text-[var(--muted)] mt-0.5">PNG, JPG up to 10MB</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -974,7 +957,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               {/* MODE 3: PAID VIA CASH */}
               {paymentMode === 'cash' && (
                 <form onSubmit={handleCashSubmit} className="space-y-4 animate-fade-in">
-                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4 space-y-1.5 text-xs text-emerald-950">
+                  <div className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-4 space-y-1.5 text-xs text-emerald-950">
                     <div className="flex items-center gap-2 font-bold text-emerald-800">
                       <Banknote className="h-4 w-4 text-emerald-600" />
                       <span>In-Person Cash Payment</span>
@@ -984,11 +967,11 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-gray-100 bg-white p-4 space-y-3.5 shadow-xs">
+                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3.5 shadow-xs">
                     {/* Amount Paid */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-semibold text-brandText-muted">
+                        <label className="text-[11px] font-semibold text-[var(--muted)]">
                           Cash Amount Paid (₹) <span className="text-red-500">*</span>
                         </label>
                         <button
@@ -1000,7 +983,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         </button>
                       </div>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-brandText-muted text-xs">₹</span>
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[var(--muted)] text-xs">₹</span>
                         <input
                           type="number"
                           min="1"
@@ -1008,14 +991,14 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                           value={cashAmount}
                           onChange={(e) => setCashAmount(e.target.value)}
                           required
-                          className="w-full rounded-xl border border-gray-200 bg-gray-50/50 pl-8 pr-3.5 py-2.5 text-xs font-bold text-brandText focus:border-emerald-600 focus:bg-white focus:outline-none"
+                          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] pl-8 pr-3.5 py-2.5 text-xs font-bold text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none"
                         />
                       </div>
                     </div>
 
                     {/* Handed Over To */}
                     <div>
-                      <label className="text-[11px] font-semibold text-brandText-muted mb-1 flex items-center gap-1.5">
+                      <label className="text-[11px] font-semibold text-[var(--muted)] mb-1 flex items-center gap-1.5">
                         <UserCheck className="h-3.5 w-3.5 text-emerald-600" />
                         <span>Handed Over To (Person / Desk)</span>
                         <span className="text-red-500">*</span>
@@ -1026,7 +1009,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         value={cashRecipient}
                         onChange={(e) => setCashRecipient(e.target.value)}
                         required
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-xs font-medium text-brandText focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none"
                       />
                       {/* Quick recipient chips */}
                       <div className="flex flex-wrap gap-1.5 mt-2">
@@ -1035,7 +1018,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                             key={tag}
                             type="button"
                             onClick={() => setCashRecipient(tag)}
-                            className="rounded-lg bg-gray-100 hover:bg-emerald-50 hover:text-emerald-800 text-[10px] font-semibold text-brandText-muted px-2.5 py-1 border border-gray-200/80 transition-all"
+                            className="rounded-lg bg-gray-100 dark:bg-[#1E293B] hover:bg-emerald-50 hover:text-emerald-800 text-[10px] font-semibold text-[var(--muted)] px-2.5 py-1 border border-gray-200/80 transition-all"
                           >
                             + {tag}
                           </button>
@@ -1045,7 +1028,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
                     {/* Date of Payment */}
                     <div>
-                      <label className="text-[11px] font-semibold text-brandText-muted mb-1 flex items-center gap-1.5">
+                      <label className="text-[11px] font-semibold text-[var(--muted)] mb-1 flex items-center gap-1.5">
                         <Calendar className="h-3.5 w-3.5 text-emerald-600" />
                         <span>Date of Cash Handover</span>
                       </label>
@@ -1054,21 +1037,21 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         onChange={setCashDate}
                         max={getKolkataTodayYYYYMMDD(0)}
                         placeholder="dd/mm/yyyy"
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2.5 text-xs font-medium text-brandText focus-within:border-emerald-600 focus-within:bg-white"
+                        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] focus-within:border-emerald-600 focus-within:bg-white"
                       />
                     </div>
 
                     {/* Optional Paper Receipt Slip */}
                     <div>
-                      <label className="block text-[11px] font-semibold text-brandText-muted mb-1">
+                      <label className="block text-[11px] font-semibold text-[var(--muted)] mb-1">
                         Physical Cash Slip / Receipt Memo <span className="font-normal">(Optional)</span>
                       </label>
-                      <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-200 bg-gray-50/50 p-4 cursor-pointer hover:border-emerald-600 hover:bg-emerald-50/30 transition-all">
+                      <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4 cursor-pointer hover:border-emerald-600 hover:bg-emerald-50/30 transition-all">
                         <FileText className="h-5 w-5 text-emerald-600 mb-1" />
-                        <span className="text-xs font-semibold text-brandText text-center truncate max-w-[280px]">
+                        <span className="text-xs font-semibold text-[var(--text)] text-center truncate max-w-[280px]">
                           {cashReceiptFile ? cashReceiptFile.name : 'Upload paper receipt or signed voucher'}
                         </span>
-                        <span className="text-[10px] text-brandText-muted mt-0.5">PNG, JPG up to 10MB</span>
+                        <span className="text-[10px] text-[var(--muted)] mt-0.5">PNG, JPG up to 10MB</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -1085,10 +1068,10 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     {/* Additional Notes */}
                     <div>
                       <div className="flex justify-between items-center mb-1">
-                        <label className="text-[11px] font-semibold text-brandText-muted">
+                        <label className="text-[11px] font-semibold text-[var(--muted)]">
                           Additional Note <span className="font-normal">(Optional)</span>
                         </label>
-                        <span className={`text-[10px] tabular-nums font-mono ${cashNotes.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                        <span className={`text-[10px] tabular-nums font-mono ${cashNotes.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                           {cashNotes.length}/254
                         </span>
                       </div>
@@ -1098,7 +1081,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         placeholder="e.g. Paid in full at reception desk during room inspection."
                         value={cashNotes}
                         onChange={(e) => setCashNotes(e.target.value.slice(0, 254))}
-                        className="w-full rounded-xl border border-gray-200 bg-gray-50/50 px-3.5 py-2 text-xs font-medium text-brandText focus:border-emerald-600 focus:bg-white focus:outline-none resize-none"
+                        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none resize-none"
                       />
                     </div>
                   </div>
@@ -1127,8 +1110,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
           )}
         </div>
 
-        <div className="shrink-0 border-t border-gray-100 bg-white px-3 pt-2 pb-safe">
-          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-gray-100/90 p-1.5 border border-gray-200/70">
+        <div className="shrink-0 border-t border-[var(--border)] bg-[var(--surface)] px-3 pt-2 pb-safe">
+          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-gray-100 dark:bg-[#1E293B] p-1.5 border border-gray-200/70">
             <button
               type="button"
               onClick={() => {
@@ -1137,8 +1120,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               }}
               className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold transition-all ${
                 paymentMode === 'gateway'
-                  ? 'bg-white text-primary shadow-sm ring-1 ring-black/5'
-                  : 'text-brandText-muted hover:text-brandText hover:bg-white/50'
+                  ? 'bg-[var(--surface)] text-primary shadow-sm ring-1 ring-black/5'
+                  : 'text-[var(--muted)] hover:text-brandText hover:bg-white/50'
               }`}
             >
               <CreditCard className="h-4 w-4 flex-shrink-0" />
@@ -1152,8 +1135,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               }}
               className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold transition-all ${
                 paymentMode === 'upi'
-                  ? 'bg-white text-primary shadow-sm ring-1 ring-black/5'
-                  : 'text-brandText-muted hover:text-brandText hover:bg-white/50'
+                  ? 'bg-[var(--surface)] text-primary shadow-sm ring-1 ring-black/5'
+                  : 'text-[var(--muted)] hover:text-brandText hover:bg-white/50'
               }`}
             >
               <QrCode className="h-4 w-4 flex-shrink-0" />
@@ -1167,8 +1150,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               }}
               className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold transition-all ${
                 paymentMode === 'cash'
-                  ? 'bg-white text-emerald-700 shadow-sm ring-1 ring-black/5'
-                  : 'text-brandText-muted hover:text-brandText hover:bg-white/50'
+                  ? 'bg-[var(--surface)] text-emerald-700 shadow-sm ring-1 ring-black/5'
+                  : 'text-[var(--muted)] hover:text-brandText hover:bg-white/50'
               }`}
             >
               <Banknote className="h-4 w-4 flex-shrink-0 text-emerald-600" />
@@ -1176,7 +1159,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 };

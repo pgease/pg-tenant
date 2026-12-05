@@ -100,7 +100,7 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
       }
     >
       {/* Tab Selector */}
-      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-gray-100 dark:border-[#273244] bg-gray-50/70 dark:bg-[#1E293B] p-1.5">
+      <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-gray-100 dark:border-[#273244] bg-[var(--surface-2)]/70 dark:bg-[#1E293B] p-1.5">
         <button
           type="button"
           onClick={() => setActiveTab('amenities')}
@@ -160,7 +160,7 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-gray-200 dark:border-[#273244] bg-gray-50/50 dark:bg-[#1E293B]/60 p-6 text-center text-xs text-gray-500 dark:text-[#94A3B8]">
+            <div className="rounded-2xl border border-dashed border-gray-200 dark:border-[#273244] bg-[var(--surface-2)]/50 dark:bg-[#1E293B]/60 p-6 text-center text-xs text-gray-500 dark:text-[#94A3B8]">
               No amenities added by the owner yet.
             </div>
           )
@@ -185,7 +185,7 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-gray-200 dark:border-[#273244] bg-gray-50/50 dark:bg-[#1E293B]/60 p-6 text-center text-xs text-gray-500 dark:text-[#94A3B8]">
+            <div className="rounded-2xl border border-dashed border-gray-200 dark:border-[#273244] bg-[var(--surface-2)]/50 dark:bg-[#1E293B]/60 p-6 text-center text-xs text-gray-500 dark:text-[#94A3B8]">
               No PG guidelines added by the owner yet.
             </div>
           )
@@ -194,7 +194,7 @@ export const AmenitiesModal: React.FC<AmenitiesModalProps> = ({
         {/* 3. Security & Deposit Policy */}
         {activeTab === 'security' && (
           <div className="space-y-3 animate-fade-in text-xs">
-            <div className="rounded-2xl border border-teal-100 dark:border-teal-800/60 bg-teal-50/40 dark:bg-teal-950/30 p-4 space-y-2">
+            <div className="rounded-2xl border border-teal-100 dark:border-teal-800/60 bg-teal-50 dark:bg-teal-950/50/40 dark:bg-teal-950/30 p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-teal-900 dark:text-teal-200">Security Deposit Status</span>
                 <span className="font-bold text-teal-800 dark:text-teal-200 bg-teal-100/80 dark:bg-teal-900/60 px-2 py-0.5 rounded-full text-[11px]">

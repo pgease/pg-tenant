@@ -63,21 +63,21 @@ export const PayLinkPage: React.FC = () => {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center gap-3">
         <Loader2 className="h-8 w-8 animate-spin text-[#008080]" />
-        <p className="text-sm font-semibold text-gray-800">Verifying your payment link...</p>
-        <p className="text-xs text-gray-500">Opening your PG dues checkout</p>
+        <p className="text-sm font-semibold text-[var(--text)]">Verifying your payment link...</p>
+        <p className="text-xs text-[var(--muted)]">Opening your PG dues checkout</p>
       </div>
     );
   }
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-5">
-      <div className="w-full max-w-sm rounded-3xl border border-gray-200 bg-white p-6 text-center shadow-sm space-y-4">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+      <div className="w-full max-w-sm rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-sm space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-600">
           <AlertCircle className="h-6 w-6" />
         </div>
         <div className="space-y-1.5">
-          <h2 className="text-base font-bold text-gray-900">Payment Link Unavailable</h2>
-          <p className="text-xs text-gray-600 leading-relaxed">{error}</p>
+          <h2 className="text-base font-bold text-[var(--text)]">Payment Link Unavailable</h2>
+          <p className="text-xs text-[var(--text-2)] leading-relaxed">{error}</p>
         </div>
         <button
           type="button"

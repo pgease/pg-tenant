@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { BottomSheet } from '../shared/UiKit';
 import {
-  X,
   FileCheck,
   ExternalLink,
   CheckCircle2,
@@ -59,42 +59,32 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
     '';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-fade-in">
-      <div className="flex flex-col w-full max-w-md max-h-[85dvh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden pb-safe">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-xl bg-teal-50 flex items-center justify-center text-primary font-bold">
-              <FileCheck className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-brandText">Agreements & KYC Status</h2>
-              <p className="text-[11px] text-brandText-muted">Legal Documents & Identity Verification</p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-brandText-muted hover:text-brandText tap-target"
-          >
-            <X className="h-4 w-4" />
-          </button>
+    <BottomSheet
+      open={isOpen}
+      onClose={onClose}
+      title="Agreements & KYC Status"
+      subtitle="Legal Documents & Identity Verification"
+      icon={
+        <div className="h-8 w-8 rounded-xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary font-bold shrink-0">
+          <FileCheck className="h-4 w-4" />
         </div>
-
+      }
+    >
         {/* Content */}
-        <div className="p-5 space-y-4 overflow-y-auto">
+        <div className="space-y-4">
           {/* KYC Status Card */}
-          <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm space-y-2">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-brandText">Aadhaar KYC (DigiLocker)</span>
+              <span className="text-xs font-bold text-[var(--text)]">Aadhaar KYC (DigiLocker)</span>
               <span
                 className={`flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                   isKycVerified
-                    ? 'bg-emerald-50 text-emerald-700'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700'
                     : isFailed
-                    ? 'bg-rose-50 text-rose-700'
+                    ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700'
                     : isRequested
-                    ? 'bg-amber-50 text-amber-700'
-                    : 'bg-gray-100 text-gray-700'
+                    ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700'
+                    : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)]'
                 }`}
               >
                 {isKycVerified ? (
@@ -119,7 +109,7 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
                 )}
               </span>
             </div>
-            <p className="text-xs text-brandText-muted leading-relaxed">
+            <p className="text-xs text-[var(--muted)] leading-relaxed">
               {isKycVerified
                 ? `Aadhaar verified via DigiLocker${aadhaarLast4 ? ` (•••• •••• ${aadhaarLast4})` : ''}.`
                 : isRequested
@@ -145,7 +135,7 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
 
           {/* Rental Agreements Section */}
           <div className="space-y-2.5">
-            <h3 className="text-xs font-bold text-brandText-muted uppercase tracking-wider px-1">
+            <h3 className="text-xs font-bold text-[var(--muted)] uppercase tracking-wider px-1">
               Rental Agreement Documents
             </h3>
 
@@ -154,10 +144,10 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             ) : agreements.length === 0 ? (
-              <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-4 text-center">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-center">
                 <FileCheck className="h-8 w-8 text-gray-300 mx-auto mb-1.5" />
-                <p className="text-xs font-semibold text-brandText">Digital Agreement Active</p>
-                <p className="text-[11px] text-brandText-muted mt-0.5">
+                <p className="text-xs font-semibold text-[var(--text)]">Digital Agreement Active</p>
+                <p className="text-[11px] text-[var(--muted)] mt-0.5">
                   Standard PG Ease tenancy terms apply to your assigned bed and room.
                 </p>
               </div>
@@ -165,11 +155,11 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
               agreements.map((agr, idx) => (
                 <div
                   key={agr.id || idx}
-                  className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm flex items-center justify-between"
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm flex items-center justify-between"
                 >
                   <div>
-                    <h4 className="text-xs font-bold text-brandText">{agr.title || 'PG Tenancy Agreement'}</h4>
-                    <p className="text-[11px] text-brandText-muted mt-0.5">
+                    <h4 className="text-xs font-bold text-[var(--text)]">{agr.title || 'PG Tenancy Agreement'}</h4>
+                    <p className="text-[11px] text-[var(--muted)] mt-0.5">
                       Valid through: {agr.endDate ? formatDateToDDMMYYYY(agr.endDate) : 'Active Stay'}
                     </p>
                   </div>
@@ -189,7 +179,6 @@ export const AgreementsKycModal: React.FC<AgreementsKycModalProps> = ({
             )}
           </div>
         </div>
-      </div>
-    </div>
+    </BottomSheet>
   );
 };

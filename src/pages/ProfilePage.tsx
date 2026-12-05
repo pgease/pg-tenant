@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
 import { applyTheme, getThemePreference, type ThemePreference } from '../utils/theme';
 import { LogoutConfirmModal } from '../components/common/LogoutConfirmModal';
+import { BottomSheet } from '../components/shared/UiKit';
 import {
   LogOut,
   ChevronRight,
@@ -12,8 +13,6 @@ import {
   Shield,
   Phone,
   HelpCircle,
-  Settings,
-  X,
   Share2,
   CheckCircle,
   Wifi,
@@ -214,7 +213,7 @@ export const ProfilePage: React.FC = () => {
       />
 
       {/* T2 / T8 Header: 64dp Round Avatar, Name, Room + PG Name, Edit Profile Button */}
-      <div className="relative overflow-hidden rounded-3xl border border-gray-100 bg-white p-5 shadow-sm text-center">
+      <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm text-center">
         <div className="flex flex-col items-center">
           {/* 64dp Round Avatar with Camera Badge */}
           <div className="relative mb-3 group">
@@ -247,7 +246,7 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Tenant Name */}
-          <h2 className="text-base font-bold text-brandText tracking-tight">
+          <h2 className="text-base font-bold text-[var(--text)] tracking-tight">
             {isAuthenticated ? tenantName : 'Guest Explorer'}
           </h2>
 
@@ -257,17 +256,17 @@ export const ProfilePage: React.FC = () => {
               <p className="text-xs font-semibold text-[#008080] mt-0.5">
                 {roomName}
               </p>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-[var(--muted)] mt-0.5">
                 {pgName}
               </p>
               {phone && (
-                <p className="text-[11px] text-gray-400 font-mono mt-1">
+                <p className="text-[11px] text-[var(--muted)] font-mono mt-1">
                   {phone}
                 </p>
               )}
             </>
           ) : (
-            <p className="text-xs text-gray-500 mt-0.5 max-w-xs mx-auto leading-relaxed">
+            <p className="text-xs text-[var(--muted)] mt-0.5 max-w-xs mx-auto leading-relaxed">
               Sign in to see your PG, payments and documents
             </p>
           )}
@@ -278,9 +277,9 @@ export const ProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenEditModal}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50/80 px-4 py-1.5 text-xs font-semibold text-gray-700 shadow-2xs hover:bg-gray-100 active:scale-95 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-4 py-1.5 text-xs font-semibold text-[var(--text-2)] shadow-2xs hover:bg-gray-100 active:scale-95 transition-all"
               >
-                <Pencil className="h-3 w-3 text-gray-500" />
+                <Pencil className="h-3 w-3 text-[var(--muted)]" />
                 <span>Edit Profile</span>
               </button>
             ) : (
@@ -302,7 +301,7 @@ export const ProfilePage: React.FC = () => {
               <span className="block text-xs font-bold text-[#008080] leading-tight line-clamp-1 px-1">
                 {isLinkedTenant ? propertyDetails?.property?.name || 'Linked' : 'Not Linked'}
               </span>
-              <span className="text-[10px] font-medium text-gray-400">Assigned PG</span>
+              <span className="text-[10px] font-medium text-[var(--muted)]">Assigned PG</span>
             </div>
             <div>
               <span className="block text-xs font-bold text-emerald-600 truncate px-1">
@@ -312,7 +311,7 @@ export const ProfilePage: React.FC = () => {
                   ? 'Allocated'
                   : '—'}
               </span>
-              <span className="text-[10px] font-medium text-gray-400">Room / Bed</span>
+              <span className="text-[10px] font-medium text-[var(--muted)]">Room / Bed</span>
             </div>
             <div>
               <span className="block text-xs font-semibold text-teal-700 dark:text-teal-300 truncate px-1">
@@ -351,7 +350,7 @@ export const ProfilePage: React.FC = () => {
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Roommates */}
@@ -371,7 +370,7 @@ export const ProfilePage: React.FC = () => {
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Wi-Fi Details */}
@@ -385,13 +384,13 @@ export const ProfilePage: React.FC = () => {
                 <Wifi className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Wi-Fi Details</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Wi-Fi Details</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Network SSID name & Wi-Fi password
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Food Menu */}
@@ -405,23 +404,23 @@ export const ProfilePage: React.FC = () => {
                 <UtensilsCrossed className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Food Menu</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Food Menu</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Today's meals & weekly mess schedule
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
 
       {/* T8: Group 2: Payments & Dues */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           Payments & Dues
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           {/* Rent Receipts */}
           <button
             type="button"
@@ -433,13 +432,13 @@ export const ProfilePage: React.FC = () => {
                 <Receipt className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Rent Receipts</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Rent Receipts</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Download past rent receipts & tax invoices
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Payment Methods */}
@@ -453,13 +452,13 @@ export const ProfilePage: React.FC = () => {
                 <CreditCard className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Payment Methods</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Payment Methods</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   UPI, debit card & net banking payment gateways
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Security Deposit */}
@@ -473,23 +472,23 @@ export const ProfilePage: React.FC = () => {
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Security Deposit</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Security Deposit</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Deposit balance & refund tracking
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
 
       {/* T8: Group 3: Services */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           Services
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           {/* Maintenance Requests */}
           <button
             type="button"
@@ -501,13 +500,13 @@ export const ProfilePage: React.FC = () => {
                 <Wrench className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Maintenance Requests</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Maintenance Requests</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Raise repair tickets & track resolution status
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Notice Period */}
@@ -521,13 +520,13 @@ export const ProfilePage: React.FC = () => {
                 <Clock className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Notice Period</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Notice Period</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Vacate intimation & checkout schedule
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Gate Pass */}
@@ -541,23 +540,23 @@ export const ProfilePage: React.FC = () => {
                 <DoorOpen className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Gate Pass</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Gate Pass</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Guest entry approval & night-out passes
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
 
       {/* T8: Group 4: Documents */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           Documents
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           {/* Aadhaar KYC */}
           <button
             type="button"
@@ -569,13 +568,13 @@ export const ProfilePage: React.FC = () => {
                 <BadgeCheck className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Aadhaar KYC</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Aadhaar KYC</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Verify your identity with DigiLocker
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Rental Agreement */}
@@ -589,13 +588,13 @@ export const ProfilePage: React.FC = () => {
                 <FileSignature className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Rental Agreement</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Rental Agreement</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Digital stay agreement & e-sign status
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
@@ -604,10 +603,10 @@ export const ProfilePage: React.FC = () => {
     /* GUEST DISCOVERY & INFORMATION */
     <div className="space-y-4">
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           Explore & Save
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           <button
             type="button"
             onClick={() => navigate('/search')}
@@ -618,13 +617,13 @@ export const ProfilePage: React.FC = () => {
                 <Search className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Explore PGs</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Explore PGs</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Search verified stays with zero brokerage
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           <button
@@ -637,13 +636,13 @@ export const ProfilePage: React.FC = () => {
                 <Bookmark className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Saved Properties</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Saved Properties</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   View bookmarked properties
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
@@ -652,10 +651,10 @@ export const ProfilePage: React.FC = () => {
 
       {/* T8: Group 5: App Settings */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           App Settings
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           {/* Notifications */}
           <button
             type="button"
@@ -667,13 +666,13 @@ export const ProfilePage: React.FC = () => {
                 <Bell className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Notifications</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Notifications</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Due alerts, gate passes & notice board reminders
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Language */}
@@ -687,13 +686,13 @@ export const ProfilePage: React.FC = () => {
                 <Globe className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Language</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Language</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   English (India)
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* App Version */}
@@ -707,13 +706,13 @@ export const ProfilePage: React.FC = () => {
                 <Info className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">App Version</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">App Version</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   PG Ease Tenant App • v1.0.11
                 </span>
               </div>
             </div>
-            <span className="rounded-full bg-teal-50 px-2.5 py-0.5 text-[10px] font-bold text-[#008080]">
+            <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 text-[10px] font-bold text-[#008080]">
               v1.0.11
             </span>
           </button>
@@ -722,10 +721,10 @@ export const ProfilePage: React.FC = () => {
 
       {/* T8: Group 6: Help & Support */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
           Help & Support
         </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm divide-y divide-gray-50">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
           {/* Contact Warden / Manager */}
           <button
             type="button"
@@ -737,13 +736,13 @@ export const ProfilePage: React.FC = () => {
                 <Phone className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Contact Warden / Manager</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Contact Warden / Manager</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Hostel manager, supervisor & caretaker contacts
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Support WhatsApp */}
@@ -757,13 +756,13 @@ export const ProfilePage: React.FC = () => {
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Support WhatsApp</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Support WhatsApp</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Chat directly with the PG Ease team (+91 77019 53356)
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* FAQs */}
@@ -777,13 +776,13 @@ export const ProfilePage: React.FC = () => {
                 <HelpCircle className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">FAQs</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">FAQs</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Payment questions, notice policy & app guide
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Rate Your PG */}
@@ -797,13 +796,13 @@ export const ProfilePage: React.FC = () => {
                 <Star className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Rate Your PG</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Rate Your PG</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Share reviews and feedback about your stay
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* Refer & Earn */}
@@ -817,13 +816,13 @@ export const ProfilePage: React.FC = () => {
                 <Gift className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">Refer & Earn</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">Refer & Earn</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Invite friends to PG Ease and earn rewards
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
 
           {/* House Rules & Amenities */}
@@ -837,13 +836,13 @@ export const ProfilePage: React.FC = () => {
                 <Shield className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText">House Rules & Facilities</span>
-                <span className="block text-xs text-gray-500 truncate">
+                <span className="block text-sm font-semibold text-[var(--text)]">House Rules & Facilities</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
                   Curfew hours, visitor policies & verified amenities
                 </span>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-gray-400" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
           </button>
         </div>
       </div>
@@ -879,7 +878,7 @@ export const ProfilePage: React.FC = () => {
 
       {/* Legal & Policies */}
       <div className="space-y-2">
-        <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <p className="px-1 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
           Legal &amp; Policies
         </p>
         <div className="rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 shadow-xs flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
@@ -930,37 +929,30 @@ export const ProfilePage: React.FC = () => {
       />
 
       {/* Footer Branding */}
-      <p className="text-center text-[11px] text-gray-400 font-medium">
+      <p className="text-center text-[11px] text-[var(--muted)] font-medium">
         PG Ease v1.0.13 • Made with ❤️ in India
       </p>
 
       {/* MODALS */}
 
       {/* Edit Profile Modal */}
-      {showEditModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-brandText">Edit Profile</h3>
-              <button
-                onClick={() => {
-                  if (!isSavingProfile) {
-                    setShowEditModal(false);
-                    setProfileMsg(null);
-                  }
-                }}
-                className="rounded-full p-1 text-gray-400 hover:bg-gray-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
+      <BottomSheet
+        open={showEditModal}
+        onClose={() => {
+          if (!isSavingProfile) {
+            setShowEditModal(false);
+            setProfileMsg(null);
+          }
+        }}
+        title="Edit Profile"
+      >
+        <div className="space-y-4">
             {profileMsg && (
               <div
                 className={`rounded-2xl p-3 text-xs font-semibold flex items-center gap-2 ${
                   profileMsg.type === 'success'
-                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                    : 'bg-rose-50 text-rose-800 border border-rose-200'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 border border-emerald-200'
+                    : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 border border-rose-200'
                 }`}
               >
                 {profileMsg.type === 'success' ? (
@@ -1003,8 +995,8 @@ export const ProfilePage: React.FC = () => {
 
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-semibold text-gray-600">Full Name</label>
-                  <span className={`text-[10px] tabular-nums font-mono ${name.length >= 100 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                  <label className="text-xs font-semibold text-[var(--text-2)]">Full Name</label>
+                  <span className={`text-[10px] tabular-nums font-mono ${name.length >= 100 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                     {name.length}/100
                   </span>
                 </div>
@@ -1014,32 +1006,32 @@ export const ProfilePage: React.FC = () => {
                   value={name}
                   disabled={isSavingProfile}
                   onChange={(e) => setName(e.target.value.slice(0, 100))}
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm text-brandText focus:border-[#008080] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)] focus:border-[#008080] focus:outline-none"
                   placeholder="Your full name"
                 />
-                <span className="text-[10px] text-gray-400 block mt-1">Your PG manager will see this update</span>
+                <span className="text-[10px] text-[var(--muted)] block mt-1">Your PG manager will see this update</span>
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-600 block mb-1">Email Address</label>
+                <label className="text-xs font-semibold text-[var(--text-2)] block mb-1">Email Address</label>
                 <input
                   type="email"
                   maxLength={100}
                   value={email}
                   disabled={isSavingProfile}
                   onChange={(e) => setEmail(e.target.value.slice(0, 100))}
-                  className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm text-brandText focus:border-[#008080] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] px-3 py-2 text-sm text-[var(--text)] focus:border-[#008080] focus:outline-none"
                   placeholder="e.g. resident@example.com"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-gray-600 block mb-1">Mobile Number</label>
+                <label className="text-xs font-semibold text-[var(--text-2)] block mb-1">Mobile Number</label>
                 <input
                   type="text"
                   disabled
                   value={phone}
-                  className="w-full rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-500 cursor-not-allowed"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm text-[var(--muted)] cursor-not-allowed"
                 />
-                <span className="text-[10px] text-gray-400 block mt-1">
+                <span className="text-[10px] text-[var(--muted)] block mt-1">
                   Mobile number is linked to your account. Contact your PG manager for changes.
                 </span>
               </div>
@@ -1052,7 +1044,7 @@ export const ProfilePage: React.FC = () => {
                   setShowEditModal(false);
                   setProfileMsg(null);
                 }}
-                className="flex-1 rounded-xl border border-gray-200 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                className="flex-1 rounded-xl border border-[var(--border)] py-2.5 text-xs font-bold text-[var(--text-2)] hover:bg-gray-50 disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1072,28 +1064,19 @@ export const ProfilePage: React.FC = () => {
                 )}
               </button>
             </div>
-          </div>
         </div>
-      )}
+      </BottomSheet>
 
       {/* Rate Your PG Modal */}
-      {showRateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Star className="h-5 w-5 text-[#005F5F] fill-amber-500" />
-                <h3 className="text-base font-bold text-brandText">Rate Your PG</h3>
-              </div>
-              <button onClick={() => setShowRateModal(false)} className="rounded-full p-1 text-gray-400 hover:bg-gray-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
+      <BottomSheet
+        open={showRateModal}
+        onClose={() => setShowRateModal(false)}
+        title="Rate Your PG"
+      >
             {ratingSubmitted ? (
               <div className="py-6 text-center space-y-2">
                 <CheckCircle className="h-12 w-12 text-emerald-500 mx-auto" />
-                <p className="text-sm font-bold text-brandText">Thank you for your rating!</p>
+                <p className="text-sm font-bold text-[var(--text)]">Thank you for your rating!</p>
                 <button
                   onClick={() => {
                     setRatingSubmitted(false);
@@ -1106,7 +1089,7 @@ export const ProfilePage: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-4">
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[var(--muted)]">
                   How has your experience been at {propertyDetails?.property?.name || 'your PG'}?
                 </p>
                 <div className="flex justify-center gap-2">
@@ -1114,7 +1097,7 @@ export const ProfilePage: React.FC = () => {
                     <button key={star} type="button" onClick={() => setRating(star)} className="p-1 tap-target">
                       <Star
                         className={`h-8 w-8 transition-colors ${
-                          star <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200'
+                          star <= rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200 dark:text-slate-700'
                         }`}
                       />
                     </button>
@@ -1122,8 +1105,8 @@ export const ProfilePage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between items-center mb-1">
-                    <label className="text-xs font-semibold text-gray-600">Feedback</label>
-                    <span className={`text-[10px] tabular-nums font-mono ${feedback.length >= 254 ? "text-red-500 font-bold" : "text-gray-400"}`}>
+                    <label className="text-xs font-semibold text-[var(--text-2)]">Feedback</label>
+                    <span className={`text-[10px] tabular-nums font-mono ${feedback.length >= 254 ? "text-red-500 font-bold" : "text-[var(--muted)]"}`}>
                       {feedback.length}/254
                     </span>
                   </div>
@@ -1133,7 +1116,7 @@ export const ProfilePage: React.FC = () => {
                     value={feedback}
                     onChange={(e) => setFeedback(e.target.value.slice(0, 254))}
                     placeholder="Tell us about food, WiFi, cleanliness, or amenities..."
-                    className="w-full rounded-xl border border-gray-200 p-2.5 text-xs text-brandText focus:border-[#008080] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-2.5 text-xs text-[var(--text)] focus:border-[#008080] focus:outline-none"
                   />
                 </div>
                 <button
@@ -1145,26 +1128,20 @@ export const ProfilePage: React.FC = () => {
                 </button>
               </div>
             )}
-          </div>
-        </div>
-      )}
+      </BottomSheet>
 
       {/* Refer & Earn Modal */}
-      {showReferModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl space-y-4 text-center">
-            <div className="flex justify-end">
-              <button onClick={() => setShowReferModal(false)} className="rounded-full p-1 text-gray-400 hover:bg-gray-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
+      <BottomSheet
+        open={showReferModal}
+        onClose={() => setShowReferModal(false)}
+        title="Refer PG Ease to Friends"
+      >
+          <div className="space-y-4 text-center">
             <div>
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F3F3] text-[#008080] mb-2">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300 mb-2">
                 <Gift className="h-7 w-7" />
               </div>
-              <h3 className="text-base font-black text-brandText">Refer PG Ease to Friends</h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-[var(--muted)] mt-1">
                 Help friends discover verified PGs with zero brokerage and direct host connect.
               </p>
             </div>
@@ -1178,8 +1155,7 @@ export const ProfilePage: React.FC = () => {
               <span>Share on WhatsApp</span>
             </button>
           </div>
-        </div>
-      )}
+      </BottomSheet>
 
       {/* House Rules & Security Modal */}
       <AmenitiesModal
@@ -1201,37 +1177,29 @@ export const ProfilePage: React.FC = () => {
       )}
 
       {/* Help & FAQ Modal */}
-      {showFaqModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl space-y-4 max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <HelpCircle className="h-5 w-5 text-[#008080]" />
-                <h3 className="text-base font-bold text-brandText">Help & FAQ</h3>
-              </div>
-              <button onClick={() => setShowFaqModal(false)} className="rounded-full p-1 text-gray-400 hover:bg-gray-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="overflow-y-auto space-y-3 pr-1 text-xs text-gray-600">
-              <div className="rounded-xl bg-gray-50 p-3">
-                <p className="font-bold text-brandText">When is my rent due each month?</p>
-                <p className="mt-1 text-gray-500">
+      <BottomSheet
+        open={showFaqModal}
+        onClose={() => setShowFaqModal(false)}
+        title="Help & FAQ"
+      >
+            <div className="space-y-3 text-xs text-[var(--text-2)]">
+              <div className="rounded-xl bg-[var(--surface-2)] p-3">
+                <p className="font-bold text-[var(--text)]">When is my rent due each month?</p>
+                <p className="mt-1 text-[var(--muted)]">
                   Rent cycles are generated monthly as configured by your property owner. Check your Payments tab for active dues.
                 </p>
               </div>
 
-              <div className="rounded-xl bg-gray-50 p-3">
-                <p className="font-bold text-brandText">How do I submit a maintenance request?</p>
-                <p className="mt-1 text-gray-500">
+              <div className="rounded-xl bg-[var(--surface-2)] p-3">
+                <p className="font-bold text-[var(--text)]">How do I submit a maintenance request?</p>
+                <p className="mt-1 text-[var(--muted)]">
                   Navigate to Complaints from Services. You can specify category and describe the repair issue.
                 </p>
               </div>
 
-              <div className="rounded-xl bg-gray-50 p-3">
-                <p className="font-bold text-brandText">What is the checkout notice period?</p>
-                <p className="mt-1 text-gray-500">
+              <div className="rounded-xl bg-[var(--surface-2)] p-3">
+                <p className="font-bold text-[var(--text)]">What is the checkout notice period?</p>
+                <p className="mt-1 text-[var(--muted)]">
                   Most PGs require a 30-day notice prior to checkout. You can submit notice directly from the Notice page.
                 </p>
               </div>
@@ -1240,39 +1208,29 @@ export const ProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowFaqModal(false)}
-              className="w-full rounded-xl bg-gray-100 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-200"
+              className="w-full rounded-xl bg-gray-100 dark:bg-[#1E293B] py-2.5 text-xs font-bold text-[var(--text-2)]"
             >
               Close
             </button>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
 
       {/* Settings Modal */}
-      {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Settings className="h-5 w-5 text-[#008080]" />
-                <h3 className="text-base font-bold text-brandText">App Settings</h3>
-              </div>
-              <button onClick={() => setShowSettingsModal(false)} className="rounded-full p-1 text-gray-400 hover:bg-gray-100">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
+      <BottomSheet
+        open={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        title="App Settings"
+      >
             <div className="space-y-3 text-xs">
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
-                <span className="font-semibold text-brandText">Language</span>
-                <span className="text-gray-500">English (India)</span>
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="font-semibold text-[var(--text)]">Language</span>
+                <span className="text-[var(--muted)]">English (India)</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
-                <span className="font-semibold text-brandText">App Version</span>
-                <span className="text-[#008080] font-semibold">v1.0.13</span>
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="font-semibold text-[var(--text)]">App Version</span>
+                <span className="text-[#008080] dark:text-teal-300 font-semibold">v1.0.16</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-gray-100">
-                <span className="font-semibold text-brandText">Theme</span>
+              <div className="flex items-center justify-between py-2 border-b border-[var(--border)]">
+                <span className="font-semibold text-[var(--text)]">Theme</span>
                 <span className="text-[#64748B] dark:text-[#94A3B8] capitalize">
                   {themePref === 'system' ? 'System (Auto)' : `${themePref} Mode`}
                 </span>
@@ -1282,13 +1240,11 @@ export const ProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowSettingsModal(false)}
-              className="w-full rounded-xl bg-gray-100 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-200"
+              className="w-full rounded-xl bg-gray-100 dark:bg-[#1E293B] py-2.5 text-xs font-bold text-[var(--text-2)]"
             >
               Close
             </button>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
     </div>
   );
 };

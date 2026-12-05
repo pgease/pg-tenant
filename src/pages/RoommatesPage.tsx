@@ -60,7 +60,7 @@ export const RoommatesPage: React.FC = () => {
           <Loader2 className="h-6 w-6 animate-spin text-[#008080]" />
         </div>
       ) : error ? (
-        <div className="rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50/70 dark:bg-rose-950/30 p-6 text-center space-y-3">
+        <div className="rounded-2xl border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40/70 dark:bg-rose-950/30 p-6 text-center space-y-3">
           <p className="text-sm font-bold text-rose-800 dark:text-rose-200">Unable to load roommates</p>
           <p className="text-xs text-rose-700 dark:text-rose-300">{error}</p>
           <button

@@ -77,7 +77,7 @@ export function TenantOfflineBanner() {
       <button
         type="button"
         onClick={() => setOnline(navigator.onLine)}
-        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#008080] text-[#008080] bg-white text-[11px] font-semibold"
+        className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#008080] text-[#008080] bg-[var(--surface)] text-[11px] font-semibold"
       >
         <RefreshCw className="h-3 w-3" />
         <span>Retry</span>

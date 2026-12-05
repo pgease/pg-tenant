@@ -8,8 +8,8 @@ interface InlineErrorProps {
 
 export const InlineError: React.FC<InlineErrorProps> = ({ message, onRetry }) => {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 text-center shadow-xs space-y-2.5">
-      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-[#008080]">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 text-center shadow-xs space-y-2.5">
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/50 text-[#008080]">
         <AlertCircle className="h-5 w-5 text-[#008080]" />
       </div>
       <p className="text-xs font-semibold text-[#1F2937] leading-relaxed">{message}</p>

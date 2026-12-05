@@ -182,7 +182,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               onClose();
               navigate('/profile');
             }}
-            className="flex flex-col items-center border-b border-gray-100 bg-gradient-to-b from-teal-50/70 to-white px-4 py-4 cursor-pointer text-center hover:bg-teal-50/90 transition-colors shrink-0"
+            className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white px-4 py-4 cursor-pointer text-center hover:bg-teal-50/90 transition-colors shrink-0"
           >
             <div className="relative mb-2 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#008080] font-bold text-white text-lg shadow-md overflow-hidden shrink-0">
               {tenantPhoto ? (
@@ -203,18 +203,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
             <p className="text-xs text-[#008080] font-medium mt-0.5 line-clamp-1">
               {roomName}
             </p>
-            <p className="text-[11px] text-gray-500 line-clamp-1">
+            <p className="text-[11px] text-[var(--muted)] line-clamp-1">
               {pgName}
             </p>
           </div>
         ) : (
-          <div className="flex flex-col items-center border-b border-gray-100 bg-gradient-to-b from-teal-50/70 to-white px-4 py-5 text-center shrink-0">
+          <div className="flex flex-col items-center border-b border-[var(--border)] bg-gradient-to-b from-teal-50/70 to-white px-4 py-5 text-center shrink-0">
             {/* Avatar "G" */}
             <div className="mb-2.5 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-[#008080] font-bold text-white text-xl shadow-md shrink-0">
               G
             </div>
             <h3 className="text-sm font-bold text-[#1F2937]">Guest Explorer</h3>
-            <p className="text-xs text-gray-500 mt-0.5 max-w-[220px] leading-relaxed">
+            <p className="text-xs text-[var(--muted)] mt-0.5 max-w-[220px] leading-relaxed">
               Sign in to see your PG, payments and documents
             </p>
             <button
@@ -271,7 +271,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               ))}
 
               {/* Account extras */}
-              <div className="space-y-1 border-t border-gray-100 pt-3">
+              <div className="space-y-1 border-t border-[var(--border)] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowSupportModal(true)}
@@ -393,18 +393,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
       {/* Quick Help & Support Modal */}
       {showSupportModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 animate-fade-in">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-5 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2">
+          <div className="w-full max-w-sm rounded-2xl bg-[var(--surface)] p-5 space-y-4 shadow-xl">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
               <h3 className="text-sm font-bold text-[#1F2937]">Help & Support</h3>
               <button
                 type="button"
                 onClick={() => setShowSupportModal(false)}
-                className="text-gray-400 hover:text-gray-600"
+                className="text-[var(--muted)] hover:text-gray-600"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="text-xs text-gray-600 leading-relaxed">
+            <p className="text-xs text-[var(--text-2)] leading-relaxed">
               Need assistance with finding a PG, your stay or rent payments?
             </p>
             <div className="space-y-2">
@@ -418,7 +418,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               </a>
               <a
                 href="tel:+917701953356"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-gray-200 text-[#1F2937] hover:bg-gray-50 text-xs font-bold"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border)] text-[#1F2937] hover:bg-gray-50 text-xs font-bold"
               >
                 <span>Call Helpline (+91 77019 53356)</span>
               </a>
