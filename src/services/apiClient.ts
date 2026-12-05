@@ -83,6 +83,13 @@ export async function clearTenantAuth(): Promise<void> {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(REFRESH_KEY);
   localStorage.removeItem(TENANT_DATA_KEY);
+  localStorage.removeItem('pgease_tenant_home_cache_v1');
+  for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith('pgease_tenant_home_cache_v1:')) {
+      localStorage.removeItem(key);
+    }
+  }
   sessionStorage.removeItem('pgease_guest_mode');
   delete apiClient.defaults.headers.common.Authorization;
 

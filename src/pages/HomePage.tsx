@@ -51,14 +51,19 @@ export const HomePage: React.FC = () => {
   const [nameInput, setNameInput] = useState<string>(tenant?.name || '');
   const [savingName, setSavingName] = useState<boolean>(false);
 
-  const cachedHome = (() => {
+  const cacheKey = tenant?.id ? `pgease_tenant_home_cache_v1:${tenant.id}` : null;
+
+  const readUserCache = (key: string | null) => {
+    if (!key) return null;
     try {
-      const raw = localStorage.getItem('pgease_tenant_home_cache_v1');
+      const raw = localStorage.getItem(key);
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
-  })();
+  };
+
+  const cachedHome = readUserCache(cacheKey);
 
   // Live resident widgets data
   const [todayDining, setTodayDining] = useState<any>(cachedHome?.todayDining ?? null);
@@ -68,6 +73,16 @@ export const HomePage: React.FC = () => {
   const [kycData, setKycData] = useState<any | null>(cachedHome?.kycData ?? null);
   const [showPayModal, setShowPayModal] = useState<boolean>(false);
   const [loadingData, setLoadingData] = useState<boolean>(!cachedHome);
+
+  useEffect(() => {
+    const nextCache = readUserCache(cacheKey);
+    setTodayDining(nextCache?.todayDining ?? null);
+    setRentDues(nextCache?.rentDues ?? null);
+    setHasUnreadNotices(Boolean(nextCache?.hasUnreadNotices));
+    setAgreements(Array.isArray(nextCache?.agreements) ? nextCache.agreements : []);
+    setKycData(nextCache?.kycData ?? null);
+    setLoadingData(!nextCache);
+  }, [cacheKey]);
   const [guestQuery, setGuestQuery] = useState<string>('');
   const [featuredPgs, setFeaturedPgs] = useState<any[]>([]);
   const [loadingFeatured, setLoadingFeatured] = useState<boolean>(false);
@@ -111,18 +126,20 @@ export const HomePage: React.FC = () => {
           nextKyc = kycRes.value;
           setKycData(nextKyc);
         }
-        try {
-          localStorage.setItem(
-            'pgease_tenant_home_cache_v1',
-            JSON.stringify({
-              hasUnreadNotices: nextUnread,
-              agreements: nextAgreements,
-              kycData: nextKyc,
-              todayDining,
-              rentDues,
-            }),
-          );
-        } catch {}
+        if (cacheKey) {
+          try {
+            localStorage.setItem(
+              cacheKey,
+              JSON.stringify({
+                hasUnreadNotices: nextUnread,
+                agreements: nextAgreements,
+                kycData: nextKyc,
+                todayDining,
+                rentDues,
+              }),
+            );
+          } catch {}
+        }
       }
 
       if (isLinkedTenant) {
@@ -151,14 +168,16 @@ export const HomePage: React.FC = () => {
           nextDues = duesRes.value;
           setRentDues(duesRes.value);
         }
-        try {
-          const prevRaw = localStorage.getItem('pgease_tenant_home_cache_v1');
-          const prev = prevRaw ? JSON.parse(prevRaw) : {};
-          localStorage.setItem(
-            'pgease_tenant_home_cache_v1',
-            JSON.stringify({ ...prev, todayDining: nextDining, rentDues: nextDues }),
-          );
-        } catch {}
+        if (cacheKey) {
+          try {
+            const prevRaw = localStorage.getItem(cacheKey);
+            const prev = prevRaw ? JSON.parse(prevRaw) : {};
+            localStorage.setItem(
+              cacheKey,
+              JSON.stringify({ ...prev, todayDining: nextDining, rentDues: nextDues }),
+            );
+          } catch {}
+        }
       }
     } finally {
       setLoadingData(false);
