@@ -18,6 +18,10 @@ import {
   Building2,
   Sparkles,
   Check,
+  Phone,
+  Headphones,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
 
 const WhatsAppIcon = ({ className = 'h-4 w-4' }: { className?: string }) => (
@@ -357,106 +361,123 @@ export const LoginPage: React.FC = () => {
     <div
       className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col overflow-x-hidden overflow-y-auto font-poppins select-none"
       style={{
-        paddingTop: 'max(0.5rem, env(safe-area-inset-top))',
-        paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
+        paddingBottom: keyboardOpen ? '0.75rem' : 'max(1.5rem, env(safe-area-inset-bottom))',
       }}
     >
-      {/* Top 320dp Soft Gradient */}
-      <div className="absolute top-0 inset-x-0 h-[320px] bg-gradient-to-b from-[#E6F3F3] to-[#FFFFFF] dark:from-[#0F766E]/20 dark:to-[#0B1220] pointer-events-none" />
-
-      {/* Top Navigation Row: Back Button, Theme Toggle, and Skip */}
+      {/* Top Teal Brand Hero (~35% height; collapses smoothly when keyboard opens) */}
       <div
-        className="relative z-20 flex items-center justify-between px-6 pt-4 pb-2"
-        style={{ paddingTop: 'max(1.25rem, env(safe-area-inset-top))' }}
+        className={`relative shrink-0 bg-gradient-to-br from-[#008080] via-[#006F6F] to-[#005252] text-white px-5 flex flex-col justify-between overflow-hidden transition-all duration-150 ${
+          keyboardOpen
+            ? 'pb-7 pt-2'
+            : 'min-h-[205px] h-[33dvh] max-h-[250px] pb-10'
+        }`}
+        style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
       >
-        <div className="flex items-center gap-2">
+        <div
+          className="absolute inset-0 opacity-[0.08] pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, #FFFFFF 1.5px, transparent 0)',
+            backgroundSize: '20px 20px',
+          }}
+        />
+        <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-white/10 blur-xl pointer-events-none" />
+
+        {/* Top Navigation Row */}
+        <div className="relative z-20 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (step === 'onboarding') {
+                  setStep('otp');
+                } else if (step === 'otp') {
+                  setStep('phone');
+                } else {
+                  handleSkipLogin();
+                }
+              }}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 active:scale-95 transition-all"
+              title="Go Back"
+              aria-label="Go Back"
+            >
+              <ArrowLeft className="h-4.5 w-4.5" />
+            </button>
+            <button
+              type="button"
+              onClick={toggleLoginTheme}
+              className="flex h-9 items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 text-xs font-semibold text-white hover:bg-white/25 active:scale-95 transition-all"
+              title={isDarkLogin ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            >
+              {isDarkLogin ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5 text-white" />}
+              <span>{isDarkLogin ? 'Light' : 'Dark'}</span>
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={() => {
-              if (step === 'onboarding') {
-                setStep('otp');
-              } else if (step === 'otp') {
-                setStep('phone');
-              } else {
-                handleSkipLogin();
-              }
-            }}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/80 dark:bg-[#1F2937] text-gray-700 dark:text-[#F1F5F9] shadow-xs border border-gray-200/60 dark:border-[#273244] hover:bg-white active:scale-95 transition-all"
-            title="Go Back"
+            onClick={handleSkipLogin}
+            className="text-xs font-semibold text-white/95 hover:text-white underline underline-offset-2 transition-colors"
           >
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={toggleLoginTheme}
-            className="flex h-10 items-center gap-1.5 rounded-full bg-white/80 dark:bg-[#1F2937] px-3 text-xs font-semibold text-gray-700 dark:text-[#F1F5F9] shadow-xs border border-gray-200/60 dark:border-[#273244] active:scale-95 transition-all"
-            title={isDarkLogin ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-          >
-            {isDarkLogin ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-[#0F766E]" />}
-            <span>{isDarkLogin ? 'Light' : 'Dark'}</span>
+            Skip for now
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSkipLogin}
-          className="text-xs font-semibold text-[#008080] hover:text-[#005F5F] transition-colors"
-        >
-          Skip for now
-        </button>
-      </div>
-
-      {/* Main Content Area */}
-      <div className="relative z-10 flex-1 flex flex-col items-center px-6 pt-1 pb-4 max-w-md mx-auto w-full">
-        {/* Logo + Header: Collapses into one compact row (40px logo + app name, 150ms) when keyboard opens (C1) */}
+        {/* Hero Logo + Name (collapses to compact row on keyboard open) */}
         <div
-          className={`transition-all duration-150 ${
+          className={`relative z-10 transition-all duration-150 ${
             keyboardOpen
-              ? 'flex items-center gap-3 w-full mb-3'
-              : 'flex flex-col items-center w-full mb-3 sm:mb-5'
+              ? 'flex items-center gap-2.5 pt-2'
+              : 'flex flex-col items-center text-center my-auto pt-1'
           }`}
         >
           <div
-            className={`login-logo-box flex items-center justify-center rounded-full bg-[#008080] shadow-md shrink-0 transition-all duration-150 ${
-              keyboardOpen
-                ? 'h-10 w-10 mb-0'
-                : 'h-[72px] w-[72px] sm:h-[96px] sm:w-[96px] mb-2.5 sm:mb-4'
+            className={`login-logo-box flex items-center justify-center rounded-2xl bg-white/15 border border-white/25 shadow-lg backdrop-blur-sm shrink-0 transition-all duration-150 ${
+              keyboardOpen ? 'h-10 w-10' : 'h-16 w-16 mb-2.5'
             }`}
           >
             <img
               src="/brand/pgease-mark-white.svg"
               alt="PG Ease"
               className={`w-auto object-contain transition-all duration-150 ${
-                keyboardOpen ? 'h-6' : 'h-[44px] sm:h-[60px]'
+                keyboardOpen ? 'h-6' : 'h-10'
               }`}
             />
           </div>
-
-          <div className={keyboardOpen ? 'text-left min-w-0' : 'w-full text-center'}>
-            <h1
-              className={`font-semibold text-[#1F2937] dark:text-[#F1F5F9] tracking-tight transition-all duration-150 ${
-                keyboardOpen
-                  ? 'text-base leading-tight'
-                  : 'text-[22px] sm:text-[24px] leading-[30px] sm:leading-[34px] w-full text-center'
-              }`}
-            >
-              {step === 'phone'
-                ? 'Welcome to PG Ease'
-                : step === 'otp'
-                ? 'Verify 4-Digit Code'
-                : 'Complete Your Profile 🎉'}
-            </h1>
-            {!keyboardOpen && (
-              <p className="mt-1 text-[13px] sm:text-[14px] font-normal text-[#6B7280] dark:text-[#94A3B8] leading-[20px] sm:leading-[22px] max-w-[300px] mx-auto text-center">
-                {step === 'phone'
-                  ? 'Enter your mobile number to sign in or get started.'
-                  : step === 'otp'
-                  ? `Enter the 4-digit verification code sent via ${channel === 'whatsapp' ? 'WhatsApp' : 'SMS'} to +91 ${phone}.`
-                  : 'Tell us your name and how you plan to use PG Ease to personalize your experience.'}
+          <div className={keyboardOpen ? 'text-left min-w-0' : 'text-center'}>
+            <p className={`font-bold text-white tracking-tight leading-tight ${keyboardOpen ? 'text-base' : 'text-[18px]'}`}>
+              PG Ease
+            </p>
+            {keyboardOpen && (
+              <p className="text-[11px] text-white/80 truncate">
+                Log in to your PG
               </p>
             )}
           </div>
         </div>
+      </div>
+
+      {/* Curved Overlapping Sheet */}
+      <div className="relative z-20 -mt-6 flex-1 rounded-t-[28px] bg-[#FFFFFF] dark:bg-[#0B1220] px-5 pt-6 pb-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex flex-col items-center">
+        <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-between">
+          <div className="w-full">
+            {!keyboardOpen && (
+              <div className="w-full text-center mb-5">
+                <h1 className="text-[21px] font-bold text-[#1F2937] dark:text-[#F1F5F9] tracking-tight">
+                  {step === 'phone'
+                    ? 'Welcome to PG Ease'
+                    : step === 'otp'
+                    ? 'Verify 4-Digit Code'
+                    : 'Complete Your Profile 🎉'}
+                </h1>
+                <p className="mt-1 text-[13px] font-normal text-[#6B7280] dark:text-[#94A3B8] leading-[20px]">
+                  {step === 'phone'
+                    ? 'Log in to your PG'
+                    : step === 'otp'
+                    ? `Enter the 4-digit verification code sent via ${channel === 'whatsapp' ? 'WhatsApp' : 'SMS'} to +91 ${phone}.`
+                    : 'Tell us your name and how you plan to use PG Ease to personalize your experience.'}
+                </p>
+              </div>
+            )}
 
         {/* Form Container */}
         <div className="w-full space-y-3.5 sm:space-y-4">
@@ -485,9 +506,10 @@ export const LoginPage: React.FC = () => {
               }}
               className="space-y-4"
             >
-              {/* Phone Input Box: height 52, radius 12, border #D1D5DB, fill #F9FAFB, divider after +91 */}
-              <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] px-2.5 shadow-xs focus-within:border-[#008080] focus-within:bg-white transition-all">
-                <div className="flex items-center text-sm font-semibold text-[var(--text)] pr-2 border-r border-[#D1D5DB] flex-shrink-0 select-none">
+              {/* Phone Input Box: height 52, radius 12 */}
+              <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#111827] px-2.5 shadow-xs focus-within:border-[#008080] focus-within:bg-white dark:focus-within:bg-[#111827] transition-all">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] pr-2.5 border-r border-[#D1D5DB] dark:border-[#334155] flex-shrink-0 select-none">
+                  <span>🇮🇳</span>
                   <span>+91</span>
                 </div>
 
@@ -554,7 +576,7 @@ export const LoginPage: React.FC = () => {
                   </>
                 ) : (
                   <>
-                    <span>{channel === 'whatsapp' ? 'Get Verification Code on WhatsApp' : 'Get Verification Code on SMS'}</span>
+                    <span>Get OTP</span>
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}
@@ -581,7 +603,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => handleOtpChange(index, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                     onPaste={handleOtpPaste}
-                    className="h-[52px] w-[52px] rounded-[12px] border border-[#D1D5DB] bg-[#F9FAFB] text-center text-xl font-bold text-[var(--text)] focus:border-[#008080] focus:bg-white focus:outline-none transition-all shadow-xs"
+                    className="h-[52px] w-[52px] rounded-[12px] border border-[#D1D5DB] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#111827] text-center text-xl font-bold text-[var(--text)] focus:border-[#008080] focus:bg-white dark:focus:bg-[#1E293B] focus:outline-none transition-all shadow-xs"
                   />
                 ))}
               </div>
@@ -594,9 +616,9 @@ export const LoginPage: React.FC = () => {
                     setStep('phone');
                     setError(null);
                   }}
-                  className="font-medium text-[var(--muted)] hover:text-gray-800"
+                  className="font-semibold text-[#008080] hover:underline"
                 >
-                  Edit Number
+                  Change number
                 </button>
 
                 {canResend ? (
@@ -827,31 +849,86 @@ export const LoginPage: React.FC = () => {
           )}
         </div>
 
-        {/* Footer Legal Links (hidden while typing to keep OTP buttons visible) */}
+        {/* Support, Owner link & Footer Legal Links (hidden while typing to keep buttons visible) */}
         {!keyboardOpen && (
-          <div className="py-6 text-center space-y-3">
-          <p className="text-[11px] text-[var(--muted)] leading-relaxed px-4">
-            By signing in, you agree to our{' '}
-            <a
-              href="https://pgease.com/privacy-policy/tenants"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#008080] underline font-medium hover:text-[#006060]"
-            >
-              Privacy Policy
-            </a>{' '}
-            and{' '}
-            <a
-              href="https://pgease.com/refund-policy/tenants"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#008080] underline font-medium hover:text-[#006060]"
-            >
-              Refund Policy
-            </a>
-          </p>
-        </div>
+          <div className="mt-6 space-y-4 w-full">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-3">
+                <div className="h-px flex-1 bg-gray-200 dark:bg-[#273244]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#94A3B8]">
+                  <Headphones className="h-3.5 w-3.5 text-[#008080]" />
+                  Customer support
+                </span>
+                <div className="h-px flex-1 bg-gray-200 dark:bg-[#273244]" />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href="tel:+917701953356"
+                  className="h-10 rounded-xl border border-gray-200 dark:border-[#273244] bg-gray-50/70 dark:bg-[#111827] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[#F1F5F9] hover:border-[#008080] transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#008080]" />
+                  <span>Call us</span>
+                </a>
+                <a
+                  href="https://wa.me/917701953356?text=Hi%2C%20I%20need%20help%20logging%20in%20to%20PG%20Ease"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="h-10 rounded-xl border border-gray-200 dark:border-[#273244] bg-gray-50/70 dark:bg-[#111827] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[#F1F5F9] hover:border-[#008080] transition-colors"
+                >
+                  <WhatsAppIcon className="h-3.5 w-3.5" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="py-2 text-center space-y-2.5">
+              <div className="flex items-center justify-center gap-4 text-xs">
+                <a
+                  href="https://app.pgease.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#008080] hover:underline"
+                >
+                  <span>Are you a PG owner?</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href="https://help.pgease.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#008080] hover:underline"
+                >
+                  <PlayCircle className="h-3.5 w-3.5" />
+                  <span>Watch how PG Ease works</span>
+                </a>
+              </div>
+
+              <p className="text-[11px] text-[var(--muted)] leading-relaxed px-4">
+                By signing in, you agree to our{' '}
+                <a
+                  href="https://pgease.com/privacy-policy/tenants"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#008080] underline font-medium hover:text-[#006060]"
+                >
+                  Privacy Policy
+                </a>{' '}
+                and{' '}
+                <a
+                  href="https://pgease.com/refund-policy/tenants"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#008080] underline font-medium hover:text-[#006060]"
+                >
+                  Refund Policy
+                </a>
+              </p>
+            </div>
+          </div>
         )}
+          </div>
+        </div>
       </div>
     </div>
   );
