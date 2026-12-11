@@ -391,7 +391,7 @@ export const TransactionHistoryPage: React.FC = () => {
                     <div className="min-w-0">
                       <span className="font-bold text-rose-950">Payment Proof Rejected by PG Manager</span>
                       <p className="text-[11px] text-rose-800 dark:text-rose-200 mt-0.5 leading-relaxed">
-                        Reason: {tx.rejectionReason || 'UTR transaction reference was not found in property bank statement. Please verify with your bank or resubmit.'}
+                        {tx.rejectionReason ? `Reason: ${tx.rejectionReason}` : 'Rejected by owner'}
                       </p>
                     </div>
                   </div>

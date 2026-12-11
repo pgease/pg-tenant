@@ -10,6 +10,8 @@ import {
   Download,
   FileText,
   Check,
+  XCircle,
+  AlertCircle,
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -29,6 +31,7 @@ export const PaymentsPage: React.FC = () => {
   const [dues, setDues] = useState<RentCollectionDetails | null>(null);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [showPayModal, setShowPayModal] = useState(false);
   const [modalInitialItem, setModalInitialItem] = useState<'all' | 'rent' | 'security' | 'dues'>('all');
   const [modalPreselectedDueId, setModalPreselectedDueId] = useState<string | null>(null);
@@ -37,6 +40,7 @@ export const PaymentsPage: React.FC = () => {
 
   const loadPaymentData = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       if (isAuthenticated && isLinkedTenant) {
         const [duesRes, historyRes] = await Promise.allSettled([
@@ -54,9 +58,13 @@ export const PaymentsPage: React.FC = () => {
             (Array.isArray(historyRes.value) ? historyRes.value : []);
           setTransactions(txList);
         }
+        if (duesRes.status === 'rejected' && historyRes.status === 'rejected') {
+          setLoadError('Could not load payment details. Please try again.');
+        }
       }
     } catch (err) {
       console.error('Failed to load payment data:', err);
+      setLoadError('Could not load payment details. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -130,6 +138,14 @@ export const PaymentsPage: React.FC = () => {
       .reduce((sum, d) => sum + Number(d.balance ?? d.amount ?? 0), 0);
 
   const balanceDue = Math.max(rawBalanceDue, itemizedPendingTotal);
+  const paidThisMonth = Number(dues?.summary?.amountPaid ?? 0);
+
+  const populatedCategoryCount = [
+    monthlyRent > 0,
+    securityDepositAmount > 0,
+    otherDuesList.length > 0,
+  ].filter(Boolean).length;
+  const showCategoryTabs = populatedCategoryCount > 1;
 
   const modalDues = dues ?? ({
     period: { label: 'Current Stay' },
@@ -332,6 +348,38 @@ export const PaymentsPage: React.FC = () => {
         </a>
       </p>
 
+      {loadError && (
+        <div className="rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs text-rose-800 dark:text-rose-200 font-medium">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{loadError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={loadPaymentData}
+            className="text-xs font-bold text-[#008080] dark:text-[#2DD4BF] hover:underline shrink-0"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Compact Pending / Paid This Month Tiles */}
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-xs">
+          <span className="text-[11px] font-semibold text-[var(--muted)] block">Pending</span>
+          <p className="text-lg sm:text-xl font-black text-amber-700 dark:text-amber-300 tabular-nums mt-0.5">
+            ₹{balanceDue.toLocaleString('en-IN')}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 shadow-xs">
+          <span className="text-[11px] font-semibold text-[var(--muted)] block">Paid this month</span>
+          <p className="text-lg sm:text-xl font-black text-emerald-700 dark:text-emerald-300 tabular-nums mt-0.5">
+            ₹{paidThisMonth.toLocaleString('en-IN')}
+          </p>
+        </div>
+      </div>
+
       {/* ==================================================================== */}
       {/* 2. ITEMISED DUES LIST (T5: Rent, Electricity, Maint, Deposit)        */}
       {/* ==================================================================== */}
@@ -499,28 +547,30 @@ export const PaymentsPage: React.FC = () => {
           </h3>
         </div>
 
-        {/* Category Pills */}
-        <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-          {[
-            { id: 'all' as const, label: 'All Bills' },
-            { id: 'rent' as const, label: 'Rent' },
-            { id: 'deposit' as const, label: 'Security Deposit' },
-            { id: 'utilities' as const, label: 'Utilities & Extra' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setSelectedCategoryTab(tab.id)}
-              className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                selectedCategoryTab === tab.id
-                  ? 'bg-[#008080] text-white shadow-xs'
-                  : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-2)] hover:bg-gray-50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        {/* Category Pills — only rendered when multiple categories exist */}
+        {showCategoryTabs && (
+          <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            {[
+              { id: 'all' as const, label: 'All Bills' },
+              { id: 'rent' as const, label: 'Rent' },
+              { id: 'deposit' as const, label: 'Security Deposit' },
+              { id: 'utilities' as const, label: 'Utilities & Extra' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setSelectedCategoryTab(tab.id)}
+                className={`rounded-xl px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                  selectedCategoryTab === tab.id
+                    ? 'bg-[#008080] text-white shadow-xs'
+                    : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-2)] hover:bg-gray-50'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Tab Content Cards */}
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm space-y-3">
@@ -591,57 +641,114 @@ export const PaymentsPage: React.FC = () => {
             onClick={() => navigate('/payments/history')}
             className="text-[11px] font-bold text-[#008080] hover:underline"
           >
-            All receipts →
+            View all transactions →
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100">
+        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100 dark:divide-[#273244]">
           {transactions.length > 0 ? (
-            transactions.slice(0, 5).map((tx) => {
+            transactions.slice(0, 6).map((tx) => {
               const amount = Number(tx.amount || tx.rentAmount || 0);
-              const dateStr = tx.paidAt || tx.paymentDate || tx.createdAt;
+              const dateStr = tx.paidAt || tx.paymentDate || tx.date || tx.createdAt;
               const formattedDate = dateStr
                 ? new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                 : 'Recent';
               const mode = tx.paymentMethod || tx.method || 'Online UPI';
+              const st = String(tx.status || '').toUpperCase();
+              const isUnderReview = st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING';
+              const isRejected = st === 'REJECTED' || st === 'FAILED';
+              const isPaid = !isUnderReview && !isRejected;
 
               return (
-                <div key={tx.id} className="flex items-center justify-between p-4 hover:bg-slate-50/50 transition-colors">
-                  <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700">
-                      <Check className="h-4 w-4 stroke-[3]" />
+                <div key={tx.id} className="p-4 hover:bg-slate-50/50 dark:hover:bg-[#1F2937]/40 transition-colors space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0 pr-2">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                          isUnderReview
+                            ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+                            : isRejected
+                              ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
+                              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                        }`}
+                      >
+                        {isUnderReview ? (
+                          <Clock className="h-4 w-4" />
+                        ) : isRejected ? (
+                          <XCircle className="h-4 w-4" />
+                        ) : (
+                          <Check className="h-4 w-4 stroke-[3]" />
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <p className="text-xs font-bold text-[var(--text)] truncate">
+                            {tx.title || 'Rent Settlement'}
+                          </p>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                              isUnderReview
+                                ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800'
+                                : isRejected
+                                  ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-800'
+                                  : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
+                            }`}
+                          >
+                            {isUnderReview
+                              ? 'Under review'
+                              : isRejected
+                                ? st === 'FAILED'
+                                  ? 'Failed'
+                                  : 'Rejected'
+                                : 'Paid'}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[var(--muted)] truncate mt-0.5">
+                          {formattedDate} · <span className="uppercase font-semibold">{mode}</span>
+                          {tx.utr || tx.transactionId ? ` · Ref ${tx.utr || tx.transactionId}` : ''}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-[var(--text)] truncate">
-                        {tx.title || 'Rent Settlement'}
-                      </p>
-                      <p className="text-[11px] text-[var(--muted)] truncate">
-                        {formattedDate} · <span className="uppercase font-semibold">{mode}</span>
-                      </p>
+
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <span
+                        className={`text-sm font-black tabular-nums ${
+                          isRejected
+                            ? 'text-rose-700 dark:text-rose-300'
+                            : isUnderReview
+                              ? 'text-amber-700 dark:text-amber-300'
+                              : 'text-emerald-700 dark:text-emerald-300'
+                        }`}
+                      >
+                        ₹{amount.toLocaleString('en-IN')}
+                      </span>
+
+                      {isPaid && (
+                        <button
+                          type="button"
+                          onClick={() => handleDownloadReceipt(tx)}
+                          disabled={downloadingReceiptId === tx.id}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[#008080] hover:bg-teal-50 dark:hover:bg-teal-950/40 transition-colors"
+                          title="Download receipt PDF"
+                        >
+                          <Download className="h-4 w-4" />
+                        </button>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="text-sm font-black text-emerald-700 tabular-nums">
-                      ₹{amount.toLocaleString('en-IN')}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadReceipt(tx)}
-                      disabled={downloadingReceiptId === tx.id}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[#008080] hover:bg-teal-50 transition-colors"
-                      title="Download receipt PDF"
-                    >
-                      <Download className="h-4 w-4" />
-                    </button>
-                  </div>
+                  {isRejected && (
+                    <p className="rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 px-3 py-1.5 text-[11px] text-rose-800 dark:text-rose-200">
+                      {tx.rejectionReason ? `Reason: ${tx.rejectionReason}` : 'Rejected by owner'}
+                    </p>
+                  )}
                 </div>
               );
             })
           ) : (
-            <div className="p-8 text-center text-xs text-[var(--muted)]">
-              No previous transactions recorded yet.
+            <div className="p-8 text-center space-y-1.5">
+              <Receipt className="h-7 w-7 mx-auto text-[var(--muted)] opacity-60" />
+              <p className="text-xs font-semibold text-[var(--text)]">No payments yet</p>
             </div>
           )}
         </div>
