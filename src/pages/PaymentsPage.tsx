@@ -15,6 +15,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { tenantService, type RentCollectionDetails, type OtherDueItem } from '../services/tenantService';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
 import { toast, toastError } from '../components/ui/use-toast';
 
@@ -242,7 +243,7 @@ export const PaymentsPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-5 pt-1 pb-8 animate-fade-in">
+    <PullToRefresh onRefresh={loadPaymentData} className="space-y-5 pt-1 pb-8 animate-fade-in">
       {alreadyPaidNotice && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
@@ -645,6 +646,6 @@ export const PaymentsPage: React.FC = () => {
           )}
         </div>
       </div>
-    </div>
+    </PullToRefresh>
   );
 };

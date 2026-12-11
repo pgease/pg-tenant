@@ -13,6 +13,7 @@ import { tenantService } from '../services/tenantService';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
 import { useAuth } from '../context/AuthContext';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 
 export interface NoticeItem {
   id: string;
@@ -86,6 +87,16 @@ export const AnnouncementsPage: React.FC = () => {
           PG Notice Board
         </span>
       </div>
+
+      <PullToRefresh
+        onRefresh={async () => {
+          if (!isAuthenticated) return;
+          const data = await tenantService.getNotices();
+          setNotices(Array.isArray(data) ? data : []);
+          setLoadError(false);
+        }}
+        className="space-y-4"
+      >
 
       {/* Main Title Banner */}
       <div className="rounded-3xl bg-gradient-to-br from-purple-700 via-indigo-800 to-indigo-950 p-5 text-white shadow-lg space-y-1.5">
@@ -205,6 +216,7 @@ export const AnnouncementsPage: React.FC = () => {
         )}
       </div>
       </SwipeTabs>
+      </PullToRefresh>
     </div>
   );
 };

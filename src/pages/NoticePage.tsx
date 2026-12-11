@@ -16,6 +16,7 @@ import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
 import { inventoryService, type TenantCheckoutSummary } from '../services/inventoryService';
 import { useAuth } from '../context/AuthContext';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 import { NativeDatePicker } from '../components/common/NativeDatePicker';
 import { formatDateToDDMMYYYY, getKolkataTodayYYYYMMDD } from '../utils/dateUtils';
 import { toast, toastError } from '../components/ui/use-toast';
@@ -210,6 +211,8 @@ export const NoticePage: React.FC = () => {
           {noticeDays}-Day Policy
         </span>
       </div>
+
+      <PullToRefresh onRefresh={loadNotice} className="space-y-4">
 
       {msg && (
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 text-xs font-semibold text-emerald-800 dark:text-emerald-200 flex items-center gap-2">
@@ -580,6 +583,7 @@ export const NoticePage: React.FC = () => {
               </button>
             </div>
       </BottomSheet>
+      </PullToRefresh>
     </div>
   );
 };

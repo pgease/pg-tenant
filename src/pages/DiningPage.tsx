@@ -13,6 +13,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 
 export interface DayOption {
   dayOfWeek: number; // 0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday
@@ -259,6 +260,8 @@ export const DiningPage: React.FC = () => {
         </div>
       </div>
 
+      <PullToRefresh onRefresh={() => loadDining(true)} className="space-y-4">
+
       {/* Days of Week Selector Carousel */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
         {DAYS_MAP.map((day) => {
@@ -399,6 +402,7 @@ export const DiningPage: React.FC = () => {
           <li>Utensils must be placed on the return rack after dining.</li>
         </ul>
       </div>
+      </PullToRefresh>
     </div>
   );
 };

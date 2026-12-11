@@ -22,6 +22,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 import { tenantService, type RentCollectionDetails } from '../services/tenantService';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 import { searchService } from '../services/searchService';
 import { PropertyCard } from '../components/search/PropertyCard';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
@@ -501,6 +502,7 @@ export const HomePage: React.FC = () => {
         </button>
       </div>
 
+      <PullToRefresh onRefresh={loadData} className="space-y-4">
       {loadingData ? (
         /* Zero Layout Shift Skeletons (T3) */
         <div className="space-y-4">
@@ -962,6 +964,7 @@ export const HomePage: React.FC = () => {
           isSecurityPaid={isSecurityPaid}
         />
       )}
+      </PullToRefresh>
     </div>
   );
 };
