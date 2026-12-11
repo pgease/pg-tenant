@@ -20,8 +20,11 @@ import {
   Sparkles,
   Home,
   Zap,
+  Phone,
 } from 'lucide-react';
 import { type RentCollectionDetails, tenantService } from '../../services/tenantService';
+import { useAuth } from '../../context/AuthContext';
+import { mapFriendlyError } from '../../lib/errorMessages';
 import { NativeDatePicker } from '../common/NativeDatePicker';
 import { formatDateToDDMMYYYY, getKolkataTodayYYYYMMDD } from '../../utils/dateUtils';
 
@@ -48,7 +51,28 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   isSecurityPaid = false,
   preselectedDueId = null,
 }) => {
+  const { propertyDetails } = useAuth();
   const [paymentMode, setPaymentMode] = useState<PaymentMode>('gateway');
+  const [paymentOptions, setPaymentOptions] = useState<{
+    manual?: {
+      available?: boolean;
+      upiId?: string | null;
+      payeeName?: string | null;
+      qrImageUrl?: string | null;
+      upiDeepLink?: string | null;
+      bank?: {
+        accountName?: string;
+        accountNumberMasked?: string;
+        ifscCode?: string;
+        bankName?: string;
+      } | null;
+    };
+    gateway?: {
+      available?: boolean;
+      reasonCode?: string;
+      message?: string;
+    };
+  } | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   // Itemized Selection State
@@ -205,22 +229,33 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     setCashReceiptFile(null);
     setCashNotes('');
 
-    tenantService
-      .getEasebuzzConfig()
-      .then((cfg) => {
-        if (!isMounted) return;
-        setGatewayConfig(cfg);
-        if (cfg.available) {
-          setPaymentMode('gateway');
-        } else {
-          setPaymentMode('upi');
-        }
-      })
-      .catch(() => {
-        if (!isMounted) return;
-        setGatewayConfig({ available: false, checkoutMode: 'hosted' });
-        setPaymentMode('upi');
+    Promise.allSettled([
+      tenantService.getEasebuzzConfig(),
+      tenantService.getPaymentOptions(),
+    ]).then(([cfgRes, optsRes]) => {
+      if (!isMounted) return;
+      const cfg =
+        cfgRes.status === 'fulfilled'
+          ? cfgRes.value
+          : { available: false, checkoutMode: 'hosted' as const };
+      const opts = optsRes.status === 'fulfilled' ? optsRes.value : null;
+      setPaymentOptions(opts);
+
+      const gwAvailable = Boolean(
+        opts?.gateway ? opts.gateway.available : cfg.available,
+      );
+      setGatewayConfig({
+        ...cfg,
+        available: gwAvailable,
+        reason: opts?.gateway?.message || cfg.reason,
       });
+
+      if (gwAvailable) {
+        setPaymentMode('gateway');
+      } else {
+        setPaymentMode('upi');
+      }
+    });
 
     return () => {
       isMounted = false;
@@ -264,7 +299,10 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
       }
     } catch (err: any) {
       setErrorMessage(
-        err?.response?.data?.message || err.message || 'Failed to initiate online UPI payment. Please try Direct UPI or Cash.',
+        mapFriendlyError(
+          err,
+          'Online payment is unavailable right now. Please try Direct UPI or Cash.',
+        ),
       );
     } finally {
       setIsInitiatingGateway(false);
@@ -323,7 +361,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         onClose();
       }, 2500);
     } catch (err: any) {
-      setErrorMessage(err?.response?.data?.message || err.message || 'Failed to submit payment details. Please try again.');
+      setErrorMessage(mapFriendlyError(err, 'Failed to submit payment details. Please try again.'));
     } finally {
       setSubmitting(false);
       setUploading(false);
@@ -375,7 +413,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         onClose();
       }, 2500);
     } catch (err: any) {
-      setErrorMessage(err?.response?.data?.message || err.message || 'Failed to submit cash payment confirmation. Please try again.');
+      setErrorMessage(mapFriendlyError(err, 'Failed to submit cash payment confirmation. Please try again.'));
     } finally {
       setSubmitting(false);
       setUploading(false);
@@ -383,8 +421,14 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   };
 
   const settlement = dues?.settlement || {};
-  const upiId = settlement.upiId || settlement.settlementUpiId || null;
-  const payeeName = dues?.owner?.name || settlement.accountHolderName || dues?.property?.name || 'PG Stay';
+  const manualOpt = paymentOptions?.manual;
+  const upiId = settlement.upiId || settlement.settlementUpiId || manualOpt?.upiId || null;
+  const payeeName =
+    dues?.owner?.name ||
+    manualOpt?.payeeName ||
+    settlement.accountHolderName ||
+    dues?.property?.name ||
+    'PG Stay';
 
   // Format amount for standard NPCI UPI intent (must be positive number with 2 decimal places, e.g. 315.00)
   const formattedAmount = payableAmount > 0 ? payableAmount.toFixed(2) : '';
@@ -396,14 +440,34 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     : null;
 
   // Always render dynamic QR matching the live payable amount, fallback to static backend image if no UPI ID
-  const qrImageUrl = settlement.qrImageUrl || (settlement as any)?.settlementQrImageUrl || (settlement as any)?.settlementQrCodeUrl;
+  const qrImageUrl =
+    settlement.qrImageUrl ||
+    (settlement as any)?.settlementQrImageUrl ||
+    (settlement as any)?.settlementQrCodeUrl ||
+    manualOpt?.qrImageUrl;
   const qrDisplayUrl = upiIntentUrl
     ? `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiIntentUrl)}`
     : qrImageUrl || (settlement.upiQrString ? `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(settlement.upiQrString)}` : null);
-  const displayAccountNum = settlement.accountNumberMasked || settlement.accountNumber || settlement.settlementAccountNumber;
-  const displayIfsc = settlement.ifscCode || settlement.settlementIfsc;
-  const displayHolder = settlement.accountHolderName || settlement.settlementAccountHolder || dues?.owner?.name || 'PG Owner';
-  const displayBank = settlement.bankName || settlement.settlementBankName;
+  const displayAccountNum =
+    settlement.accountNumberMasked ||
+    settlement.accountNumber ||
+    settlement.settlementAccountNumber ||
+    manualOpt?.bank?.accountNumberMasked;
+  const displayIfsc = settlement.ifscCode || settlement.settlementIfsc || manualOpt?.bank?.ifscCode;
+  const displayHolder =
+    settlement.accountHolderName ||
+    settlement.settlementAccountHolder ||
+    manualOpt?.bank?.accountName ||
+    dues?.owner?.name ||
+    'PG Owner';
+  const displayBank = settlement.bankName || settlement.settlementBankName || manualOpt?.bank?.bankName;
+  const manualAvailable = Boolean(manualOpt?.available || upiId || displayAccountNum || qrDisplayUrl);
+  const ownerPhone =
+    (propertyDetails as any)?.owner?.phone ||
+    (propertyDetails as any)?.owner?.mobileContactNumber ||
+    (propertyDetails as any)?.property?.contactNumber ||
+    (dues?.owner as any)?.phone ||
+    '';
 
   return (
     <BottomSheet
@@ -724,15 +788,20 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         256-bit encrypted checkout with instant receipt generation
                       </p>
                     </>
-                  ) : (
-                    <div className="rounded-2xl border border-amber-200 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-3 text-center">
+                  ) : manualAvailable ? (
+                    <div className="rounded-2xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-3 text-center">
                       <AlertCircle className="h-7 w-7 text-amber-600 mx-auto" />
                       <div>
-                        <h3 className="text-xs font-bold text-[var(--text)]">Instant UPI Gateway Not Configured</h3>
+                        <h3 className="text-xs font-bold text-[var(--text)]">Online payment isn&apos;t set up by your PG yet</h3>
                         <p className="text-[11px] text-[var(--muted)] mt-1 leading-relaxed">
-                          Your PG manager accepts direct payments. You can scan their Standee QR code, transfer via UPI/Bank, or submit cash handover details below.
+                          Online payment isn&apos;t set up by your PG yet. You can pay by UPI or cash and record it here.
                         </p>
                       </div>
+                      {upiId && (
+                        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-mono font-bold text-[var(--text)]">
+                          UPI ID: {upiId}
+                        </div>
+                      )}
                       <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
                         <button
                           type="button"
@@ -740,8 +809,37 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                           className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-dark shadow-xs transition-all flex items-center justify-center gap-1.5"
                         >
                           <QrCode className="h-3.5 w-3.5" />
-                          <span>Direct UPI / QR</span>
+                          <span>I&apos;ve paid – record payment</span>
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMode('cash')}
+                          className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 shadow-xs transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <Banknote className="h-3.5 w-3.5" />
+                          <span>Paid in Cash</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="rounded-2xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-3 text-center">
+                      <AlertCircle className="h-7 w-7 text-amber-600 mx-auto" />
+                      <div>
+                        <h3 className="text-xs font-bold text-[var(--text)]">Ask your PG owner how to pay</h3>
+                        <p className="text-[11px] text-[var(--muted)] mt-1 leading-relaxed">
+                          Online payment isn&apos;t set up by your PG yet, and no UPI/bank details are saved. Ask your PG owner how to pay, or record a cash handover below.
+                        </p>
+                      </div>
+                      <div className="flex flex-col sm:flex-row gap-2 justify-center pt-1">
+                        {ownerPhone && (
+                          <a
+                            href={`tel:${ownerPhone}`}
+                            className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-dark shadow-xs transition-all flex items-center justify-center gap-1.5"
+                          >
+                            <Phone className="h-3.5 w-3.5" />
+                            <span>Call owner</span>
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => setPaymentMode('cash')}
@@ -759,6 +857,28 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               {/* MODE 2: DIRECT UPI / UTR */}
               {paymentMode === 'upi' && (
                 <form onSubmit={handleManualUpiSubmit} className="space-y-4 animate-fade-in">
+                  {!gatewayConfig.available && (
+                    <div className="rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-950/30 p-3 flex items-start justify-between gap-2 text-xs">
+                      <div className="space-y-0.5">
+                        <p className="font-bold text-[var(--text)]">
+                          {manualAvailable ? 'Online payment isn\'t set up by your PG yet' : 'Ask your PG owner how to pay'}
+                        </p>
+                        <p className="text-[11px] text-[var(--muted)] leading-snug">
+                          {manualAvailable
+                            ? 'You can pay by UPI or cash and record it here.'
+                            : 'Ask your PG owner how to pay, or record cash handover.'}
+                        </p>
+                      </div>
+                      {!manualAvailable && ownerPhone && (
+                        <a
+                          href={`tel:${ownerPhone}`}
+                          className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-[11px] font-bold text-white"
+                        >
+                          <Phone className="h-3 w-3" /> Call owner
+                        </a>
+                      )}
+                    </div>
+                  )}
                   {/* Step 1: Direct Transfer Details */}
                   <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3 shadow-xs">
                     <span className="text-[10px] font-bold text-[var(--muted)] uppercase tracking-wider block">
@@ -1107,22 +1227,24 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         </div>
 
         <div className="shrink-0 border-t border-[var(--border)] bg-[var(--surface)] px-3 pt-2 pb-safe">
-          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-gray-100 dark:bg-[#1E293B] p-1.5 border border-gray-200/70">
-            <button
-              type="button"
-              onClick={() => {
-                setPaymentMode('gateway');
-                setErrorMessage(null);
-              }}
-              className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold transition-all ${
-                paymentMode === 'gateway'
-                  ? 'bg-[var(--surface)] text-primary shadow-sm ring-1 ring-black/5'
-                  : 'text-[var(--muted)] hover:text-brandText hover:bg-white/50'
-              }`}
-            >
-              <CreditCard className="h-4 w-4 flex-shrink-0" />
-              <span className="text-center leading-tight">Instant UPI</span>
-            </button>
+          <div className={`grid ${gatewayConfig.available ? 'grid-cols-3' : 'grid-cols-2'} gap-1 rounded-2xl bg-gray-100 dark:bg-[#1E293B] p-1.5 border border-gray-200/70 dark:border-slate-700/70`}>
+            {gatewayConfig.available && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPaymentMode('gateway');
+                  setErrorMessage(null);
+                }}
+                className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold transition-all ${
+                  paymentMode === 'gateway'
+                    ? 'bg-[var(--surface)] text-primary shadow-sm ring-1 ring-black/5'
+                    : 'text-[var(--muted)] hover:text-brandText hover:bg-white/50'
+                }`}
+              >
+                <CreditCard className="h-4 w-4 flex-shrink-0" />
+                <span className="text-center leading-tight">Instant UPI</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {

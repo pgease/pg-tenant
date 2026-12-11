@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, Loader2, LogIn } from 'lucide-react';
 import { apiClient } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
+import { mapFriendlyError } from '../lib/errorMessages';
 
 export const PayLinkPage: React.FC = () => {
   const { token } = useParams<{ token: string }>();
@@ -46,11 +47,12 @@ export const PayLinkPage: React.FC = () => {
         navigate(`/payments?${qs.toString()}`, { replace: true });
       } catch (err: any) {
         if (!active) return;
-        const msg =
-          err?.response?.data?.message ||
-          err?.message ||
-          'This payment link is invalid or has expired. Please log in to pay your dues.';
-        setError(msg);
+        setError(
+          mapFriendlyError(
+            err,
+            'This payment link is invalid or has expired. Please log in to pay your dues.',
+          ),
+        );
       }
     })();
 
