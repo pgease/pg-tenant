@@ -18,12 +18,33 @@ import { hydrateTheme, subscribeSystemTheme } from '../../utils/theme';
 
 export const AppLayout: React.FC = () => {
   const { isOnline, checkConnection } = useNetworkStatus();
-  const { isAuthenticated, tenant, propertyDetails, logout } = useAuth();
+  const { isAuthenticated, tenant, propertyDetails, isLoading, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   const [inAppMode, setInAppMode] = useState<boolean>(false);
-  const [showSplash, setShowSplash] = useState<boolean>(false);
+  const [showSplash, setShowSplash] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !isAppMode()) return false;
+    try {
+      if (window.sessionStorage.getItem('pgease_tenant_splash_done') === '1') return false;
+    } catch {
+      return false;
+    }
+    const p = window.location.pathname;
+    if (p.startsWith('/pay') || p.startsWith('/payments/result') || p.startsWith('/wa')) {
+      return false;
+    }
+    return true;
+  });
+
+  useEffect(() => {
+    if (!showSplash) return;
+    try {
+      window.sessionStorage.setItem('pgease_tenant_splash_done', '1');
+    } catch {
+      // ignore storage errors
+    }
+  }, [showSplash]);
   const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
     try {
       return localStorage.getItem('pgease_onboarding_carousel_seen') !== '1';
@@ -199,11 +220,16 @@ export const AppLayout: React.FC = () => {
 
       {/* Splash Screen */}
       {showSplash && (
-        <SplashScreen onComplete={() => setShowSplash(false)} durationMs={1500} />
+        <SplashScreen
+          appName="PG Ease"
+          tagline="Your Home Away From Home"
+          hydrated={!isLoading}
+          onComplete={() => setShowSplash(false)}
+        />
       )}
 
-      {/* App Mode Onboarding Carousel */}
-      {showOnboarding && (
+      {/* App Mode Onboarding Carousel (waits until animated splash finishes) */}
+      {!showSplash && showOnboarding && (
         <OnboardingCarousel onComplete={() => setShowOnboarding(false)} />
       )}
 
