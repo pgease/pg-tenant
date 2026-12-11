@@ -11,7 +11,7 @@ import { isAppMode, initAppBridge } from '../../utils/appBridge';
 import { useAuth } from '../../context/AuthContext';
 import { tenantService } from '../../services/tenantService';
 import { desktopNavItems, rootTabPaths } from '../../navigation/appMenu';
-import { ArrowLeft, Bell, LogOut, Menu } from 'lucide-react';
+import { ArrowLeft, Bell, LogOut } from 'lucide-react';
 import { Toaster } from '../ui/toaster';
 import { setAppStatusBar, hideNativeSplash } from '../../utils/statusBar';
 import { hydrateTheme, subscribeSystemTheme } from '../../utils/theme';
@@ -35,7 +35,37 @@ export const AppLayout: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
+  const [headerAvatarError, setHeaderAvatarError] = useState<boolean>(false);
   const mainRef = useRef<HTMLElement | null>(null);
+
+  const headerRawPhoto =
+    tenant?.profilePhotoUrl ||
+    tenant?.photoUrl ||
+    tenant?.imageUrl ||
+    tenant?.selfieUrl ||
+    tenant?.avatarUrl ||
+    tenant?.kycInfo?.selfieUrl ||
+    tenant?.kycInfo?.photoUrl ||
+    propertyDetails?.tenant?.profilePhotoUrl ||
+    propertyDetails?.tenant?.photoUrl ||
+    '';
+
+  useEffect(() => {
+    setHeaderAvatarError(false);
+  }, [headerRawPhoto]);
+
+  const headerPhotoUrl =
+    !headerAvatarError && typeof headerRawPhoto === 'string' && headerRawPhoto.trim()
+      ? headerRawPhoto.trim()
+      : '';
+  const headerInitials =
+    (tenant?.name || 'GT')
+      .split(' ')
+      .filter(Boolean)
+      .map((n: string) => n[0])
+      .join('')
+      .substring(0, 2)
+      .toUpperCase() || 'GT';
 
   useEffect(() => {
     void hydrateTheme().then(() => {
@@ -321,10 +351,21 @@ export const AppLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(true)}
-                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-100 dark:hover:bg-[#1F2937] lg:hidden"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-[#1F2937] lg:hidden"
                   aria-label="Open menu"
                 >
-                  <Menu className="h-5 w-5" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#008080] text-white text-xs font-bold overflow-hidden border border-[#008080]/20">
+                    {headerPhotoUrl ? (
+                      <img
+                        src={headerPhotoUrl}
+                        alt={tenant?.name || 'Profile'}
+                        onError={() => setHeaderAvatarError(true)}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span>{headerInitials}</span>
+                    )}
+                  </span>
                 </button>
               )}
 
