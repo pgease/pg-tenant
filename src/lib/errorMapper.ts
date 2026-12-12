@@ -4,6 +4,8 @@
  * Logs raw technical errors to console only (never exposed to users).
  */
 
+import { mapFriendlyError as mapFriendlyMessage, RAW_SERVER_PATTERN } from './errorMessages';
+
 export interface FriendlyError {
   title: string;
   message: string;
@@ -34,7 +36,7 @@ export function mapFriendlyError(error: any, fallbackTitle: string = 'Something 
     lower.includes('timeout') ||
     lower.includes('not allowed by cors') ||
     lower.includes('abort') ||
-    (typeof navigator !== 'undefined' && !navigator.onLine)
+    (typeof navigator !== 'undefined' && navigator.onLine === false)
   ) {
     return {
       title: 'No internet connection',
@@ -86,9 +88,24 @@ export function mapFriendlyError(error: any, fallbackTitle: string = 'Something 
     };
   }
 
-  // 6. Friendly backend message
+  // 6. Check structured error codes & sanitize raw server strings via errorMessages
+  const safeFallback = '__SAFE_FALLBACK__';
+  const mappedMsg = mapFriendlyMessage(error, safeFallback);
+  if (mappedMsg !== safeFallback) {
+    return {
+      title: fallbackTitle,
+      message: mappedMsg,
+    };
+  }
+
   const backendMsg = error?.response?.data?.message || error?.data?.message;
-  if (typeof backendMsg === 'string' && backendMsg.length > 3 && !backendMsg.includes('CORS') && !backendMsg.includes('fetch')) {
+  if (
+    typeof backendMsg === 'string' &&
+    backendMsg.length > 3 &&
+    !backendMsg.includes('CORS') &&
+    !backendMsg.includes('fetch') &&
+    !RAW_SERVER_PATTERN.test(backendMsg)
+  ) {
     return {
       title: fallbackTitle,
       message: backendMsg,

@@ -166,10 +166,7 @@ export const ComplaintsPage: React.FC = () => {
       });
       setTimeout(() => setSuccessMsg(''), 5000);
     } catch (err: any) {
-      const apiMsg = Array.isArray(err?.response?.data?.message)
-        ? err.response.data.message.join(', ')
-        : err?.response?.data?.message || err?.message;
-      toastError(err, apiMsg || 'Failed to submit complaint. Please try again.');
+      toastError(err, 'Failed to submit complaint. Please try again.');
     } finally {
       setSubmitting(false);
       setUploadingPhoto(false);

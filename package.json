@@ -8,7 +8,7 @@
     "typecheck": "tsc -b",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node scripts/check-nav.mjs",
+    "test": "node scripts/check-nav.mjs && node --test scripts/test-error-messages.mjs",
     "verify:inventory": "node scripts/verify-inventory.mjs",
     "verify:routes": "node scripts/verify-routes.mjs",
     "verify:all": "npm run verify:inventory && npm run typecheck && npm run build",
