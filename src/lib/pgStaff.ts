@@ -23,14 +23,16 @@ function extractRows(payload: unknown): unknown[] {
   if (Array.isArray(payload)) return payload;
   if (!payload || typeof payload !== 'object') return [];
   const record = payload as Record<string, unknown>;
-  for (const key of ['staff', 'members', 'items'] as const) {
+  for (const key of ['recipients', 'staff', 'members', 'items'] as const) {
     if (Array.isArray(record[key])) return record[key] as unknown[];
   }
   const data = record.data;
   if (Array.isArray(data)) return data;
   if (data && typeof data === 'object') {
     const nested = data as Record<string, unknown>;
-    if (Array.isArray(nested.staff)) return nested.staff;
+    for (const key of ['recipients', 'staff'] as const) {
+      if (Array.isArray(nested[key])) return nested[key] as unknown[];
+    }
   }
   return [];
 }
@@ -50,7 +52,7 @@ export function parsePgStaffDirectory(payload: unknown): PgStaffOption[] {
     if (!name) continue;
     const role =
       readString(record, ROLE_KEYS) ||
-      (record.isMainOwner === true ? 'Property Owner' : 'Staff');
+      (record.isMainOwner === true ? 'PG Owner' : 'Staff');
     const key = `${name.toLowerCase()}|${role.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);

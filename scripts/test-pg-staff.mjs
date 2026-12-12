@@ -21,10 +21,14 @@ describe('GET /tenants/me/staff directory (R5-17)', () => {
     assert.equal(handoverRecipientLabel(people[0]), 'Ramesh Kumar (Property Owner)');
   });
 
-  it('accepts a top-level array and a nested data.staff list', () => {
+  it('accepts a top-level array, recipients list, and a nested data.staff list', () => {
     assert.deepEqual(parsePgStaffDirectory([{ name: 'Neha', staffRole: 'PG Manager' }]), [
       { name: 'Neha', role: 'PG Manager' },
     ]);
+    assert.deepEqual(
+      parsePgStaffDirectory({ recipients: [{ id: 'owner:1', name: 'Shivam', role: 'PG Owner' }] }),
+      [{ name: 'Shivam', role: 'PG Owner' }],
+    );
     assert.deepEqual(parsePgStaffDirectory({ data: { staff: [{ fullName: 'Owner', role: 'Property Owner' }] } }), [
       { name: 'Owner', role: 'Property Owner' },
     ]);
@@ -40,12 +44,12 @@ describe('GET /tenants/me/staff directory (R5-17)', () => {
     const people = parsePgStaffDirectory({
       staff: [
         { name: 'Shivam', isMainOwner: true },
-        { name: 'Shivam', role: 'Property Owner' },
+        { name: 'Shivam', role: 'PG Owner' },
         { name: 'Caretaker' },
       ],
     });
     assert.deepEqual(people, [
-      { name: 'Shivam', role: 'Property Owner' },
+      { name: 'Shivam', role: 'PG Owner' },
       { name: 'Caretaker', role: 'Staff' },
     ]);
   });
