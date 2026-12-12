@@ -114,8 +114,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   const [includeSecurity, setIncludeSecurity] = useState(false);
   const [includeMisc, setIncludeMisc] = useState(false);
   const [selectedDueIds, setSelectedDueIds] = useState<string[]>([]);
-  const [isCustomAmount, setIsCustomAmount] = useState(false);
-  const [customAmountVal, setCustomAmountVal] = useState<number | string>('');
 
   // Gateway state
   const [gatewayConfig, setGatewayConfig] = useState<{
@@ -152,7 +150,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
       setIncludeMisc(true);
       setIncludeRent(false);
       setIncludeSecurity(false);
-      setIsCustomAmount(false);
       return;
     }
 
@@ -160,18 +157,15 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
       setIncludeSecurity(true);
       setIncludeRent(false);
       setIncludeMisc(false);
-      setIsCustomAmount(false);
     } else if (initialItem === 'rent') {
       setIncludeRent(true);
       setIncludeSecurity(false);
       setIncludeMisc(false);
-      setIsCustomAmount(false);
     } else if (initialItem === 'dues') {
       setIncludeMisc(true);
       setSelectedDueIds(individualDues.map((d) => d.id));
       setIncludeRent(false);
       setIncludeSecurity(false);
-      setIsCustomAmount(false);
     } else {
       const isRentSettled = Boolean(dues?.lineItems?.rent?.isPaid || dues?.summary?.rentDue === 0);
       const isSecSettled = Boolean(isSecurityPaid || dues?.lineItems?.securityDeposit?.isPaid);
@@ -179,7 +173,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
       setIncludeSecurity(!isSecSettled && effectiveSecurity > 0);
       setIncludeMisc(effectiveMisc > 0);
       setSelectedDueIds(individualDues.map((d) => d.id));
-      setIsCustomAmount(false);
     }
   }, [
     isOpen,
@@ -202,11 +195,10 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     ? effectiveMisc
     : 0;
 
-  const payableAmount = isCustomAmount
-    ? (Number(customAmountVal) || 0)
-    : (includeRent ? effectiveRent : 0) +
-      (includeSecurity ? effectiveSecurity : 0) +
-      (includeMisc ? (individualDues.length > 0 ? selectedMiscAmount : effectiveMisc) : 0);
+  const payableAmount =
+    (includeRent ? effectiveRent : 0) +
+    (includeSecurity ? effectiveSecurity : 0) +
+    (includeMisc ? (individualDues.length > 0 ? selectedMiscAmount : effectiveMisc) : 0);
 
   // Sync cash amount with live payableAmount
   useEffect(() => {
@@ -265,9 +257,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   if (!isOpen) return null;
 
   const getSelectedPurposeText = () => {
-    if (isCustomAmount) {
-      return `Custom Dues Payment of ₹${Number(customAmountVal || 0).toLocaleString('en-IN')}`;
-    }
     const items: string[] = [];
     if (includeRent) items.push(`Monthly Rent (₹${effectiveRent.toLocaleString('en-IN')})`);
     if (includeSecurity) items.push(`Security Deposit (₹${effectiveSecurity.toLocaleString('en-IN')})`);
@@ -277,7 +266,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
   const handleInitiateGateway = async () => {
     if (payableAmount <= 0) {
-      setErrorMessage('Please select at least one item or enter a valid amount.');
+      setErrorMessage('Please select at least one item to pay.');
       return;
     }
     setErrorMessage(null);
@@ -321,7 +310,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     setErrorMessage(null);
 
     if (payableAmount <= 0) {
-      setErrorMessage('Please select at least one item or enter a valid amount.');
+      setErrorMessage('Please select at least one item to pay.');
       return;
     }
 
@@ -496,7 +485,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
             <div className="text-right">
               <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-teal-900 dark:text-teal-200 border border-teal-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-600 animate-pulse" />
-                {isCustomAmount ? 'Custom Amount' : `${(includeRent ? 1 : 0) + (includeSecurity ? 1 : 0) + (includeMisc ? 1 : 0)} Item(s)`}
+                {`${(includeRent ? 1 : 0) + (includeSecurity ? 1 : 0) + (includeMisc ? 1 : 0)} Item(s)`}
               </span>
             </div>
           </div>
@@ -507,57 +496,20 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               <span className="text-[var(--text)] font-bold text-xs uppercase tracking-wider">
                 Select Items to Pay
               </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsCustomAmount(false);
-                    setIncludeRent(effectiveRent > 0);
-                    setIncludeSecurity(effectiveSecurity > 0);
-                    setIncludeMisc(effectiveMisc > 0);
-                  }}
-                  className="text-[10px] font-bold text-primary hover:underline px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] shadow-2xs"
-                >
-                  Select All
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsCustomAmount(!isCustomAmount)}
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded border transition-all ${
-                    isCustomAmount
-                      ? 'bg-primary text-white border-primary shadow-2xs'
-                      : 'bg-[var(--surface)] text-[var(--text-2)] border-[var(--border)] hover:bg-gray-100 shadow-2xs'
-                  }`}
-                >
-                  Custom Amount
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIncludeRent(effectiveRent > 0);
+                  setIncludeSecurity(effectiveSecurity > 0);
+                  setIncludeMisc(effectiveMisc > 0);
+                }}
+                className="text-[10px] font-bold text-primary hover:underline px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] shadow-2xs shrink-0"
+              >
+                Select All
+              </button>
             </div>
 
-            {/* Custom Amount Field (if toggled) */}
-            {isCustomAmount ? (
-              <div className="p-3 bg-[var(--surface)] rounded-xl border border-teal-200 space-y-1.5 animate-fade-in">
-                <label className="text-[11px] font-bold text-teal-900 dark:text-teal-200 flex items-center justify-between">
-                  <span>Enter Custom Due / Partial Amount (₹)</span>
-                  <span className="text-[10px] text-[var(--muted)] font-normal">e.g. ₹5,000</span>
-                </label>
-                <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-sm font-bold text-[var(--muted)]">₹</span>
-                  <input
-                    type="number"
-                    min="1"
-                    placeholder="Enter amount to pay"
-                    value={customAmountVal}
-                    onChange={(e) => setCustomAmountVal(e.target.value)}
-                    className="w-full pl-8 pr-3 py-2 rounded-lg border border-[var(--border)] text-sm font-black text-[var(--text)] focus:border-primary focus:outline-none"
-                  />
-                </div>
-                <p className="text-[10px] text-[var(--muted)]">
-                  Use this to clear custom security deposit, partial rent, or agreed utility balance.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-1.5">
+            <div className="space-y-1.5">
                 {/* 1. Monthly Rent Option */}
                 {effectiveRent > 0 && (
                   <div
@@ -709,7 +661,6 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                   </div>
                 )}
               </div>
-            )}
           </div>
 
           {/* Submission Success View */}
