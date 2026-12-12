@@ -16,6 +16,7 @@ import { tenantService } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
 import { SoftBlock } from '../components/shared/UiKit';
+import { mapFriendlyError } from '../lib/errorMessages';
 
 export const DocumentsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -83,7 +84,7 @@ export const DocumentsPage: React.FC = () => {
     } catch (err: any) {
       setKycData((prev: any) => ({
         ...(prev || {}),
-        kycError: err?.response?.data?.message || err?.message || 'Unable to create DigiLocker link',
+        kycError: mapFriendlyError(err, 'Unable to create DigiLocker link'),
       }));
     } finally {
       setRefreshing(false);

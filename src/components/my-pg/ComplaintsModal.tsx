@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { tenantService, type Complaint } from '../../services/tenantService';
 import { BottomSheet } from '../shared/UiKit';
+import { mapFriendlyError } from '../../lib/errorMessages';
 
 interface ComplaintsModalProps {
   isOpen: boolean;
@@ -89,8 +90,7 @@ export const ComplaintsModal: React.FC<ComplaintsModalProps> = ({ isOpen, onClos
         fetchComplaints();
       }, 1500);
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to raise complaint. Please try again.';
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(mapFriendlyError(err, 'Failed to raise complaint. Please try again.'));
     } finally {
       setSubmitting(false);
     }

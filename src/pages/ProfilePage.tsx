@@ -5,6 +5,7 @@ import { applyTheme, getThemePreference, type ThemePreference } from '../utils/t
 import { LogoutConfirmModal } from '../components/common/LogoutConfirmModal';
 import { BottomSheet } from '../components/shared/UiKit';
 import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
+import { mapFriendlyError } from '../lib/errorMessages';
 import {
   LogOut,
   ChevronRight,
@@ -159,7 +160,7 @@ export const ProfilePage: React.FC = () => {
     } catch (err: any) {
       setProfileMsg({
         type: 'error',
-        text: err?.response?.data?.message || 'Failed to update profile. Please try again.',
+        text: mapFriendlyError(err, 'Failed to update profile. Please try again.'),
       });
     } finally {
       setIsSavingProfile(false);

@@ -18,6 +18,7 @@ import {
   Building,
 } from 'lucide-react';
 import { searchService } from '../services/searchService';
+import { mapFriendlyError } from '../lib/errorMessages';
 import { useAuth } from '../context/AuthContext';
 import { toast } from '../components/ui/use-toast';
 
@@ -514,7 +515,7 @@ export const PgDetailPage: React.FC = () => {
                 } catch (err: any) {
                   toast({
                     title: 'Could not send inquiry',
-                    description: err?.response?.data?.message || 'Please try again.',
+                    description: mapFriendlyError(err, 'Please try again.'),
                     variant: 'destructive',
                   });
                 } finally {
@@ -566,7 +567,7 @@ export const PgDetailPage: React.FC = () => {
                 } catch (err: any) {
                   toast({
                     title: 'Could not send inquiry',
-                    description: err?.response?.data?.message || 'Please try again.',
+                    description: mapFriendlyError(err, 'Please try again.'),
                     variant: 'destructive',
                   });
                 } finally {

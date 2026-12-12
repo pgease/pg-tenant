@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, BedDouble, Loader2, Lock, Phone, RefreshCw, Users } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { apiClient } from '../services/apiClient';
+import { mapFriendlyError } from '../lib/errorMessages';
 
 interface RoommateItem {
   id: string;
@@ -26,7 +27,7 @@ export const RoommatesPage: React.FC = () => {
         setRoommates(Array.isArray(res.data?.roommates) ? res.data.roommates : []);
       })
       .catch((err) => {
-        setError(err?.response?.data?.message || 'Could not load roommates. Please try again.');
+        setError(mapFriendlyError(err, 'Could not load roommates. Please try again.'));
         setRoommates([]);
       })
       .finally(() => {

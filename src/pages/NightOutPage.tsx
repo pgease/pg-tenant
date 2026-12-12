@@ -17,6 +17,7 @@ import { tenantService, type NightOutRequest } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
+import { mapFriendlyError } from '../lib/errorMessages';
 import { NativeDatePicker } from '../components/common/NativeDatePicker';
 import {
   formatDateToDDMMYYYY,
@@ -151,9 +152,7 @@ export const NightOutPage: React.FC = () => {
 
       setTimeout(() => setSuccessMsg(''), 5000);
     } catch (err: any) {
-      const errText =
-        err.response?.data?.message || err.message || 'Failed to submit night out request.';
-      setFormError(Array.isArray(errText) ? errText[0] : errText);
+      setFormError(mapFriendlyError(err, 'Failed to submit night out request.'));
     } finally {
       setSubmitting(false);
     }

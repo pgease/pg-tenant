@@ -23,6 +23,7 @@ import {
 } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
+import { mapFriendlyError } from '../lib/errorMessages';
 import { InlineError } from '../components/ui/InlineError';
 import { NativeDatePicker } from '../components/common/NativeDatePicker';
 import {
@@ -160,9 +161,7 @@ export const GuestsPage: React.FC = () => {
 
       setTimeout(() => setSuccessMsg(''), 5000);
     } catch (err: any) {
-      const errText =
-        err.response?.data?.message || err.message || 'Failed to submit guest request.';
-      setFormError(Array.isArray(errText) ? errText[0] : errText);
+      setFormError(mapFriendlyError(err, 'Failed to submit guest request.'));
     } finally {
       setSubmitting(false);
     }

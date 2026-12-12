@@ -9,6 +9,7 @@ import {
 import { tenantService } from '../../services/tenantService';
 import { NativeDatePicker } from '../common/NativeDatePicker';
 import { formatDateToDDMMYYYY, getKolkataTodayYYYYMMDD } from '../../utils/dateUtils';
+import { mapFriendlyError } from '../../lib/errorMessages';
 
 interface NoticePeriodModalProps {
   isOpen: boolean;
@@ -75,8 +76,7 @@ export const NoticePeriodModal: React.FC<NoticePeriodModalProps> = ({
         onClose();
       }, 2000);
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to raise notice period. Please check requirements.';
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(mapFriendlyError(err, 'Failed to raise notice period. Please check requirements.'));
     } finally {
       setLoading(false);
     }
@@ -94,8 +94,7 @@ export const NoticePeriodModal: React.FC<NoticePeriodModalProps> = ({
         onClose();
       }, 1500);
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to cancel notice.';
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(mapFriendlyError(err, 'Failed to cancel notice.'));
     } finally {
       setLoading(false);
     }

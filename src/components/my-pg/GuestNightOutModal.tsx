@@ -20,6 +20,7 @@ import {
 } from '../../services/tenantService';
 import { NativeDatePicker } from '../common/NativeDatePicker';
 import { formatDateToDDMMYYYY, getKolkataTodayYYYYMMDD } from '../../utils/dateUtils';
+import { mapFriendlyError } from '../../lib/errorMessages';
 
 function pad(value: number): string {
   return String(value).padStart(2, '0');
@@ -210,8 +211,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
         fetchRecords();
       }, 1500);
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to submit guest request.';
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(mapFriendlyError(err, 'Failed to submit guest request.'));
     } finally {
       setSubmitting(false);
     }
@@ -267,8 +267,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
         fetchRecords();
       }, 1500);
     } catch (err: any) {
-      const msg = err.response?.data?.message || 'Failed to submit night-out request.';
-      setError(Array.isArray(msg) ? msg[0] : msg);
+      setError(mapFriendlyError(err, 'Failed to submit night-out request.'));
     } finally {
       setSubmitting(false);
     }
