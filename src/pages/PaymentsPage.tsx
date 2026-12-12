@@ -664,6 +664,7 @@ export const PaymentsPage: React.FC = () => {
               const isPending = bucket === 'pending';
               const isRejected = bucket === 'rejected';
               const isPaid = bucket === 'paid';
+              const isOther = bucket === 'other';
               const statusLabel = formatPaymentStatusLabel(tx.status);
 
               return (
@@ -676,10 +677,12 @@ export const PaymentsPage: React.FC = () => {
                             ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
                             : isRejected
                               ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
-                              : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                              : isOther
+                                ? 'bg-slate-100 dark:bg-[#1F2937] text-[#334155] dark:text-[#CBD5E1]'
+                                : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
                         }`}
                       >
-                        {isUnderReview || isPending ? (
+                        {isUnderReview || isPending || isOther ? (
                           <Clock className="h-4 w-4" />
                         ) : isRejected ? (
                           <XCircle className="h-4 w-4" />
@@ -698,7 +701,9 @@ export const PaymentsPage: React.FC = () => {
                                 ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800'
                                 : isRejected
                                   ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-800'
-                                  : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
+                                  : isOther
+                                    ? 'bg-slate-100 dark:bg-[#1F2937] text-[#334155] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#273244]'
+                                    : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
                             }`}
                           >
                             {statusLabel}
@@ -724,7 +729,9 @@ export const PaymentsPage: React.FC = () => {
                             ? 'text-rose-700 dark:text-rose-300'
                             : isUnderReview || isPending
                               ? 'text-amber-700 dark:text-amber-300'
-                              : 'text-emerald-700 dark:text-emerald-300'
+                              : isOther
+                                ? 'text-[#334155] dark:text-[#CBD5E1]'
+                                : 'text-emerald-700 dark:text-emerald-300'
                         }`}
                       >
                         ₹{amount.toLocaleString('en-IN')}

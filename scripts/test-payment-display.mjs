@@ -27,4 +27,20 @@ describe('paymentDisplay honesty rules (R2-12)', () => {
     assert.equal(resolveTransactionModeLabel({ paymentMethod: 'easebuzz' }), 'Easebuzz UPI');
     assert.equal(resolveTransactionModeLabel({ paymentMethod: 'CASH' }), 'Cash Handover');
   });
+
+  it('never classifies empty or unknown statuses as paid (R3-07)', () => {
+    for (const status of ['', null, undefined, 'CANCELLED', 'EXPIRED', 'INITIATED', 'CREATED']) {
+      assert.equal(classifyPaymentStatus(status), 'other');
+    }
+    assert.equal(formatPaymentStatusLabel(''), 'Processing');
+    assert.equal(formatPaymentStatusLabel('CANCELLED'), 'Cancelled');
+    assert.equal(formatPaymentStatusLabel('EXPIRED'), 'Expired');
+    assert.equal(formatPaymentStatusLabel('PAYMENT_INITIATED'), 'Payment Initiated');
+
+    for (const paidStatus of ['SUCCESS', 'PAID', 'APPROVED', 'PARTIAL']) {
+      assert.equal(classifyPaymentStatus(paidStatus), 'paid');
+    }
+    assert.equal(formatPaymentStatusLabel('SUCCESS'), 'Paid');
+    assert.equal(formatPaymentStatusLabel('PARTIAL'), 'Partial Paid');
+  });
 });
