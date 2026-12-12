@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { authService } from '../services/authService';
 import { applyTheme, resolveTheme, getThemePreference } from '../utils/theme';
+import { SUPPORT_PHONE_TEL, supportWhatsAppUrl } from '../config/links';
 import {
   ArrowLeft,
   ArrowRight,
@@ -864,14 +865,14 @@ export const LoginPage: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
-                  href="tel:+917701953356"
+                  href={SUPPORT_PHONE_TEL}
                   className="h-10 rounded-xl border border-gray-200 dark:border-[var(--border)] bg-gray-50/70 dark:bg-[var(--surface)] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[var(--text)] hover:border-[var(--brand-600)] transition-colors"
                 >
                   <Phone className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                   <span>Call us</span>
                 </a>
                 <a
-                  href="https://wa.me/917701953356?text=Hi%2C%20I%20need%20help%20logging%20in%20to%20PG%20Ease"
+                  href={supportWhatsAppUrl('Hi, I need help logging in to PG Ease')}
                   target="_blank"
                   rel="noreferrer"
                   className="h-10 rounded-xl border border-gray-200 dark:border-[var(--border)] bg-gray-50/70 dark:bg-[var(--surface)] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[var(--text)] hover:border-[var(--brand-600)] transition-colors"

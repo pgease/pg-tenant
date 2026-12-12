@@ -29,6 +29,11 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { tenantService, type RentCollectionDetails } from '../../services/tenantService';
 import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
+import {
+  SUPPORT_PHONE_DISPLAY,
+  SUPPORT_PHONE_TEL,
+  supportWhatsAppUrl,
+} from '../../config/links';
 
 interface MobileDrawerProps {
   open: boolean;
@@ -511,18 +516,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
             </p>
             <div className="space-y-2">
               <a
-                href="https://wa.me/917701953356"
+                href={supportWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm"
               >
-                <span>Chat on WhatsApp (+91 77019 53356)</span>
+                <span>Chat on WhatsApp ({SUPPORT_PHONE_DISPLAY})</span>
               </a>
               <a
-                href="tel:+917701953356"
+                href={SUPPORT_PHONE_TEL}
                 className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--hover-surface)] text-xs font-bold"
               >
-                <span>Call Helpline (+91 77019 53356)</span>
+                <span>Call Helpline ({SUPPORT_PHONE_DISPLAY})</span>
               </a>
             </div>
           </div>

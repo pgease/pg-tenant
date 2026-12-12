@@ -4,6 +4,7 @@ import { authService } from '../services/authService';
 import { applyTheme, getThemePreference, type ThemePreference } from '../utils/theme';
 import { LogoutConfirmModal } from '../components/common/LogoutConfirmModal';
 import { BottomSheet } from '../components/shared/UiKit';
+import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
 import {
   LogOut,
   ChevronRight,
@@ -750,7 +751,7 @@ export const ProfilePage: React.FC = () => {
           {/* Support WhatsApp */}
           <button
             type="button"
-            onClick={() => window.open('https://wa.me/917701953356', '_blank')}
+            onClick={() => window.open(supportWhatsAppUrl(), '_blank')}
             className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
           >
             <div className="flex min-w-0 items-center gap-3">
@@ -760,7 +761,7 @@ export const ProfilePage: React.FC = () => {
               <div className="min-w-0">
                 <span className="block text-sm font-semibold text-[var(--text)]">Support WhatsApp</span>
                 <span className="block text-xs text-[var(--muted)] truncate">
-                  Chat directly with the PG Ease team (+91 77019 53356)
+                  Chat directly with the PG Ease team ({SUPPORT_PHONE_DISPLAY})
                 </span>
               </div>
             </div>
