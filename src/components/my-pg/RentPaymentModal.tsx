@@ -23,6 +23,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { type RentCollectionDetails, tenantService } from '../../services/tenantService';
+import { handoverRecipientLabel, type PgStaffOption } from '../../lib/pgStaff';
 import { useAuth } from '../../context/AuthContext';
 import { mapFriendlyError } from '../../lib/errorMessages';
 import { NativeDatePicker } from '../common/NativeDatePicker';
@@ -133,6 +134,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   const [cashDate, setCashDate] = useState<string>(() => getKolkataTodayYYYYMMDD(0));
   const [cashReceiptFile, setCashReceiptFile] = useState<File | null>(null);
   const [cashNotes, setCashNotes] = useState('');
+  const [handoverStaff, setHandoverStaff] = useState<PgStaffOption[]>([]);
+  const [staffLoad, setStaffLoad] = useState<'idle' | 'loading' | 'ready' | 'empty'>('idle');
 
   // General submission state
   const [uploading, setUploading] = useState(false);
@@ -254,6 +257,28 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    setStaffLoad('loading');
+    setHandoverStaff([]);
+    tenantService
+      .getHandoverStaff()
+      .then((people) => {
+        if (cancelled) return;
+        setHandoverStaff(people);
+        setStaffLoad(people.length > 0 ? 'ready' : 'empty');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setHandoverStaff([]);
+        setStaffLoad('empty');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const getSelectedPurposeText = () => {
@@ -368,8 +393,17 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
       return;
     }
 
+    if (staffLoad === 'loading') {
+      setErrorMessage('Staff list is still loading. Please wait a moment.');
+      return;
+    }
+
     if (!cashRecipient.trim()) {
-      setErrorMessage('Please specify who you handed the cash to (e.g. PG Manager, Owner, Reception).');
+      setErrorMessage(
+        handoverStaff.length > 0
+          ? 'Please choose the staff member you handed the cash to.'
+          : 'Please enter the name of the person you handed the cash to.',
+      );
       return;
     }
 
@@ -1070,27 +1104,51 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         <span>Handed Over To (Person / Desk)</span>
                         <span className="text-red-500">*</span>
                       </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Ramesh (PG Manager) / Reception Desk"
-                        value={cashRecipient}
-                        onChange={(e) => setCashRecipient(e.target.value)}
-                        required
-                        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none"
-                      />
-                      {/* Quick recipient chips */}
-                      <div className="flex flex-wrap gap-1.5 mt-2">
-                        {['PG Manager', 'Property Owner', 'Reception Counter', 'Warden'].map((tag) => (
-                          <button
-                            key={tag}
-                            type="button"
-                            onClick={() => setCashRecipient(tag)}
-                            className="rounded-lg bg-gray-100 dark:bg-[#1E293B] hover:bg-emerald-50 hover:text-emerald-800 text-[10px] font-semibold text-[var(--muted)] px-2.5 py-1 border border-gray-200/80 transition-all"
-                          >
-                            + {tag}
-                          </button>
-                        ))}
-                      </div>
+                      {staffLoad === 'loading' ? (
+                        <p className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs text-[var(--muted)]">
+                          Loading PG staff…
+                        </p>
+                      ) : handoverStaff.length > 0 ? (
+                        <div className="space-y-1.5" role="listbox" aria-label="PG staff">
+                          {handoverStaff.map((person) => {
+                            const value = handoverRecipientLabel(person);
+                            const selected = cashRecipient === value;
+                            return (
+                              <button
+                                key={value}
+                                type="button"
+                                role="option"
+                                aria-selected={selected}
+                                onClick={() => setCashRecipient(value)}
+                                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left min-h-[44px] transition-all ${
+                                  selected
+                                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40'
+                                    : 'border-[var(--border)] bg-[var(--surface-2)] hover:border-emerald-300'
+                                }`}
+                              >
+                                <span className="min-w-0">
+                                  <span className="block text-xs font-bold text-[var(--text)] truncate">{person.name}</span>
+                                  <span className="block text-[10px] font-semibold text-emerald-800 dark:text-emerald-200 truncate">{person.role}</span>
+                                </span>
+                                {selected && <Check className="h-4 w-4 text-emerald-600 shrink-0" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="space-y-1.5">
+                          <p className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[11px] text-[var(--muted)] leading-relaxed">
+                            No staff are listed for your PG yet. Enter the name of the person who received the cash.
+                          </p>
+                          <input
+                            type="text"
+                            placeholder="Name of the person"
+                            value={cashRecipient}
+                            onChange={(e) => setCashRecipient(e.target.value)}
+                            className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none"
+                          />
+                        </div>
+                      )}
                     </div>
 
                     {/* Date of Payment */}

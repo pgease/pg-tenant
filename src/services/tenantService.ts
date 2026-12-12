@@ -1,4 +1,5 @@
 import { apiClient } from './apiClient';
+import { parsePgStaffDirectory, type PgStaffOption } from '../lib/pgStaff';
 
 export interface OtherDueItem {
   id: string;
@@ -224,6 +225,15 @@ export const tenantService = {
   async getStaff(): Promise<any> {
     const { data } = await apiClient.get('/tenants/property/staff');
     return data;
+  },
+
+  /**
+   * Name and role of the tenant's own PG owner and staff.
+   * Contract: GET /tenants/me/staff → { staff: [{ name, role }] } (no phone numbers).
+   */
+  async getHandoverStaff(): Promise<PgStaffOption[]> {
+    const { data } = await apiClient.get('/tenants/me/staff');
+    return parsePgStaffDirectory(data);
   },
 
   // Notice Period
