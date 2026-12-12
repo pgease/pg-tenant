@@ -359,14 +359,14 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div
-      className="relative min-h-[100dvh] bg-[#FFFFFF] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col overflow-x-hidden overflow-y-auto font-poppins select-none"
+      className="relative min-h-[100dvh] bg-[var(--login-bg)] text-[var(--text)] flex flex-col overflow-x-hidden overflow-y-auto font-poppins select-none"
       style={{
         paddingBottom: keyboardOpen ? '0.75rem' : 'max(1.5rem, env(safe-area-inset-bottom))',
       }}
     >
       {/* Top Teal Brand Hero (~35% height; collapses smoothly when keyboard opens) */}
       <div
-        className={`relative shrink-0 bg-gradient-to-br from-[#008080] via-[#006F6F] to-[#005252] text-white px-5 flex flex-col justify-between overflow-hidden transition-all duration-150 ${
+        className={`relative shrink-0 bg-gradient-to-br from-[var(--brand-600)] via-[var(--brand-mid)] to-[var(--brand-deep)] text-white px-5 flex flex-col justify-between overflow-hidden transition-all duration-150 ${
           keyboardOpen
             ? 'pb-7 pt-2'
             : 'min-h-[205px] h-[33dvh] max-h-[250px] pb-10'
@@ -457,19 +457,19 @@ export const LoginPage: React.FC = () => {
       </div>
 
       {/* Curved Overlapping Sheet */}
-      <div className="relative z-20 -mt-6 flex-1 rounded-t-[28px] bg-[#FFFFFF] dark:bg-[#0B1220] px-5 pt-6 pb-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex flex-col items-center">
+      <div className="relative z-20 -mt-6 flex-1 rounded-t-[28px] bg-[var(--login-bg)] px-5 pt-6 pb-4 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] flex flex-col items-center">
         <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-between">
           <div className="w-full">
             {!keyboardOpen && (
               <div className="w-full text-center mb-5">
-                <h1 className="text-[21px] font-bold text-[#1F2937] dark:text-[#F1F5F9] tracking-tight">
+                <h1 className="text-[21px] font-bold text-[var(--login-heading)] tracking-tight">
                   {step === 'phone'
                     ? 'Welcome to PG Ease'
                     : step === 'otp'
                     ? 'Verify 4-Digit Code'
                     : 'Complete Your Profile 🎉'}
                 </h1>
-                <p className="mt-1 text-[13px] font-normal text-[#6B7280] dark:text-[#94A3B8] leading-[20px]">
+                <p className="mt-1 text-[13px] font-normal text-[var(--muted)] leading-[20px]">
                   {step === 'phone'
                     ? 'Log in to your PG'
                     : step === 'otp'
@@ -492,7 +492,7 @@ export const LoginPage: React.FC = () => {
           {/* Success Message */}
           {successMessage && !error && (
             <div className="flex items-center gap-2 rounded-[12px] bg-teal-50 dark:bg-teal-950/50 p-3 border border-teal-200 text-teal-800 dark:text-teal-200">
-              <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[#008080]" />
+              <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[var(--brand-600)]" />
               <p className="text-xs font-medium">{successMessage}</p>
             </div>
           )}
@@ -507,8 +507,8 @@ export const LoginPage: React.FC = () => {
               className="space-y-4"
             >
               {/* Phone Input Box: height 52, radius 12 */}
-              <div className="flex items-center h-[52px] rounded-[12px] border border-[#D1D5DB] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#111827] px-2.5 shadow-xs focus-within:border-[#008080] focus-within:bg-white dark:focus-within:bg-[#111827] transition-all">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] pr-2.5 border-r border-[#D1D5DB] dark:border-[#334155] flex-shrink-0 select-none">
+              <div className="flex items-center h-[52px] rounded-[12px] border border-[var(--input-border)] bg-[var(--input-bg)] px-2.5 shadow-xs focus-within:border-[var(--brand-600)] focus-within:bg-[var(--surface)] transition-all">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--text)] pr-2.5 border-r border-[var(--input-border)] flex-shrink-0 select-none">
                   <span>🇮🇳</span>
                   <span>+91</span>
                 </div>
@@ -555,17 +555,17 @@ export const LoginPage: React.FC = () => {
                         : 'text-[var(--muted)] hover:bg-gray-100 border border-transparent'
                     }`}
                   >
-                    <Smartphone className="h-3.5 w-3.5 text-[#008080]" />
+                    <Smartphone className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                     <span>SMS</span>
                   </button>
                 </div>
               </div>
 
-              {/* Submit Button: height 52, radius 12, #008080 */}
+              {/* Submit Button: height 52, radius 12 */}
               <button
                 type="submit"
                 disabled={loading || phone.replace(/\D/g, '').length !== 10}
-                className="w-full h-[52px] flex items-center justify-center gap-2 rounded-[12px] bg-[#008080] text-sm font-semibold text-white shadow-sm hover:bg-[#006e6e] active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none"
+                className="w-full h-[52px] flex items-center justify-center gap-2 rounded-[12px] bg-[var(--brand-600)] text-sm font-semibold text-white shadow-sm hover:bg-[var(--brand-hover)] active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none"
               >
                 {loading ? (
                   <>
@@ -603,7 +603,7 @@ export const LoginPage: React.FC = () => {
                     onChange={(e) => handleOtpChange(index, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(index, e)}
                     onPaste={handleOtpPaste}
-                    className="h-[52px] w-[52px] rounded-[12px] border border-[#D1D5DB] dark:border-[#334155] bg-[#F9FAFB] dark:bg-[#111827] text-center text-xl font-bold text-[var(--text)] focus:border-[#008080] focus:bg-white dark:focus:bg-[#1E293B] focus:outline-none transition-all shadow-xs"
+                    className="h-[52px] w-[52px] rounded-[12px] border border-[var(--input-border)] bg-[var(--input-bg)] text-center text-xl font-bold text-[var(--text)] focus:border-[var(--brand-600)] focus:bg-[var(--surface)] dark:focus:bg-[var(--surface-2)] focus:outline-none transition-all shadow-xs"
                   />
                 ))}
               </div>
@@ -616,7 +616,7 @@ export const LoginPage: React.FC = () => {
                     setStep('phone');
                     setError(null);
                   }}
-                  className="font-semibold text-[#008080] hover:underline"
+                  className="font-semibold text-[var(--brand-600)] hover:underline"
                 >
                   Change number
                 </button>
@@ -626,7 +626,7 @@ export const LoginPage: React.FC = () => {
                     type="button"
                     onClick={() => handleRequestOtp(channel)}
                     disabled={loading}
-                    className="flex items-center gap-1 font-semibold text-[#008080] hover:underline"
+                    className="flex items-center gap-1 font-semibold text-[var(--brand-600)] hover:underline"
                   >
                     <RotateCcw className="h-3 w-3" />
                     <span>Resend Code</span>
@@ -643,7 +643,7 @@ export const LoginPage: React.FC = () => {
                 type="button"
                 onClick={() => handleVerifyOtp()}
                 disabled={loading || otp.some((d) => d === '')}
-                className="w-full h-[52px] flex items-center justify-center gap-2 rounded-[12px] bg-[#008080] text-sm font-semibold text-white shadow-sm hover:bg-[#006e6e] active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none"
+                className="w-full h-[52px] flex items-center justify-center gap-2 rounded-[12px] bg-[var(--brand-600)] text-sm font-semibold text-white shadow-sm hover:bg-[var(--brand-hover)] active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none"
               >
                 {loading ? (
                   <>
@@ -672,7 +672,7 @@ export const LoginPage: React.FC = () => {
                     }`}
                   >
                     <span>Didn't receive code on WhatsApp?</span>
-                    <span className="font-bold text-[#008080] underline flex items-center gap-1">
+                    <span className="font-bold text-[var(--brand-600)] underline flex items-center gap-1">
                       <Smartphone className="h-3.5 w-3.5" />
                       Get OTP via SMS
                     </span>
@@ -689,7 +689,7 @@ export const LoginPage: React.FC = () => {
                     }`}
                   >
                     <span>Prefer WhatsApp instead?</span>
-                    <span className="font-bold text-[#0E7A4A] underline flex items-center gap-1">
+                    <span className="font-bold text-[var(--whatsapp-ink)] underline flex items-center gap-1">
                       <WhatsAppIcon className="h-3.5 w-3.5" />
                       Get OTP on WhatsApp
                     </span>
@@ -705,11 +705,11 @@ export const LoginPage: React.FC = () => {
               {/* Full Name Input Box */}
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-[var(--text-2)] flex items-center gap-1.5">
-                  <User className="h-3.5 w-3.5 text-[#008080]" />
+                  <User className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                   <span>Your Full Name</span>
                   <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm focus-within:border-[#008080] focus-within:ring-2 focus-within:ring-[#008080]/10 transition-all">
+                <div className="flex items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm focus-within:border-[var(--brand-600)] focus-within:ring-2 focus-within:ring-[var(--brand-600)]/10 transition-all">
                   <input
                     type="text"
                     maxLength={100}
@@ -741,7 +741,7 @@ export const LoginPage: React.FC = () => {
               {/* Purpose / Intent Selection */}
               <div className="space-y-2 pt-1">
                 <label className="text-xs font-bold text-[var(--text-2)] flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-[#008080]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                   <span>What brings you to PG Ease today?</span>
                   <span className="text-red-500">*</span>
                 </label>
@@ -756,15 +756,15 @@ export const LoginPage: React.FC = () => {
                     }}
                     className={`flex items-start gap-3 rounded-2xl p-3.5 border-2 text-left transition-all ${
                       intent === 'searching'
-                        ? 'border-[#008080] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
+                        ? 'border-[var(--brand-600)] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
                         : 'border-[var(--border)] bg-[var(--surface)] hover:border-gray-300'
                     }`}
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         intent === 'searching'
-                          ? 'bg-[#008080] text-white shadow-xs'
-                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
+                          ? 'bg-[var(--brand-600)] text-white shadow-xs'
+                          : 'bg-gray-100 dark:bg-[var(--surface-2)] text-[var(--muted)]'
                       }`}
                     >
                       <Search className="h-5 w-5" />
@@ -775,7 +775,7 @@ export const LoginPage: React.FC = () => {
                           Here for searching a PG
                         </h3>
                         {intent === 'searching' && (
-                          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#008080] text-white">
+                          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--brand-600)] text-white">
                             <Check className="h-3 w-3 stroke-[3]" />
                           </div>
                         )}
@@ -795,15 +795,15 @@ export const LoginPage: React.FC = () => {
                     }}
                     className={`flex items-start gap-3 rounded-2xl p-3.5 border-2 text-left transition-all ${
                       intent === 'already_in_pg'
-                        ? 'border-[#008080] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
+                        ? 'border-[var(--brand-600)] bg-teal-50 dark:bg-teal-950/50 shadow-sm'
                         : 'border-[var(--border)] bg-[var(--surface)] hover:border-gray-300'
                     }`}
                   >
                     <div
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         intent === 'already_in_pg'
-                          ? 'bg-[#008080] text-white shadow-xs'
-                          : 'bg-gray-100 dark:bg-[#1E293B] text-[var(--muted)]'
+                          ? 'bg-[var(--brand-600)] text-white shadow-xs'
+                          : 'bg-gray-100 dark:bg-[var(--surface-2)] text-[var(--muted)]'
                       }`}
                     >
                       <Building2 className="h-5 w-5" />
@@ -814,7 +814,7 @@ export const LoginPage: React.FC = () => {
                           Already living in a PG
                         </h3>
                         {intent === 'already_in_pg' && (
-                          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#008080] text-white">
+                          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--brand-600)] text-white">
                             <Check className="h-3 w-3 stroke-[3]" />
                           </div>
                         )}
@@ -831,7 +831,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || !fullName.trim() || !intent}
-                className="w-full mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3.5 text-sm font-bold text-white shadow-md shadow-[#008080]/25 hover:bg-[#006b6b] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none tap-target"
+                className="w-full mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[var(--brand-600)] py-3.5 text-sm font-bold text-white shadow-md shadow-[var(--brand-600)]/25 hover:bg-[var(--brand-700)] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none tap-target"
               >
                 {loading ? (
                   <>
@@ -854,27 +854,27 @@ export const LoginPage: React.FC = () => {
           <div className="mt-6 space-y-4 w-full">
             <div className="space-y-2.5">
               <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200 dark:bg-[#273244]" />
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[#94A3B8]">
-                  <Headphones className="h-3.5 w-3.5 text-[#008080]" />
+                <div className="h-px flex-1 bg-gray-200 dark:bg-[var(--border)]" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-[var(--muted)]">
+                  <Headphones className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                   Customer support
                 </span>
-                <div className="h-px flex-1 bg-gray-200 dark:bg-[#273244]" />
+                <div className="h-px flex-1 bg-gray-200 dark:bg-[var(--border)]" />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <a
                   href="tel:+917701953356"
-                  className="h-10 rounded-xl border border-gray-200 dark:border-[#273244] bg-gray-50/70 dark:bg-[#111827] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[#F1F5F9] hover:border-[#008080] transition-colors"
+                  className="h-10 rounded-xl border border-gray-200 dark:border-[var(--border)] bg-gray-50/70 dark:bg-[var(--surface)] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[var(--text)] hover:border-[var(--brand-600)] transition-colors"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#008080]" />
+                  <Phone className="h-3.5 w-3.5 text-[var(--brand-600)]" />
                   <span>Call us</span>
                 </a>
                 <a
                   href="https://wa.me/917701953356?text=Hi%2C%20I%20need%20help%20logging%20in%20to%20PG%20Ease"
                   target="_blank"
                   rel="noreferrer"
-                  className="h-10 rounded-xl border border-gray-200 dark:border-[#273244] bg-gray-50/70 dark:bg-[#111827] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[#F1F5F9] hover:border-[#008080] transition-colors"
+                  className="h-10 rounded-xl border border-gray-200 dark:border-[var(--border)] bg-gray-50/70 dark:bg-[var(--surface)] flex items-center justify-center gap-1.5 text-xs font-semibold text-gray-800 dark:text-[var(--text)] hover:border-[var(--brand-600)] transition-colors"
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
                   <span>WhatsApp</span>
@@ -888,7 +888,7 @@ export const LoginPage: React.FC = () => {
                   href="https://app.pgease.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#008080] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--brand-600)] hover:underline"
                 >
                   <span>Are you a PG owner?</span>
                   <ExternalLink className="h-3 w-3" />
@@ -897,7 +897,7 @@ export const LoginPage: React.FC = () => {
                   href="https://help.pgease.com"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#008080] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[var(--brand-600)] hover:underline"
                 >
                   <PlayCircle className="h-3.5 w-3.5" />
                   <span>Watch how PG Ease works</span>
@@ -910,7 +910,7 @@ export const LoginPage: React.FC = () => {
                   href="https://pgease.com/privacy-policy/tenants"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#008080] underline font-medium hover:text-[#006060]"
+                  className="text-[var(--brand-600)] underline font-medium hover:text-[var(--brand-hover-deep)]"
                 >
                   Privacy Policy
                 </a>{' '}
@@ -919,7 +919,7 @@ export const LoginPage: React.FC = () => {
                   href="https://pgease.com/refund-policy/tenants"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[#008080] underline font-medium hover:text-[#006060]"
+                  className="text-[var(--brand-600)] underline font-medium hover:text-[var(--brand-hover-deep)]"
                 >
                   Refund Policy
                 </a>

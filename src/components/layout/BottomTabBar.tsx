@@ -25,7 +25,7 @@ export const BottomTabBar: React.FC = () => {
   return (
     <nav
       aria-label="Bottom Navigation"
-      className="ts-bottom-nav fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 z-30 mx-auto max-w-lg rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] lg:hidden"
+      className="ts-bottom-nav fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 z-30 mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] lg:hidden"
     >
       <div className="flex h-16 items-center justify-around px-2">
         {FIGMA_TABS.map((tab) => {
@@ -40,8 +40,8 @@ export const BottomTabBar: React.FC = () => {
               className={({ isActive }) =>
                 `flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center px-1 py-1 transition-colors ${
                   isActive
-                    ? 'text-[#0F766E] dark:text-[#2DD4BF] font-semibold'
-                    : 'text-[#64748B] dark:text-[#94A3B8] font-medium'
+                    ? 'text-[var(--nav-active-fg)] font-semibold'
+                    : 'text-[var(--muted)] font-medium'
                 }`
               }
             >
@@ -49,7 +49,7 @@ export const BottomTabBar: React.FC = () => {
                 <>
                   <span
                     className={`flex h-7 w-11 items-center justify-center rounded-full transition-colors ${
-                      isActive ? 'bg-[#F0FDFA] dark:bg-[#2DD4BF]/15' : ''
+                      isActive ? 'bg-[var(--nav-active-bg)]' : ''
                     }`}
                   >
                     <Icon className="h-5 w-5" strokeWidth={isActive ? 2.4 : 1.9} />

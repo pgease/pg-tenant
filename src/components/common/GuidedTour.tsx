@@ -272,7 +272,7 @@ export const GuidedTour: React.FC = () => {
       <div className="fixed inset-0 bg-transparent" onClick={pauseTour} aria-hidden="true" />
 
       <div
-        className={`fixed rounded-2xl border-2 border-[#008080] pointer-events-none ${
+        className={`fixed rounded-2xl border-2 border-[var(--brand-600)] pointer-events-none ${
           reducedMotion ? '' : 'transition-all duration-200'
         }`}
         style={{
@@ -290,13 +290,13 @@ export const GuidedTour: React.FC = () => {
         aria-modal="true"
         aria-label={currentStep.title}
         tabIndex={-1}
-        className={`fixed rounded-2xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#273244] p-4 shadow-2xl text-[#0F172A] dark:text-[#F1F5F9] outline-none ${
+        className={`fixed rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-4 shadow-2xl text-[var(--text)] outline-none ${
           reducedMotion ? '' : 'transition-all duration-200'
         }`}
         style={{ top: cardTop, left: cardLeft, width: cardWidth }}
       >
         <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#008080] dark:text-[#2DD4BF]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--brand-accent)]">
             <Sparkles className="h-3.5 w-3.5" />
             <span>
               {stepIdx + 1} of {availableSteps.length}
@@ -306,14 +306,14 @@ export const GuidedTour: React.FC = () => {
             type="button"
             onClick={finishTour}
             aria-label="Skip tour"
-            className="text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white p-0.5 cursor-pointer"
+            className="text-[var(--muted)] hover:text-[var(--text)] p-0.5 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <h3 className="mt-1.5 text-[15px] font-bold leading-snug">{currentStep.title}</h3>
-        <p className="mt-1 text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
+        <p className="mt-1 text-[12.5px] text-[var(--text-2)] dark:text-[var(--muted)] leading-relaxed">
           {currentStep.description}
         </p>
 
@@ -321,7 +321,7 @@ export const GuidedTour: React.FC = () => {
           <button
             type="button"
             onClick={finishTour}
-            className="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white cursor-pointer px-1 py-1"
+            className="text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] cursor-pointer px-1 py-1"
           >
             Skip
           </button>
@@ -331,7 +331,7 @@ export const GuidedTour: React.FC = () => {
               <button
                 type="button"
                 onClick={handleBack}
-                className="h-8 px-3 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9] cursor-pointer"
+                className="h-8 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] dark:bg-[var(--surface-2)] text-xs font-semibold text-[var(--text)] cursor-pointer"
               >
                 Back
               </button>
@@ -339,7 +339,7 @@ export const GuidedTour: React.FC = () => {
             <button
               type="button"
               onClick={handleNext}
-              className="h-8 px-3.5 rounded-xl bg-[#008080] hover:bg-[#006B6B] text-xs font-semibold text-white cursor-pointer"
+              className="h-8 px-3.5 rounded-xl bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-xs font-semibold text-white cursor-pointer"
             >
               {stepIdx + 1 >= availableSteps.length ? 'Done' : 'Next'}
             </button>

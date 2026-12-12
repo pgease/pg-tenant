@@ -271,11 +271,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
         role="dialog"
         aria-modal="true"
         aria-label="Tenant navigation menu"
-        className="absolute inset-y-0 left-0 flex w-[min(85vw,328px)] flex-col bg-[#F8FAFC] dark:bg-[#0B1220] text-[#0F172A] dark:text-[#F1F5F9] shadow-2xl z-50 overflow-hidden"
+        className="absolute inset-y-0 left-0 flex w-[min(85vw,328px)] flex-col bg-[var(--bg)] text-[var(--text)] shadow-2xl z-50 overflow-hidden"
       >
         {/* Teal Gradient Header with rounded bottom-right corner */}
         <div
-          className="relative bg-gradient-to-br from-[#008080] via-[#006F6F] to-[#005252] px-4 pb-4 text-white rounded-br-[28px] shrink-0 shadow-md"
+          className="relative bg-gradient-to-br from-[var(--brand-600)] via-[var(--brand-mid)] to-[var(--brand-deep)] px-4 pb-4 text-white rounded-br-[28px] shrink-0 shadow-md"
           style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
         >
           <div className="flex items-start justify-between gap-2">
@@ -377,7 +377,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
         <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-5" aria-label="Menu sections">
           {groupsToRender.map((group) => (
             <div key={group.title} className="space-y-1.5">
-              <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+              <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
                 {group.title}
               </p>
               <div className="space-y-1.5">
@@ -393,8 +393,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                         className={({ isActive }) =>
                           `flex min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border px-3 py-2 text-left transition-colors ${
                             isActive
-                              ? 'bg-[#E6F3F3] dark:bg-teal-950/60 border-[#008080]/30 text-[#008080] dark:text-[#2DD4BF] font-semibold'
-                              : 'bg-white dark:bg-[#111827] border-[#E2E8F0] dark:border-[#273244] text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937]'
+                              ? 'bg-[var(--brand-tint)] dark:bg-teal-950/60 border-[var(--brand-600)]/30 text-[var(--brand-accent)] font-semibold'
+                              : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:bg-[var(--hover-surface)]'
                           }`
                         }
                       >
@@ -404,8 +404,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                               <span
                                 className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 ${
                                   isActive
-                                    ? 'bg-[#008080] text-white'
-                                    : 'bg-[#F1F5F9] dark:bg-[#1E293B] text-[#008080] dark:text-[#2DD4BF]'
+                                    ? 'bg-[var(--brand-600)] text-white'
+                                    : 'bg-[var(--surface-2)] text-[var(--brand-accent)]'
                                 }`}
                               >
                                 <Icon className="h-4 w-4" strokeWidth={1.9} />
@@ -426,10 +426,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] px-3 py-2 text-[13px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937] transition-colors"
+                        className="flex min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[13px] font-medium text-[var(--text)] hover:bg-[var(--hover-surface)] transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0 flex-1">
-                          <span className="h-8 w-8 rounded-xl bg-[#F1F5F9] dark:bg-[#1E293B] text-[#008080] dark:text-[#2DD4BF] flex items-center justify-center shrink-0">
+                          <span className="h-8 w-8 rounded-xl bg-[var(--surface-2)] text-[var(--brand-accent)] flex items-center justify-center shrink-0">
                             <Icon className="h-4 w-4" strokeWidth={1.9} />
                           </span>
                           <span className="truncate">{item.label}</span>
@@ -444,10 +444,10 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                       key={item.label}
                       type="button"
                       onClick={item.onClick}
-                      className="flex w-full min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] px-3 py-2 text-left text-[13px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937] transition-colors"
+                      className="flex w-full min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left text-[13px] font-medium text-[var(--text)] hover:bg-[var(--hover-surface)] transition-colors"
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <span className="h-8 w-8 rounded-xl bg-[#F1F5F9] dark:bg-[#1E293B] text-[#008080] dark:text-[#2DD4BF] flex items-center justify-center shrink-0">
+                        <span className="h-8 w-8 rounded-xl bg-[var(--surface-2)] text-[var(--brand-accent)] flex items-center justify-center shrink-0">
                           <Icon className="h-4 w-4" strokeWidth={1.9} />
                         </span>
                         <span className="truncate">{item.label}</span>
@@ -463,14 +463,14 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
 
         {/* Pinned Full-Width Dark-Red Logout / Sign-In Footer */}
         <div
-          className="border-t border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-3.5 shrink-0"
+          className="border-t border-[var(--border)] bg-[var(--surface)] p-3.5 shrink-0"
           style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
         >
           {isAuthenticated ? (
             <button
               type="button"
               onClick={() => setShowLogoutConfirm(true)}
-              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] py-2.5 text-[13px] font-semibold text-white transition-colors shadow-xs"
+              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--danger-solid)] hover:bg-[var(--danger-solid-hover)] py-2.5 text-[13px] font-semibold text-white transition-colors shadow-xs"
             >
               <LogOut className="h-4 w-4" />
               <span>Logout</span>
@@ -482,7 +482,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                 onClose();
                 navigate('/login');
               }}
-              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#008080] hover:bg-[#006B6B] py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors"
+              className="flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--brand-600)] hover:bg-[var(--brand-700)] py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors"
             >
               <LogIn className="h-4 w-4" />
               <span>Sign In with OTP</span>
@@ -520,7 +520,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
               </a>
               <a
                 href="tel:+917701953356"
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-slate-50 dark:hover:bg-[#1F2937] text-xs font-bold"
+                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[var(--border)] text-[var(--text)] hover:bg-[var(--hover-surface)] text-xs font-bold"
               >
                 <span>Call Helpline (+91 77019 53356)</span>
               </a>
