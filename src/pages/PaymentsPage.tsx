@@ -18,7 +18,7 @@ import { useAuth } from '../context/AuthContext';
 import { tenantService, type RentCollectionDetails, type OtherDueItem } from '../services/tenantService';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
 import { PullToRefresh } from '../components/common/PullToRefresh';
-import { formatDateToDDMMYYYY } from '../utils/dateUtils';
+import { formatDueDateLabel } from '../utils/dateUtils';
 import { toast, toastError } from '../components/ui/use-toast';
 import {
   classifyPaymentStatus,
@@ -168,9 +168,11 @@ export const PaymentsPage: React.FC = () => {
 
   const duesStatus = (dues?.status || (balanceDue > 0 ? 'DUE' : 'PAID')).toUpperCase();
   const nextDueDateVal = (dues as any)?.nextDueDate;
-  const nextDueText = nextDueDateVal
-    ? formatDateToDDMMYYYY(nextDueDateVal)
-    : '1st of month';
+  const rentDueDay = (propertyDetails as any)?.room?.rentDueDate ?? (propertyDetails as any)?.stay?.rentDueDate ?? null;
+  const dueLabel = formatDueDateLabel(nextDueDateVal, {
+    isPaid: balanceDue <= 0,
+    rentDueDay,
+  });
 
   const openPaymentForItem = (item: 'all' | 'rent' | 'security' | 'dues', dueId?: string) => {
     setModalInitialItem(item);
@@ -327,9 +329,13 @@ export const PaymentsPage: React.FC = () => {
               ₹{balanceDue.toLocaleString('en-IN')}
             </h2>
 
-            <p className="text-xs text-teal-100/90 flex items-center gap-1.5 pt-0.5">
-              <Clock className="h-3.5 w-3.5 text-teal-300" />
-              <span>Due by {nextDueText}</span>
+            <p
+              className={`text-sm font-semibold flex items-center gap-1.5 pt-0.5 ${
+                dueLabel.isOverdue ? 'text-rose-200' : 'text-teal-100/90'
+              }`}
+            >
+              <Clock className={`h-3.5 w-3.5 shrink-0 ${dueLabel.isOverdue ? 'text-rose-200' : 'text-teal-300'}`} />
+              <span>{dueLabel.text}</span>
               {balanceDue === 0 && <span className="text-emerald-300 font-bold ml-1">· All Clear ✓</span>}
             </p>
           </div>
@@ -398,7 +404,13 @@ export const PaymentsPage: React.FC = () => {
             <Receipt className="h-4 w-4 text-[#008080]" />
             <span>Itemised Dues</span>
           </h3>
-          <span className="text-[11px] text-[var(--muted)] font-medium">Due by {nextDueText}</span>
+          <span
+            className={`text-xs font-semibold ${
+              dueLabel.isOverdue ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--muted)]'
+            }`}
+          >
+            {dueLabel.text}
+          </span>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100">
@@ -494,7 +506,7 @@ export const PaymentsPage: React.FC = () => {
                     {due.title || due.dueType || 'Utilities & Maintenance'}
                   </p>
                   <p className="text-[11px] text-[var(--muted)] truncate">
-                    {due.dueDate ? `Due ${formatDateToDDMMYYYY(due.dueDate)}` : 'Utility charge'}
+                    {due.dueDate ? formatDueDateLabel(due.dueDate, { isPaid: true }).text : 'Utility charge'}
                   </p>
                 </div>
               </div>
@@ -587,7 +599,7 @@ export const PaymentsPage: React.FC = () => {
             <div className="flex items-center justify-between py-2 border-b border-gray-50">
               <div>
                 <p className="text-xs font-bold text-[var(--text)]">Monthly Room Rent</p>
-                <p className="text-[11px] text-[var(--muted)]">Due monthly on {nextDueText}</p>
+                <p className="text-[11px] text-[var(--muted)]">{dueLabel.text}</p>
               </div>
               <div className="text-right">
                 <span className="font-black text-[var(--text)] text-sm tabular-nums">
