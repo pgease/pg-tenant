@@ -70,6 +70,12 @@
     --brand-hover: #006e6e;
     --brand-hover-deep: #006060;
     --whatsapp-ink: #0E7A4A;
+    --nav-surface: rgba(255, 255, 255, 0.95);
+    --brand-600-a10: rgba(0, 128, 128, 0.10);
+    --brand-600-a25: rgba(0, 128, 128, 0.25);
+    --brand-600-a30: rgba(0, 128, 128, 0.30);
+    --login-subtitle: #6B7280;
+    --tour-back-border: #E2E8F0;
   }
 
   html.dark {
@@ -92,6 +98,9 @@
     --input-bg: #111827;
     --login-bg: #0B1220;
     --login-heading: #F1F5F9;
+    --nav-surface: rgba(17, 24, 39, 0.95);
+    --login-subtitle: #94A3B8;
+    --tour-back-border: #334155;
   }
 
   html, body {

@@ -331,7 +331,7 @@ export const GuidedTour: React.FC = () => {
               <button
                 type="button"
                 onClick={handleBack}
-                className="h-8 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] dark:bg-[var(--surface-2)] text-xs font-semibold text-[var(--text)] cursor-pointer"
+                className="h-8 px-3 rounded-xl border border-[var(--tour-back-border)] bg-[var(--bg)] dark:bg-[var(--surface-2)] text-xs font-semibold text-[var(--text)] cursor-pointer"
               >
                 Back
               </button>

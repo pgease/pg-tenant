@@ -25,7 +25,7 @@ export const BottomTabBar: React.FC = () => {
   return (
     <nav
       aria-label="Bottom Navigation"
-      className="ts-bottom-nav fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 z-30 mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] lg:hidden"
+      className="ts-bottom-nav fixed bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] left-3 right-3 z-30 mx-auto max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--nav-surface)] backdrop-blur-md shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)] lg:hidden"
     >
       <div className="flex h-16 items-center justify-around px-2">
         {FIGMA_TABS.map((tab) => {

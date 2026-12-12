@@ -404,7 +404,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
                         className={({ isActive }) =>
                           `flex min-h-[46px] items-center justify-between gap-2.5 rounded-2xl border px-3 py-2 text-left transition-colors ${
                             isActive
-                              ? 'bg-[var(--brand-tint)] dark:bg-teal-950/60 border-[var(--brand-600)]/30 text-[var(--brand-accent)] font-semibold'
+                              ? 'bg-[var(--brand-tint)] dark:bg-teal-950/60 border-[var(--brand-600-a30)] text-[var(--brand-accent)] font-semibold'
                               : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:bg-[var(--hover-surface)]'
                           }`
                         }

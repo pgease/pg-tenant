@@ -470,7 +470,7 @@ export const LoginPage: React.FC = () => {
                     ? 'Verify 4-Digit Code'
                     : 'Complete Your Profile 🎉'}
                 </h1>
-                <p className="mt-1 text-[13px] font-normal text-[var(--muted)] leading-[20px]">
+                <p className="mt-1 text-[13px] font-normal text-[var(--login-subtitle)] leading-[20px]">
                   {step === 'phone'
                     ? 'Log in to your PG'
                     : step === 'otp'
@@ -710,7 +710,7 @@ export const LoginPage: React.FC = () => {
                   <span>Your Full Name</span>
                   <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm focus-within:border-[var(--brand-600)] focus-within:ring-2 focus-within:ring-[var(--brand-600)]/10 transition-all">
+                <div className="flex items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 shadow-sm focus-within:border-[var(--brand-600)] focus-within:ring-2 focus-within:ring-[var(--brand-600-a10)] transition-all">
                   <input
                     type="text"
                     maxLength={100}
@@ -832,7 +832,7 @@ export const LoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading || !fullName.trim() || !intent}
-                className="w-full mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[var(--brand-600)] py-3.5 text-sm font-bold text-white shadow-md shadow-[var(--brand-600)]/25 hover:bg-[var(--brand-700)] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none tap-target"
+                className="w-full mt-2 flex items-center justify-center gap-2 rounded-2xl bg-[var(--brand-600)] py-3.5 text-sm font-bold text-white shadow-md shadow-[color:var(--brand-600-a25)] hover:bg-[var(--brand-700)] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none tap-target"
               >
                 {loading ? (
                   <>
