@@ -24,6 +24,14 @@ import {
 } from 'lucide-react';
 import { type RentCollectionDetails, tenantService } from '../../services/tenantService';
 import { handoverRecipientLabel, type PgStaffOption } from '../../lib/pgStaff';
+import {
+  computePayableSelection,
+  isRentSettled,
+  isSecuritySettled,
+  lineOutstanding,
+  selectAllUnpaid,
+  unpaidDueLines,
+} from '../../lib/paymentSelection';
 import { useAuth } from '../../context/AuthContext';
 import { mapFriendlyError } from '../../lib/errorMessages';
 import { NativeDatePicker } from '../common/NativeDatePicker';
@@ -89,27 +97,50 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
   // Extract individual other dues
   const otherDuesList = dues?.lineItems?.miscellaneous?.otherDues || [];
-  const linesList = dues?.lines || [];
+  const linesList = (dues?.lines || []).filter((line) => {
+    const kind = `${line.category || ''} ${(line as { type?: string }).type || ''}`.toLowerCase();
+    return !kind.includes('rent') && !kind.includes('deposit');
+  });
 
   const individualDues = otherDuesList.length > 0
     ? otherDuesList.map((item) => ({
         id: item.id,
         title: item.title || item.dueType || 'Extra Charge',
         amount: Number(item.amount || item.balance || 0),
-        balance: Number(item.balance !== undefined ? item.balance : item.amount || 0),
+        balance: item.balance !== undefined && item.balance !== null ? Number(item.balance) : undefined,
         dueDate: item.dueDate,
         type: item.dueType || 'Due',
+        isPaid: item.isPaid === true,
       }))
     : linesList.length > 0
     ? linesList.map((l) => ({
         id: l.id,
         title: l.label || 'Extra Charge',
         amount: Number(l.amount || 0),
-        balance: Number(l.balance ?? l.amount ?? 0),
+        balance: l.balance !== undefined && l.balance !== null ? Number(l.balance) : undefined,
         dueDate: dues?.nextDueDate,
         type: l.category || 'Due',
+        isPaid: false,
       }))
     : [];
+
+  const rentPaid = isRentSettled({
+    lineIsPaid: dues?.lineItems?.rent?.isPaid === true,
+    rentDue: dues?.summary?.rentDue,
+  });
+  const securityPaid = isSecuritySettled({
+    flaggedPaid: isSecurityPaid === true,
+    lineIsPaid: dues?.lineItems?.securityDeposit?.isPaid === true,
+  });
+  const miscFallbackPaid = individualDues.length === 0 && dues?.lineItems?.miscellaneous?.isPaid === true;
+  const dueSelectionKey = JSON.stringify(
+    individualDues.map((due) => ({
+      id: due.id,
+      amount: due.amount,
+      balance: due.balance ?? null,
+      isPaid: due.isPaid === true,
+    })),
+  );
 
   const [includeRent, setIncludeRent] = useState(true);
   const [includeSecurity, setIncludeSecurity] = useState(false);
@@ -144,38 +175,55 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
   const [successType, setSuccessType] = useState<'upi' | 'cash'>('upi');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Sync initial selection based on user click
+  // Sync initial selection based on user click. Paid lines stay off.
   useEffect(() => {
     if (!isOpen) return;
 
+    const miscLines = JSON.parse(dueSelectionKey) as Array<{
+      id: string;
+      amount: number;
+      balance: number | null;
+      isPaid: boolean;
+    }>;
+    const unpaid = selectAllUnpaid({
+      rentAmount: effectiveRent,
+      rentPaid,
+      securityAmount: effectiveSecurity,
+      securityPaid,
+      miscLines,
+      miscFallbackAmount: effectiveMisc,
+      miscFallbackPaid,
+    });
+
     if (preselectedDueId) {
-      setSelectedDueIds([preselectedDueId]);
-      setIncludeMisc(true);
+      const allowed = unpaid.selectedDueIds.includes(preselectedDueId);
+      setSelectedDueIds(allowed ? [preselectedDueId] : []);
+      setIncludeMisc(allowed);
       setIncludeRent(false);
       setIncludeSecurity(false);
       return;
     }
 
     if (initialItem === 'security') {
-      setIncludeSecurity(true);
+      setIncludeSecurity(unpaid.includeSecurity);
       setIncludeRent(false);
       setIncludeMisc(false);
+      setSelectedDueIds([]);
     } else if (initialItem === 'rent') {
-      setIncludeRent(true);
+      setIncludeRent(unpaid.includeRent);
       setIncludeSecurity(false);
       setIncludeMisc(false);
+      setSelectedDueIds([]);
     } else if (initialItem === 'dues') {
-      setIncludeMisc(true);
-      setSelectedDueIds(individualDues.map((d) => d.id));
+      setIncludeMisc(unpaid.includeMisc);
+      setSelectedDueIds(unpaid.selectedDueIds);
       setIncludeRent(false);
       setIncludeSecurity(false);
     } else {
-      const isRentSettled = Boolean(dues?.lineItems?.rent?.isPaid || dues?.summary?.rentDue === 0);
-      const isSecSettled = Boolean(isSecurityPaid || dues?.lineItems?.securityDeposit?.isPaid);
-      setIncludeRent(!isRentSettled && effectiveRent > 0);
-      setIncludeSecurity(!isSecSettled && effectiveSecurity > 0);
-      setIncludeMisc(effectiveMisc > 0);
-      setSelectedDueIds(individualDues.map((d) => d.id));
+      setIncludeRent(unpaid.includeRent);
+      setIncludeSecurity(unpaid.includeSecurity);
+      setIncludeMisc(unpaid.includeMisc);
+      setSelectedDueIds(unpaid.selectedDueIds);
     }
   }, [
     isOpen,
@@ -184,24 +232,33 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     effectiveRent,
     effectiveSecurity,
     effectiveMisc,
-    isSecurityPaid,
-    dues?.status,
-    dues?.lineItems?.rent?.isPaid,
-    dues?.lineItems?.securityDeposit?.isPaid,
-    dues?.summary?.rentDue,
+    rentPaid,
+    securityPaid,
+    miscFallbackPaid,
+    dueSelectionKey,
   ]);
 
-  // Compute live payable amount
-  const selectedMiscAmount = individualDues.length > 0 && selectedDueIds.length > 0
-    ? individualDues.filter((d) => selectedDueIds.includes(d.id)).reduce((sum, d) => sum + d.amount, 0)
-    : includeMisc
-    ? effectiveMisc
-    : 0;
-
-  const payableAmount =
-    (includeRent ? effectiveRent : 0) +
-    (includeSecurity ? effectiveSecurity : 0) +
-    (includeMisc ? (individualDues.length > 0 ? selectedMiscAmount : effectiveMisc) : 0);
+  const selection = computePayableSelection({
+    rentAmount: effectiveRent,
+    rentPaid,
+    includeRent,
+    securityAmount: effectiveSecurity,
+    securityPaid,
+    includeSecurity,
+    miscLines: individualDues,
+    includeMisc,
+    selectedDueIds,
+    miscFallbackAmount: effectiveMisc,
+    miscFallbackPaid,
+  });
+  const payableAmount = selection.amount;
+  const availableUnpaidMisc = individualDues.length > 0
+    ? unpaidDueLines(individualDues).reduce((sum, line) => sum + line.outstanding, 0)
+    : (miscFallbackPaid ? 0 : effectiveMisc);
+  const miscGroupSettled = effectiveMisc > 0 && availableUnpaidMisc <= 0;
+  const miscDisplayAmount = selection.miscCounted
+    ? selection.miscOutstanding
+    : (availableUnpaidMisc > 0 ? availableUnpaidMisc : effectiveMisc);
 
   // Sync cash amount with live payableAmount
   useEffect(() => {
@@ -283,9 +340,9 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
 
   const getSelectedPurposeText = () => {
     const items: string[] = [];
-    if (includeRent) items.push(`Monthly Rent (₹${effectiveRent.toLocaleString('en-IN')})`);
-    if (includeSecurity) items.push(`Security Deposit (₹${effectiveSecurity.toLocaleString('en-IN')})`);
-    if (includeMisc) items.push(`Utilities/Dues (₹${effectiveMisc.toLocaleString('en-IN')})`);
+    if (selection.rentCounted) items.push(`Monthly Rent (₹${effectiveRent.toLocaleString('en-IN')})`);
+    if (selection.securityCounted) items.push(`Security Deposit (₹${effectiveSecurity.toLocaleString('en-IN')})`);
+    if (selection.miscCounted) items.push(`Utilities/Dues (₹${selection.miscOutstanding.toLocaleString('en-IN')})`);
     return items.length > 0 ? items.join(' + ') : 'Stay Dues';
   };
 
@@ -301,9 +358,9 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
         checkoutMode: gatewayConfig.checkoutMode,
         dueIds: dues?.rentCollectionId ? [dues.rentCollectionId] : undefined,
         amount: payableAmount,
-        includeRent,
-        includeSecurityDeposit: includeSecurity,
-        includeMiscellaneous: includeMisc,
+        includeRent: selection.rentCounted,
+        includeSecurityDeposit: selection.securityCounted,
+        includeMiscellaneous: selection.miscCounted,
       } as any);
 
       if (res.checkoutUrl) {
@@ -519,7 +576,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
             <div className="text-right">
               <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-teal-900 dark:text-teal-200 border border-teal-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-600 animate-pulse" />
-                {`${(includeRent ? 1 : 0) + (includeSecurity ? 1 : 0) + (includeMisc ? 1 : 0)} Item(s)`}
+                {`${selection.itemCount} Item(s)`}
               </span>
             </div>
           </div>
@@ -533,9 +590,19 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setIncludeRent(effectiveRent > 0);
-                  setIncludeSecurity(effectiveSecurity > 0);
-                  setIncludeMisc(effectiveMisc > 0);
+                  const unpaid = selectAllUnpaid({
+                    rentAmount: effectiveRent,
+                    rentPaid,
+                    securityAmount: effectiveSecurity,
+                    securityPaid,
+                    miscLines: individualDues,
+                    miscFallbackAmount: effectiveMisc,
+                    miscFallbackPaid,
+                  });
+                  setIncludeRent(unpaid.includeRent);
+                  setIncludeSecurity(unpaid.includeSecurity);
+                  setIncludeMisc(unpaid.includeMisc);
+                  setSelectedDueIds(unpaid.selectedDueIds);
                 }}
                 className="text-[10px] font-bold text-primary hover:underline px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] shadow-2xs shrink-0"
               >
@@ -547,17 +614,29 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 {/* 1. Monthly Rent Option */}
                 {effectiveRent > 0 && (
                   <div
-                    onClick={() => setIncludeRent(!includeRent)}
-                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
-                      includeRent
-                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
-                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
+                    role="checkbox"
+                    aria-checked={selection.rentCounted}
+                    aria-disabled={rentPaid}
+                    onClick={() => {
+                      if (rentPaid) return;
+                      setIncludeRent(!includeRent);
+                    }}
+                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border transition-all ${
+                      rentPaid
+                        ? 'bg-[var(--surface)] border-[var(--border)] cursor-default'
+                        : selection.rentCounted
+                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs cursor-pointer'
+                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100 cursor-pointer'
                     }`}
                   >
                     <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all shrink-0 ${
-                      includeRent ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
+                      rentPaid
+                        ? 'border-gray-200 bg-[var(--surface-2)]'
+                        : selection.rentCounted
+                        ? 'bg-primary border-primary text-white'
+                        : 'border-gray-300 bg-[var(--surface)]'
                     }`}>
-                      {includeRent && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                      {selection.rentCounted && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -568,8 +647,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     </div>
                     <div className="text-right shrink-0">
                       <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveRent.toLocaleString('en-IN')}</span>
-                      <span className={`text-[10px] font-bold ${dues?.status === 'paid' ? 'text-emerald-600' : 'text-amber-600'}`}>
-                        {dues?.status === 'paid' ? 'Paid ✓' : 'Due'}
+                      <span className={`text-[10px] font-bold ${rentPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        {rentPaid ? 'Paid ✓' : 'Due'}
                       </span>
                     </div>
                   </div>
@@ -578,17 +657,29 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 {/* 2. Security Deposit Option */}
                 {effectiveSecurity > 0 && (
                   <div
-                    onClick={() => setIncludeSecurity(!includeSecurity)}
-                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
-                      includeSecurity
-                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
-                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
+                    role="checkbox"
+                    aria-checked={selection.securityCounted}
+                    aria-disabled={securityPaid}
+                    onClick={() => {
+                      if (securityPaid) return;
+                      setIncludeSecurity(!includeSecurity);
+                    }}
+                    className={`grid grid-cols-[auto_1fr_auto] items-center gap-3 p-3 rounded-xl border transition-all ${
+                      securityPaid
+                        ? 'bg-[var(--surface)] border-[var(--border)] cursor-default'
+                        : selection.securityCounted
+                        ? 'bg-[var(--surface)] border-teal-500 shadow-xs cursor-pointer'
+                        : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100 cursor-pointer'
                     }`}
                   >
                     <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all shrink-0 ${
-                      includeSecurity ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
+                      securityPaid
+                        ? 'border-gray-200 bg-[var(--surface-2)]'
+                        : selection.securityCounted
+                        ? 'bg-primary border-primary text-white'
+                        : 'border-gray-300 bg-[var(--surface)]'
                     }`}>
-                      {includeSecurity && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                      {selection.securityCounted && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -599,8 +690,8 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     </div>
                     <div className="text-right shrink-0">
                       <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
-                      <span className={`text-[10px] font-bold ${isSecurityPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
-                        {isSecurityPaid ? 'Secured ✓' : 'Deposit Due'}
+                      <span className={`text-[10px] font-bold ${securityPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
+                        {securityPaid ? 'Secured ✓' : 'Deposit Due'}
                       </span>
                     </div>
                   </div>
@@ -610,44 +701,56 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                 {effectiveMisc > 0 && (
                   <div className="space-y-1.5">
                     <div
+                      role="checkbox"
+                      aria-checked={selection.miscCounted}
+                      aria-disabled={miscGroupSettled}
                       onClick={() => {
+                        if (miscGroupSettled) return;
                         const nextState = !includeMisc;
                         setIncludeMisc(nextState);
                         if (nextState) {
-                          setSelectedDueIds(individualDues.map((d) => d.id));
+                          setSelectedDueIds(unpaidDueLines(individualDues).map((due) => due.id));
                         } else {
                           setSelectedDueIds([]);
                         }
                       }}
-                      className={`flex items-center justify-between p-2.5 rounded-xl border cursor-pointer transition-all ${
-                        includeMisc
-                          ? 'bg-[var(--surface)] border-teal-500 shadow-xs'
-                          : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100'
+                      className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${
+                        miscGroupSettled
+                          ? 'bg-[var(--surface)] border-[var(--border)] cursor-default'
+                          : selection.miscCounted
+                          ? 'bg-[var(--surface)] border-teal-500 shadow-xs cursor-pointer'
+                          : 'bg-white/60 border-[var(--border)] opacity-60 hover:opacity-100 cursor-pointer'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all ${
-                          includeMisc ? 'bg-primary border-primary text-white' : 'border-gray-300 bg-[var(--surface)]'
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className={`flex h-5 w-5 items-center justify-center rounded-md border transition-all shrink-0 ${
+                          miscGroupSettled
+                            ? 'border-gray-200 bg-[var(--surface-2)]'
+                            : selection.miscCounted
+                            ? 'bg-primary border-primary text-white'
+                            : 'border-gray-300 bg-[var(--surface)]'
                         }`}>
-                          {includeMisc && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                          {selection.miscCounted && <Check className="h-3.5 w-3.5 stroke-[3]" />}
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <Zap className="h-3.5 w-3.5 text-amber-500" />
-                            <span className="font-bold text-[var(--text)]">{dues?.lineItems?.miscellaneous?.title || 'Utilities & Maintenance'}</span>
+                            <Zap className="h-3.5 w-3.5 text-amber-500 shrink-0" />
+                            <span className="font-bold text-[var(--text)] truncate">{dues?.lineItems?.miscellaneous?.title || 'Utilities & Maintenance'}</span>
                           </div>
-                          <span className="text-[10px] text-[var(--muted)] block">
+                          <span className="text-[10px] text-[var(--muted)] block truncate">
                             {individualDues.length > 0
-                              ? `${selectedDueIds.length} of ${individualDues.length} item(s) selected`
+                              ? `${selection.payableDueIds.length} of ${individualDues.length} item(s) selected`
                               : (dues?.lineItems?.miscellaneous?.description || 'Electricity & maintenance dues')}
                           </span>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <span className="font-black text-[var(--text)] block">
-                          ₹{(individualDues.length > 0 && includeMisc ? selectedMiscAmount : effectiveMisc).toLocaleString('en-IN')}
+                      <div className="text-right shrink-0">
+                        <span className="font-black text-[var(--text)] block tabular-nums">
+                          ₹{miscDisplayAmount.toLocaleString('en-IN')}
                         </span>
-                        <span className="text-[10px] font-bold text-amber-600">Pending</span>
+                        <span className={`text-[10px] font-bold ${miscGroupSettled ? 'text-emerald-600' : 'text-amber-600'}`}>
+                          {miscGroupSettled ? 'Paid ✓' : 'Pending'}
+                        </span>
                       </div>
                     </div>
 
@@ -655,12 +758,19 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                     {includeMisc && individualDues.length > 0 && (
                       <div className="pl-4 pt-1 space-y-1.5 animate-fade-in">
                         {individualDues.map((d) => {
-                          const isSelected = selectedDueIds.includes(d.id);
+                          const outstanding = lineOutstanding(d);
+                          const linePaid = outstanding <= 0;
+                          const isSelected = !linePaid && selectedDueIds.includes(d.id);
+                          const shownAmount = linePaid ? Number(d.amount || 0) : outstanding;
                           return (
                             <div
                               key={d.id}
+                              role="checkbox"
+                              aria-checked={isSelected}
+                              aria-disabled={linePaid}
                               onClick={(e) => {
                                 e.stopPropagation();
+                                if (linePaid) return;
                                 if (isSelected) {
                                   const updated = selectedDueIds.filter((id) => id !== d.id);
                                   setSelectedDueIds(updated);
@@ -669,24 +779,32 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                                   setSelectedDueIds([...selectedDueIds, d.id]);
                                 }
                               }}
-                              className={`flex items-center justify-between p-2 rounded-xl border text-[11px] cursor-pointer transition-all ${
-                                isSelected
-                                  ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 shadow-2xs'
-                                  : 'bg-[var(--surface)] border-[var(--border)] opacity-60 hover:opacity-100'
+                              className={`flex items-center justify-between gap-2 p-2 rounded-xl border text-[11px] transition-all ${
+                                linePaid
+                                  ? 'bg-[var(--surface)] border-[var(--border)] cursor-default'
+                                  : isSelected
+                                  ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 shadow-2xs cursor-pointer'
+                                  : 'bg-[var(--surface)] border-[var(--border)] opacity-60 hover:opacity-100 cursor-pointer'
                               }`}
                             >
-                              <div className="flex items-center gap-2">
-                                <div className={`flex h-4 w-4 items-center justify-center rounded border transition-all ${
-                                  isSelected ? 'bg-amber-500 border-amber-500 text-white' : 'border-gray-300 bg-[var(--surface)]'
+                              <div className="flex items-center gap-2 min-w-0">
+                                <div className={`flex h-4 w-4 items-center justify-center rounded border transition-all shrink-0 ${
+                                  linePaid
+                                    ? 'border-gray-200 bg-[var(--surface-2)]'
+                                    : isSelected
+                                    ? 'bg-amber-500 border-amber-500 text-white'
+                                    : 'border-gray-300 bg-[var(--surface)]'
                                 }`}>
                                   {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                                 </div>
-                                <div>
-                                  <span className="font-bold text-[var(--text)]">{d.title}</span>
-                                  <span className="text-[10px] text-[var(--muted)] block">{d.type}</span>
+                                <div className="min-w-0">
+                                  <span className="font-bold text-[var(--text)] block truncate">{d.title}</span>
+                                  <span className="text-[10px] text-[var(--muted)] block truncate">
+                                    {linePaid ? 'Paid ✓' : d.type}
+                                  </span>
                                 </div>
                               </div>
-                              <span className="font-black text-[var(--text)]">₹{d.amount.toLocaleString('en-IN')}</span>
+                              <span className="font-black text-[var(--text)] tabular-nums shrink-0">₹{shownAmount.toLocaleString('en-IN')}</span>
                             </div>
                           );
                         })}
