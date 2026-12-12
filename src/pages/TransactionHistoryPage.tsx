@@ -21,6 +21,11 @@ import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
 import { SwipeTabs } from '../components/common/SwipeTabs';
+import {
+  classifyPaymentStatus,
+  formatPaymentStatusLabel,
+  resolveTransactionModeLabel,
+} from '../lib/paymentDisplay';
 
 interface TransactionItem {
   id: string;
@@ -114,7 +119,7 @@ export const TransactionHistoryPage: React.FC = () => {
       if (statusFilter === 'success') {
         if (st !== 'SUCCESS' && st !== 'PAID' && st !== 'APPROVED' && st !== 'PARTIAL') return false;
       } else if (statusFilter === 'verification') {
-        if (st !== 'PENDING_VERIFICATION' && st !== 'UNDER_VERIFICATION' && st !== 'PENDING') return false;
+        if (classifyPaymentStatus(tx.status) !== 'under_review') return false;
       } else if (statusFilter === 'rejected') {
         if (st !== 'REJECTED' && st !== 'FAILED') return false;
       }
@@ -143,7 +148,7 @@ export const TransactionHistoryPage: React.FC = () => {
     transactions.forEach((t) => {
       const st = (t.status || '').toUpperCase();
       if (st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED' || st === 'PARTIAL') success++;
-      else if (st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING') verification++;
+      else if (classifyPaymentStatus(t.status) === 'under_review') verification++;
       else if (st === 'REJECTED' || st === 'FAILED') rejected++;
     });
     return { all: transactions.length, success, verification, rejected };
@@ -288,35 +293,43 @@ export const TransactionHistoryPage: React.FC = () => {
           </div>
         ) : (
           filteredTransactions.map((tx) => {
-            const st = (tx.status || '').toUpperCase();
-            const isSuccess = st === 'SUCCESS' || st === 'PAID' || st === 'APPROVED' || st === 'PARTIAL';
-            const isUnderReview = st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING';
-            const isRejected = st === 'REJECTED' || st === 'FAILED';
+            const bucket = classifyPaymentStatus(tx.status);
+            const isSuccess = bucket === 'paid';
+            const isUnderReview = bucket === 'under_review';
+            const isPending = bucket === 'pending';
+            const isRejected = bucket === 'rejected';
 
             const statusBadgeConfig = isSuccess
               ? {
-                  label: st === 'PARTIAL' ? 'Partial Paid' : 'Paid',
+                  label: formatPaymentStatusLabel(tx.status),
                   badgeClass:
                     'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
                 }
               : isUnderReview
               ? {
-                  label: 'Under Verification',
+                  label: 'Under review',
                   badgeClass:
                     'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
                 }
               : isRejected
               ? {
-                  label: st === 'FAILED' ? 'Failed' : 'Rejected',
+                  label: formatPaymentStatusLabel(tx.status),
                   badgeClass:
                     'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800',
                 }
+              : isPending
+              ? {
+                  label: 'Pending',
+                  badgeClass:
+                    'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                }
               : {
-                  label: st || 'Pending',
+                  label: formatPaymentStatusLabel(tx.status),
                   badgeClass:
                     'bg-slate-100 dark:bg-[#1F2937] text-[#334155] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#273244]',
                 };
 
+            const modeLabel = resolveTransactionModeLabel(tx);
             const displayUtr = tx.utr || tx.transactionId;
 
             return (
@@ -400,13 +413,11 @@ export const TransactionHistoryPage: React.FC = () => {
                 {/* Footer metadata & receipt action */}
                 <div className="flex flex-wrap items-center justify-between border-t border-gray-50 pt-2.5 gap-2 text-[11px] text-[var(--muted)]">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 px-2 py-0.5 text-[10px] font-bold">
-                      {tx.paymentMethod?.toLowerCase().includes('easebuzz') || tx.paymentMethod === 'online'
-                        ? 'Easebuzz UPI'
-                        : tx.paymentMethod?.toLowerCase().includes('cash')
-                        ? 'Cash Handover'
-                        : tx.paymentMethod || 'Manual UPI'}
-                    </span>
+                    {modeLabel && (
+                      <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-200 px-2 py-0.5 text-[10px] font-bold">
+                        {modeLabel}
+                      </span>
+                    )}
                     {displayUtr && (
                       <span className="text-[10px] font-mono text-[var(--muted)] truncate max-w-[170px]" title={displayUtr}>
                         Ref: {displayUtr}
@@ -495,10 +506,14 @@ export const TransactionHistoryPage: React.FC = () => {
                   <span className="text-[var(--muted)]">Date</span>
                   <span className="font-medium text-[var(--text)]">{formatDDMMYYYY(selectedReceipt.date)}</span>
                 </div>
-                <div className="py-2 flex justify-between gap-3">
-                  <span className="text-[var(--muted)]">Payment Mode</span>
-                  <span className="font-medium text-[var(--text)]">{selectedReceipt.paymentMethod || 'Online'}</span>
-                </div>
+                {resolveTransactionModeLabel(selectedReceipt) && (
+                  <div className="py-2 flex justify-between gap-3">
+                    <span className="text-[var(--muted)]">Payment Mode</span>
+                    <span className="font-medium text-[var(--text)]">
+                      {resolveTransactionModeLabel(selectedReceipt)}
+                    </span>
+                  </div>
+                )}
                 {(selectedReceipt.utr || selectedReceipt.transactionId) && (
                   <div className="py-2 flex justify-between gap-3">
                     <span className="text-[var(--muted)]">UTR / Ref</span>

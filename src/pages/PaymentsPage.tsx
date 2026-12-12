@@ -20,6 +20,11 @@ import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
 import { PullToRefresh } from '../components/common/PullToRefresh';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
 import { toast, toastError } from '../components/ui/use-toast';
+import {
+  classifyPaymentStatus,
+  formatPaymentStatusLabel,
+  resolveTransactionModeLabel,
+} from '../lib/paymentDisplay';
 
 type CategoryTab = 'all' | 'rent' | 'deposit' | 'utilities' | 'other';
 
@@ -653,11 +658,13 @@ export const PaymentsPage: React.FC = () => {
               const formattedDate = dateStr
                 ? new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
                 : 'Recent';
-              const mode = tx.paymentMethod || tx.method || 'Online UPI';
-              const st = String(tx.status || '').toUpperCase();
-              const isUnderReview = st === 'PENDING_VERIFICATION' || st === 'UNDER_VERIFICATION' || st === 'PENDING';
-              const isRejected = st === 'REJECTED' || st === 'FAILED';
-              const isPaid = !isUnderReview && !isRejected;
+              const mode = resolveTransactionModeLabel(tx);
+              const bucket = classifyPaymentStatus(tx.status);
+              const isUnderReview = bucket === 'under_review';
+              const isPending = bucket === 'pending';
+              const isRejected = bucket === 'rejected';
+              const isPaid = bucket === 'paid';
+              const statusLabel = formatPaymentStatusLabel(tx.status);
 
               return (
                 <div key={tx.id} className="p-4 hover:bg-slate-50/50 dark:hover:bg-[#1F2937]/40 transition-colors space-y-2">
@@ -665,14 +672,14 @@ export const PaymentsPage: React.FC = () => {
                     <div className="flex items-center gap-3 min-w-0 pr-2">
                       <div
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                          isUnderReview
+                          isUnderReview || isPending
                             ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
                             : isRejected
                               ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
                               : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
                         }`}
                       >
-                        {isUnderReview ? (
+                        {isUnderReview || isPending ? (
                           <Clock className="h-4 w-4" />
                         ) : isRejected ? (
                           <XCircle className="h-4 w-4" />
@@ -687,24 +694,24 @@ export const PaymentsPage: React.FC = () => {
                           </p>
                           <span
                             className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
-                              isUnderReview
+                              isUnderReview || isPending
                                 ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border-amber-200 dark:border-amber-800'
                                 : isRejected
                                   ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200 border-rose-200 dark:border-rose-800'
                                   : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
                             }`}
                           >
-                            {isUnderReview
-                              ? 'Under review'
-                              : isRejected
-                                ? st === 'FAILED'
-                                  ? 'Failed'
-                                  : 'Rejected'
-                                : 'Paid'}
+                            {statusLabel}
                           </span>
                         </div>
                         <p className="text-[11px] text-[var(--muted)] truncate mt-0.5">
-                          {formattedDate} · <span className="uppercase font-semibold">{mode}</span>
+                          {formattedDate}
+                          {mode && (
+                            <>
+                              {' · '}
+                              <span className="uppercase font-semibold">{mode}</span>
+                            </>
+                          )}
                           {tx.utr || tx.transactionId ? ` · Ref ${tx.utr || tx.transactionId}` : ''}
                         </p>
                       </div>
@@ -715,7 +722,7 @@ export const PaymentsPage: React.FC = () => {
                         className={`text-sm font-black tabular-nums ${
                           isRejected
                             ? 'text-rose-700 dark:text-rose-300'
-                            : isUnderReview
+                            : isUnderReview || isPending
                               ? 'text-amber-700 dark:text-amber-300'
                               : 'text-emerald-700 dark:text-emerald-300'
                         }`}

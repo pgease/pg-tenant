@@ -145,20 +145,22 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
         : `tel:${cleanOwnerTel}`
     : '';
 
-  const monthlyRent = Number(
+  const rawMonthlyRent = Number(
     rentDues?.lineItems?.rent?.amount ??
       propertyDetails?.roomTenant?.rentAmount ??
       (propertyDetails?.roomTenant as any)?.monthlyRent ??
       (propertyDetails?.room as any)?.monthlyRent ??
       0,
   );
-  const depositAmount = Number(
+  const monthlyRent = Number.isFinite(rawMonthlyRent) && rawMonthlyRent > 0 ? rawMonthlyRent : 0;
+  const rawDepositAmount = Number(
     rentDues?.lineItems?.securityDeposit?.amount ??
       propertyDetails?.roomTenant?.securityDeposit ??
       (propertyDetails?.roomTenant as any)?.depositAmount ??
       (propertyDetails?.room as any)?.securityDeposit ??
       0,
   );
+  const depositAmount = Number.isFinite(rawDepositAmount) && rawDepositAmount > 0 ? rawDepositAmount : 0;
   const showStaySummary =
     isAuthenticated && isLinkedTenant && (monthlyRent > 0 || depositAmount > 0);
 
@@ -357,7 +359,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
 
           {/* Translucent Monthly Rent & Deposit panel */}
           {showStaySummary && (
-            <div className="mt-3.5 rounded-xl bg-white/12 border border-white/20 backdrop-blur-xs px-3 py-2 grid grid-cols-2 gap-2">
+            <div
+              className={`mt-3.5 rounded-xl bg-white/12 border border-white/20 backdrop-blur-xs px-3 py-2 grid gap-2 ${
+                monthlyRent > 0 && depositAmount > 0 ? 'grid-cols-2' : 'grid-cols-1'
+              }`}
+            >
               {monthlyRent > 0 && (
                 <div className="min-w-0">
                   <p className="text-[10.5px] text-white/75 truncate">Monthly rent</p>
