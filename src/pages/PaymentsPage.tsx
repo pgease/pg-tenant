@@ -42,10 +42,12 @@ export const PaymentsPage: React.FC = () => {
   const [modalPreselectedDueId, setModalPreselectedDueId] = useState<string | null>(null);
   const [selectedCategoryTab, setSelectedCategoryTab] = useState<CategoryTab>('all');
   const [downloadingReceiptId, setDownloadingReceiptId] = useState<string | null>(null);
+  const [historyLoadError, setHistoryLoadError] = useState(false);
 
   const loadPaymentData = async () => {
     setLoading(true);
     setLoadError(null);
+    setHistoryLoadError(false);
     try {
       if (isAuthenticated && isLinkedTenant) {
         const [duesRes, historyRes] = await Promise.allSettled([
@@ -55,21 +57,23 @@ export const PaymentsPage: React.FC = () => {
 
         if (duesRes.status === 'fulfilled' && duesRes.value) {
           setDues(duesRes.value);
+        } else if (duesRes.status === 'rejected') {
+          setLoadError("We couldn't refresh your dues right now.");
         }
+
         if (historyRes.status === 'fulfilled' && historyRes.value) {
           const txList =
             historyRes.value.transactions ||
             historyRes.value.history ||
             (Array.isArray(historyRes.value) ? historyRes.value : []);
           setTransactions(txList);
-        }
-        if (duesRes.status === 'rejected' && historyRes.status === 'rejected') {
-          setLoadError('Could not load payment details. Please try again.');
+        } else if (historyRes.status === 'rejected') {
+          setHistoryLoadError(true);
         }
       }
     } catch (err) {
       console.error('Failed to load payment data:', err);
-      setLoadError('Could not load payment details. Please try again.');
+      setLoadError("We couldn't refresh your dues right now.");
     } finally {
       setLoading(false);
     }
@@ -651,7 +655,18 @@ export const PaymentsPage: React.FC = () => {
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-100 dark:divide-[#273244]">
-          {transactions.length > 0 ? (
+          {historyLoadError && transactions.length === 0 ? (
+            <div className="p-5 flex items-center justify-between gap-3 text-xs text-[var(--muted)]">
+              <span>Payment history unavailable</span>
+              <button
+                type="button"
+                onClick={loadPaymentData}
+                className="font-bold text-[#008080] dark:text-[#2DD4BF] hover:underline shrink-0"
+              >
+                Retry
+              </button>
+            </div>
+          ) : transactions.length > 0 ? (
             transactions.slice(0, 6).map((tx) => {
               const amount = Number(tx.amount || tx.rentAmount || 0);
               const dateStr = tx.paidAt || tx.paymentDate || tx.date || tx.createdAt;
