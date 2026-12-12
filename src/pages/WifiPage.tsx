@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { Wifi, Copy, Check, ArrowLeft, Shield, Eye, EyeOff } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { PageToolbar } from '../components/shared/PageToolbar';
+import { Wifi, Copy, Check, Shield, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const WifiPage: React.FC = () => {
-  const navigate = useNavigate();
   const { propertyDetails } = useAuth();
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [visiblePasswords, setVisiblePasswords] = useState<Record<string, boolean>>({});
@@ -36,19 +35,14 @@ export const WifiPage: React.FC = () => {
 
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-
-        <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
-          Wi-Fi Network
-        </span>
-      </div>
+      <PageToolbar
+        title="Wi-Fi details"
+        actions={
+          <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
+            Wi-Fi Network
+          </span>
+        }
+      />
 
       {/* WiFi Networks */}
       {networks.length > 0 ? (

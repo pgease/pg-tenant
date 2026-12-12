@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   BellRing,
-  ArrowLeft,
   Calendar,
   AlertTriangle,
   Info,
   Megaphone,
 } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { SwipeTabs } from '../components/common/SwipeTabs';
 import { tenantService } from '../services/tenantService';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
@@ -27,7 +27,6 @@ export interface NoticeItem {
 }
 
 export const AnnouncementsPage: React.FC = () => {
-  const navigate = useNavigate();
   const { noticeId } = useParams<{ noticeId?: string }>();
   const { isAuthenticated, propertyDetails } = useAuth();
 
@@ -74,19 +73,15 @@ export const AnnouncementsPage: React.FC = () => {
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
       {/* Header */}
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-
-        <span className="rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-[#005F5F]">
-          PG Notice Board
-        </span>
-      </div>
+      <PageToolbar
+        title="Announcements"
+        subtitle={`${notices.length} notices`}
+        actions={
+          <span className="rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-[#005F5F]">
+            PG Notice Board
+          </span>
+        }
+      />
 
       <PullToRefresh
         onRefresh={async () => {

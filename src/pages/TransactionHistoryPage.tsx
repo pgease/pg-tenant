@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { BottomSheet } from '../components/shared/UiKit';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   CreditCard,
-  ArrowLeft,
   CheckCircle2,
   Clock,
   Download,
@@ -14,7 +14,6 @@ import {
   Printer,
   ExternalLink,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
@@ -52,7 +51,6 @@ function formatDDMMYYYY(dateVal: string | Date | null | undefined): string {
 }
 
 export const TransactionHistoryPage: React.FC = () => {
-  const navigate = useNavigate();
   const { isAuthenticated, isLinkedTenant, propertyDetails } = useAuth();
   const [selectedReceipt, setSelectedReceipt] = useState<TransactionItem | null>(null);
 
@@ -157,24 +155,22 @@ export const TransactionHistoryPage: React.FC = () => {
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
       {/* Header */}
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-
-        <button
-          onClick={loadHistory}
-          disabled={loading}
-          className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
-        >
-          <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin text-primary' : ''}`} />
-          <span>Refresh</span>
-        </button>
-      </div>
+      <PageToolbar
+        title="Payment history"
+        subtitle={`${transactions.length} transactions`}
+        actions={
+          <button
+            type="button"
+            onClick={loadHistory}
+            disabled={loading}
+            aria-label="Refresh"
+            title="Refresh"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-primary' : ''}`} />
+          </button>
+        }
+      />
 
       {/* Total Paid Summary Card */}
       <div className="rounded-2xl border border-teal-100 dark:border-[#273244] bg-gradient-to-br from-teal-500/10 via-teal-500/5 to-white dark:to-[#111827] dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 shadow-sm flex items-center justify-between">

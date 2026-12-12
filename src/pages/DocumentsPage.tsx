@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   FileText,
-  ArrowLeft,
   ShieldCheck,
   Download,
   Loader2,
@@ -11,15 +10,14 @@ import {
   AlertCircle,
   FileSignature,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { formatDateToDDMMYYYY } from '../utils/dateUtils';
 import { SoftBlock } from '../components/shared/UiKit';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import { mapFriendlyError } from '../lib/errorMessages';
 
 export const DocumentsPage: React.FC = () => {
-  const navigate = useNavigate();
   const { tenant, propertyDetails, isLinkedTenant } = useAuth();
 
   const [agreements, setAgreements] = useState<any[]>([]);
@@ -167,19 +165,14 @@ export const DocumentsPage: React.FC = () => {
         }
       }}
     >
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-
-        <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
-          KYC & Legal
-        </span>
-      </div>
+      <PageToolbar
+        title="Documents & KYC"
+        actions={
+          <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
+            KYC & Legal
+          </span>
+        }
+      />
 
       {/* KYC Verification Status (TW-03, TW-11) */}
       {!isLinkedTenant ? (

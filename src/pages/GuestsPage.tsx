@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   Users,
   Plus,
-  ArrowLeft,
   CheckCircle2,
   Clock,
   XCircle,
@@ -15,7 +15,6 @@ import {
   Filter,
   AlertCircle,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import {
   tenantService,
   type GuestRequest,
@@ -37,7 +36,6 @@ function formatDDMMYYYY(dateVal: string | Date | null | undefined): string {
 
 
 export const GuestsPage: React.FC = () => {
-  const navigate = useNavigate();
   const { isAuthenticated, isLinkedTenant, propertyDetails } = useAuth();
 
   const [guestList, setGuestList] = useState<GuestRequest[]>([]);
@@ -191,35 +189,33 @@ export const GuestsPage: React.FC = () => {
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
       {/* Top Navigation & Toolbar */}
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
+      <PageToolbar
+        title="My guest passes"
+        subtitle={`${counts.all} total · ${counts.pending} under review`}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={loadData}
+              disabled={loading}
+              aria-label="Refresh"
+              title="Refresh"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-primary' : ''}`} />
+            </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={loadData}
-            disabled={loading}
-            className="flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all disabled:opacity-50"
-            title="Refresh"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-primary' : ''}`} />
-            <span>Refresh</span>
-          </button>
-
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-primary-dark active:scale-95 transition-all tap-target"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>{showForm ? 'Close Form' : 'New Guest Pass'}</span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={() => setShowForm(!showForm)}
+              className="flex h-11 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-bold text-white shadow-xs hover:bg-primary-dark active:scale-95 transition-all whitespace-nowrap"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>{showForm ? 'Close Form' : 'New Guest Pass'}</span>
+            </button>
+          </>
+        }
+      />
 
       {/* Success Notification */}
       {successMsg && (

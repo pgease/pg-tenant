@@ -233,17 +233,6 @@
     display: none !important;
   }
 
-  .page-toolbar {
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-
-  .page-toolbar > div {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    max-width: 100%;
-  }
-
   .fixed.inset-0.z-50.bg-black\/60:not(.app-screen),
   .fixed.inset-0.z-50.bg-black\/40:not(.app-screen) {
     align-items: flex-end !important;

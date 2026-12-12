@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   MessageSquareWarning,
   Plus,
-  ArrowLeft,
   Clock,
   CheckCircle2,
   Upload,
@@ -10,7 +10,7 @@ import {
   Loader2,
   RefreshCw,
 } from 'lucide-react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { tenantService, type Complaint } from '../services/tenantService';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { InlineError } from '../components/ui/InlineError';
@@ -39,7 +39,6 @@ function normalizeComplaintStatus(status?: string | null): string {
 }
 
 export const ComplaintsPage: React.FC = () => {
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { isAuthenticated, isLinkedTenant } = useAuth();
 
@@ -178,37 +177,40 @@ export const ComplaintsPage: React.FC = () => {
     return c.category?.toLowerCase() === selectedCategory.toLowerCase();
   });
 
+  const openCount = complaints.filter((c) => {
+    const st = (c.status || '').toLowerCase();
+    return st === 'pending' || st === 'open' || st === 'in_progress';
+  }).length;
+
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
       {/* Top Navigation Bar */}
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
+      <PageToolbar
+        title="My complaints"
+        subtitle={`${openCount} open · ${complaints.length} total`}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={loadComplaints}
+              aria-label="Refresh"
+              title="Refresh Complaints"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={loadComplaints}
-            className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
-            title="Refresh Complaints"
-          >
-            <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
-          </button>
-
-          <button
-            onClick={() => setShowRaiseForm(!showRaiseForm)}
-            className="flex items-center gap-1 rounded-xl bg-primary px-3 py-1 text-xs font-bold text-white shadow-sm hover:bg-primary-dark active:scale-95 transition-all"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>{showRaiseForm ? 'View Complaints' : 'New Complaint'}</span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={() => setShowRaiseForm(!showRaiseForm)}
+              className="flex h-11 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-bold text-white shadow-sm hover:bg-primary-dark active:scale-95 transition-all whitespace-nowrap"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>{showRaiseForm ? 'View Complaints' : 'New Complaint'}</span>
+            </button>
+          </>
+        }
+      />
 
       <PullToRefresh onRefresh={loadComplaints} className="space-y-4">
       {successMsg && (

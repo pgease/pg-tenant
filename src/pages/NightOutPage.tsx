@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Moon,
-  ArrowLeft,
   CheckCircle2,
   AlertCircle,
   Plus,
@@ -12,10 +11,10 @@ import {
   ShieldCheck,
   RefreshCw,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { tenantService, type NightOutRequest } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import { InlineError } from '../components/ui/InlineError';
 import { mapFriendlyError } from '../lib/errorMessages';
 import { NativeDatePicker } from '../components/common/NativeDatePicker';
@@ -34,7 +33,6 @@ function formatDateOnly(dateVal: string | Date | null | undefined): string {
 }
 
 export const NightOutPage: React.FC = () => {
-  const navigate = useNavigate();
   const { isAuthenticated, propertyDetails } = useAuth();
 
   const [nightOutList, setNightOutList] = useState<NightOutRequest[]>([]);
@@ -178,36 +176,35 @@ export const NightOutPage: React.FC = () => {
   return (
     <div className="space-y-4 pt-1 pb-10 animate-fade-in max-w-3xl mx-auto px-1 sm:px-0">
       {/* Top Navigation */}
-      <div className="page-toolbar flex items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
+      <PageToolbar
+        title="Night out"
+        subtitle={`${counts.all} total · ${counts.pending} pending`}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={loadData}
+              aria-label="Refresh"
+              title="Refresh"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 transition-colors"
+            >
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-primary' : ''}`} />
+            </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={loadData}
-            title="Refresh"
-            className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 transition-colors"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-primary' : ''}`} />
-          </button>
-
-          <button
-            onClick={() => {
-              setShowForm(!showForm);
-              setFormError('');
-            }}
-            className="flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-95 transition-all"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>{showForm ? 'View Logs' : 'New Night Out'}</span>
-          </button>
-        </div>
-      </div>
+            <button
+              type="button"
+              onClick={() => {
+                setShowForm(!showForm);
+                setFormError('');
+              }}
+              className="flex h-11 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-700 active:scale-95 transition-all whitespace-nowrap"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>{showForm ? 'View Logs' : 'New Night Out'}</span>
+            </button>
+          </>
+        }
+      />
 
       {/* Header Banner */}
       <div className="rounded-3xl bg-gradient-to-br from-indigo-900 via-slate-900 to-indigo-950 p-5 text-white shadow-lg space-y-2">

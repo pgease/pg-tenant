@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { BottomSheet } from '../components/shared/UiKit';
+import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   Calendar,
-  ArrowLeft,
   AlertCircle,
   CheckCircle2,
   Clock,
@@ -12,7 +12,6 @@ import {
   ThumbsUp,
   MessageSquare,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { tenantService } from '../services/tenantService';
 import { inventoryService, type TenantCheckoutSummary } from '../services/inventoryService';
 import { useAuth } from '../context/AuthContext';
@@ -22,7 +21,6 @@ import { formatDateToDDMMYYYY, getKolkataTodayYYYYMMDD } from '../utils/dateUtil
 import { toast, toastError } from '../components/ui/use-toast';
 
 export const NoticePage: React.FC = () => {
-  const navigate = useNavigate();
   const { propertyDetails, checkTenancy } = useAuth();
 
   const [noticeData, setNoticeData] = useState<any>(null);
@@ -198,19 +196,14 @@ export const NoticePage: React.FC = () => {
 
   return (
     <div className="space-y-4 pt-1 pb-6 animate-fade-in">
-      <div className="page-toolbar flex flex-wrap items-center justify-between gap-2">
-        <button
-          onClick={() => navigate(-1)}
-          className="page-back flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-brandText tap-target"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-
-        <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
-          {noticeDays}-Day Policy
-        </span>
-      </div>
+      <PageToolbar
+        title="Notice period"
+        actions={
+          <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-3 py-1 text-xs font-bold text-primary">
+            {noticeDays}-Day Policy
+          </span>
+        }
+      />
 
       <PullToRefresh onRefresh={loadNotice} className="space-y-4">
 
