@@ -229,26 +229,21 @@ export const ComplaintsPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-[var(--text-2)] block mb-2">Issue Category</label>
-            <div className="flex flex-wrap gap-2">
-              {CATEGORIES.filter((c) => c !== 'All').map((c) => {
-                const active = category === c;
-                return (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setCategory(c)}
-                    className={`h-9 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-[#008080] text-white border-[#008080]'
-                        : 'bg-[var(--surface-2)] text-[var(--text-2)] border-[var(--border)] hover:border-[#008080]'
-                    }`}
-                  >
-                    {c}
-                  </button>
-                );
-              })}
-            </div>
+            <label htmlFor="complaint-category" className="text-xs font-bold text-[var(--text-2)] block mb-1">
+              Issue Category
+            </label>
+            <select
+              id="complaint-category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-[var(--surface)] focus:outline-none"
+            >
+              {CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
