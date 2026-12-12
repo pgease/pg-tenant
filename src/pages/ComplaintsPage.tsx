@@ -264,13 +264,16 @@ export const ComplaintsPage: React.FC = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 items-end">
             <div>
-              <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Priority</label>
+              <label htmlFor="complaint-priority" className="text-xs font-bold text-[var(--text-2)] block mb-1 truncate">
+                Priority
+              </label>
               <select
+                id="complaint-priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-white focus:outline-none"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 text-xs font-medium text-[var(--text)] focus:border-primary focus:bg-[var(--surface)] focus:outline-none"
               >
                 <option value="low">Low</option>
                 <option value="medium">Medium</option>
@@ -279,11 +282,17 @@ export const ComplaintsPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[var(--text-2)] block mb-1">Upload Photo (Optional)</label>
-              <label className="flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-gray-300 bg-[var(--surface-2)] px-3 py-2 text-xs font-medium text-[var(--text-2)] cursor-pointer hover:bg-gray-100">
-                <Upload className="h-3.5 w-3.5 text-[var(--muted)]" />
+              <label htmlFor="complaint-photo" className="text-xs font-bold text-[var(--text-2)] block mb-1 truncate">
+                Photo (Optional)
+              </label>
+              <label
+                htmlFor="complaint-photo"
+                className="flex items-center justify-center gap-1.5 w-full h-11 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] px-3 text-xs font-medium text-[var(--text-2)] cursor-pointer hover:bg-[var(--surface)]"
+              >
+                <Upload className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
                 <span className="truncate">{selectedFile ? selectedFile.name : 'Choose Image'}</span>
                 <input
+                  id="complaint-photo"
                   type="file"
                   accept="image/*"
                   onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
