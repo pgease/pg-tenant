@@ -264,7 +264,7 @@ export const ProfilePage: React.FC = () => {
                 {pgName}
               </p>
               {phone && (
-                <p className="text-[11px] text-[var(--muted)] font-mono mt-1">
+                <p className="phone-nowrap text-[11px] text-[var(--muted)] font-mono mt-1">
                   {phone}
                 </p>
               )}

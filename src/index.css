@@ -296,3 +296,8 @@ canvas {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 128, 128, 0.4);
 }
+
+.phone-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

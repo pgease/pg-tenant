@@ -267,7 +267,7 @@ export const AppLayout: React.FC = () => {
                     {tenant?.name || 'Active Resident'}
                   </p>
                   {maskedPhone && (
-                    <p className="text-[11px] text-[var(--muted)] font-mono">
+                    <p className="phone-nowrap text-[11px] text-[var(--muted)] font-mono">
                       {maskedPhone}
                     </p>
                   )}

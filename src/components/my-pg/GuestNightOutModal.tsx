@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BottomSheet } from '../shared/UiKit';
+import { PhoneText } from '../shared/PhoneText';
 import {
   Users,
   Moon,
@@ -667,8 +668,8 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
                       <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[10px]">
                         {req.contactDuringStay && (
                           <span className="inline-flex items-center gap-1 text-[var(--text-2)] bg-[var(--surface-2)] border border-[var(--border)] px-2 py-0.5 rounded-lg">
-                            <Phone className="h-2.5 w-2.5 text-[var(--muted)]" />
-                            <span>{req.contactDuringStay}</span>
+                            <Phone className="h-2.5 w-2.5 text-[var(--muted)] shrink-0" />
+                            <PhoneText phone={req.contactDuringStay} />
                           </span>
                         )}
                         {req.parentConsentConfirmed && (

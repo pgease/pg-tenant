@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { PageToolbar } from '../components/shared/PageToolbar';
+import { PhoneText } from '../components/shared/PhoneText';
 import {
   Users,
   Plus,
@@ -584,15 +585,15 @@ export const GuestsPage: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[var(--muted)] mt-0.5 flex items-center gap-1.5">
+                      <p className="text-[11px] text-[var(--muted)] mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                         {primaryPhone ? (
-                          <>
-                            <Phone className="h-3 w-3 text-[var(--muted)]" />
-                            <span>{primaryPhone}</span>
-                            <span className="text-gray-300">•</span>
-                          </>
+                          <span className="inline-flex items-center gap-1 shrink-0">
+                            <Phone className="h-3 w-3 text-[var(--muted)] shrink-0" />
+                            <PhoneText phone={primaryPhone} />
+                            <span className="text-gray-300" aria-hidden="true">•</span>
+                          </span>
                         ) : null}
-                        <span>{req.purpose || 'Personal visit'}</span>
+                        <span className="min-w-0 break-words">{req.purpose || 'Personal visit'}</span>
                       </p>
                     </div>
                   </div>

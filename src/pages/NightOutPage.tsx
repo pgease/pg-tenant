@@ -15,6 +15,7 @@ import { tenantService, type NightOutRequest } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
 import { ListSkeleton } from '../components/ui/ListSkeleton';
 import { PageToolbar } from '../components/shared/PageToolbar';
+import { PhoneText } from '../components/shared/PhoneText';
 import { InlineError } from '../components/ui/InlineError';
 import { mapFriendlyError } from '../lib/errorMessages';
 import { NativeDatePicker } from '../components/common/NativeDatePicker';
@@ -550,8 +551,8 @@ export const NightOutPage: React.FC = () => {
 
                     {item.contactDuringStay && (
                       <div className="flex items-center gap-1 text-[11px] bg-gray-100 dark:bg-[#1E293B] px-2 py-0.5 rounded-lg text-[var(--text-2)]">
-                        <Phone className="h-3 w-3 text-[var(--muted)]" />
-                        <span>{item.contactDuringStay}</span>
+                        <Phone className="h-3 w-3 text-[var(--muted)] shrink-0" />
+                        <PhoneText phone={item.contactDuringStay} />
                       </div>
                     )}
 

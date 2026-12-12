@@ -83,7 +83,7 @@ export const StaffModal: React.FC<StaffModalProps> = ({
                   <p className="text-xs font-semibold text-primary mt-0.5">
                     {person.role || person.staffRole || 'Caretaker'}
                   </p>
-                  {phone && <p className="text-[11px] text-[var(--muted)] mt-0.5">+91 {phone}</p>}
+                  {phone && <p className="phone-nowrap text-[11px] text-[var(--muted)] mt-0.5">+91 {phone}</p>}
                 </div>
 
                 {phone && (
