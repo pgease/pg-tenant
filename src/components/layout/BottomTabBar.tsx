@@ -6,7 +6,7 @@ const FIGMA_TABS = [
   { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
   { to: '/search', label: 'PG Search', icon: Search },
   { to: '/my-pg', label: 'My PG', icon: Building2 },
-  { to: '/profile', label: 'Menu', icon: Menu },
+  { to: '/profile', label: 'Menu', icon: Menu, tourId: 'tenant-profile-notices' },
 ];
 
 function triggerLightHaptic() {
@@ -35,6 +35,7 @@ export const BottomTabBar: React.FC = () => {
               key={tab.to}
               to={tab.to}
               end={tab.end}
+              data-tour={tab.tourId}
               onClick={triggerLightHaptic}
               className={({ isActive }) =>
                 `flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center px-1 py-1 transition-colors ${

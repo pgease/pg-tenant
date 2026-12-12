@@ -608,7 +608,7 @@ export const HomePage: React.FC = () => {
           {/* SECTION 2: OUTSTANDING DUES CARD (T3 & T5 Fixed Order)           */}
           {/* ================================================================ */}
           {balanceDue > 0 ? (
-            <div className="rounded-3xl border border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white dark:via-[#111827] to-amber-50/40 dark:from-rose-950/40 dark:via-[#111827] dark:to-amber-950/30 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
+            <div data-tour="tenant-dues-card" className="rounded-3xl border border-rose-200/90 dark:border-rose-900/60 bg-gradient-to-br from-rose-50/60 via-white dark:via-[#111827] to-amber-50/40 dark:from-rose-950/40 dark:via-[#111827] dark:to-amber-950/30 p-4 sm:p-5 shadow-sm space-y-3.5 animate-fade-in">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <div className="h-9 w-9 rounded-xl bg-rose-100 dark:bg-rose-950/60 border border-rose-200/80 dark:border-rose-800/70 flex items-center justify-center text-rose-700 dark:text-rose-300 font-bold shrink-0">
@@ -705,7 +705,7 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 flex items-center justify-between animate-fade-in">
+            <div data-tour="tenant-dues-card" className="rounded-2xl border border-emerald-100 bg-emerald-50 dark:bg-emerald-950/40 p-3.5 flex items-center justify-between animate-fade-in">
               <div className="flex items-center gap-2.5">
                 <div className="h-8 w-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 flex items-center justify-center font-bold shrink-0">
                   <CheckCircle2 className="h-4 w-4" />
@@ -741,6 +741,7 @@ export const HomePage: React.FC = () => {
               {/* 1. Pay Rent */}
               <button
                 type="button"
+                data-tour="tenant-record-payment"
                 onClick={() => {
                   if (balanceDue > 0) setShowPayModal(true);
                   else navigate('/payments');
@@ -756,6 +757,7 @@ export const HomePage: React.FC = () => {
               {/* 2. Raise Complaint */}
               <button
                 type="button"
+                data-tour="tenant-complaints"
                 onClick={() => navigate('/complaints')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >
@@ -768,6 +770,7 @@ export const HomePage: React.FC = () => {
               {/* 3. Food Menu */}
               <button
                 type="button"
+                data-tour="tenant-food-menu"
                 onClick={() => navigate('/food')}
                 className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-center shadow-xs hover:border-[#008080]/30 hover:bg-[#E6F3F3] active:scale-95 transition-all group"
               >

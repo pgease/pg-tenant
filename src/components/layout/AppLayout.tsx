@@ -6,6 +6,7 @@ import { LogoutConfirmModal } from '../common/LogoutConfirmModal';
 import { SplashScreen } from '../common/SplashScreen';
 import { OnboardingCarousel } from '../common/OnboardingCarousel';
 import { OfflineScreen } from '../common/OfflineScreen';
+import { GuidedTour } from '../common/GuidedTour';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { isAppMode, initAppBridge } from '../../utils/appBridge';
 import { useAuth } from '../../context/AuthContext';
@@ -230,7 +231,9 @@ export const AppLayout: React.FC = () => {
 
       {/* App Mode Onboarding Carousel (waits until animated splash finishes) */}
       {!showSplash && showOnboarding && (
-        <OnboardingCarousel onComplete={() => setShowOnboarding(false)} />
+        <div data-onboarding-carousel>
+          <OnboardingCarousel onComplete={() => setShowOnboarding(false)} />
+        </div>
       )}
 
       {/* Desktop Left Sidebar Navigation */}
@@ -294,11 +297,19 @@ export const AppLayout: React.FC = () => {
               <nav className="space-y-1">
                 {displayedNavItems.map((item) => {
                   const Icon = item.icon;
+                  const desktopTourMap: Record<string, string> = {
+                    '/': 'tenant-dues-card',
+                    '/payments': 'tenant-record-payment',
+                    '/complaints': 'tenant-complaints',
+                    '/food': 'tenant-food-menu',
+                    '/profile': 'tenant-profile-notices',
+                  };
                   return (
                     <NavLink
                       key={item.to}
                       to={item.to}
                       end={item.end}
+                      data-tour={desktopTourMap[item.to]}
                       className={({ isActive }) =>
                         `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                           isActive
@@ -342,6 +353,7 @@ export const AppLayout: React.FC = () => {
         )}
 
         <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+        <GuidedTour />
         <LogoutConfirmModal
           open={logoutModalOpen}
           onCancel={() => setLogoutModalOpen(false)}

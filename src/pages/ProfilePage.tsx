@@ -37,8 +37,10 @@ import {
   BadgeCheck,
   Search,
   Bookmark,
+  Sparkles,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { replayTenantTour } from '../components/common/GuidedTour';
 import { StaffModal } from '../components/my-pg/StaffModal';
 import { AmenitiesModal } from '../components/my-pg/AmenitiesModal';
 import { toast, toastError } from '../components/ui/use-toast';
@@ -779,6 +781,29 @@ export const ProfilePage: React.FC = () => {
                 <span className="block text-sm font-semibold text-[var(--text)]">FAQs</span>
                 <span className="block text-xs text-[var(--muted)] truncate">
                   Payment questions, notice policy & app guide
+                </span>
+              </div>
+            </div>
+            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
+          </button>
+
+          {/* Replay App Tour */}
+          <button
+            type="button"
+            onClick={() => {
+              replayTenantTour(tenant?.id || tenant?.phone);
+              navigate('/');
+            }}
+            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-sm font-semibold text-[var(--text)]">Replay app tour</span>
+                <span className="block text-xs text-[var(--muted)] truncate">
+                  Walk through home shortcuts and features again
                 </span>
               </div>
             </div>
