@@ -503,10 +503,17 @@ export const PaymentsPage: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-bold text-[var(--text)] truncate">
-                    {due.title || due.dueType || 'Utilities & Maintenance'}
+                    {(due as any).type === 'ELECTRICITY' || due.dueType === 'ELECTRICITY'
+                      ? 'Electricity meter'
+                      : (due.title || due.dueType || 'Utilities & Maintenance')}
                   </p>
                   <p className="text-[11px] text-[var(--muted)] truncate">
-                    {due.dueDate ? formatDueDateLabel(due.dueDate, { isPaid: true }).text : 'Utility charge'}
+                    {((due as any).type === 'ELECTRICITY' || due.dueType === 'ELECTRICITY') &&
+                    (due as any).metadata?.unitsConsumed !== undefined
+                      ? `${(due as any).metadata.initialReading ?? 0} → ${(due as any).metadata.finalReading ?? 0} · ${(due as any).metadata.unitsConsumed} units × ₹${(due as any).metadata.amountPerUnit ?? 0}`
+                      : due.dueDate
+                        ? formatDueDateLabel(due.dueDate, { isPaid: true }).text
+                        : 'Utility charge'}
                   </p>
                 </div>
               </div>
