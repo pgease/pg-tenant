@@ -223,19 +223,8 @@ export const searchService = {
    * Get comprehensive public details of a property
    */
   async getPropertyDetails(idOrSlug: string): Promise<any> {
-    let raw: any = null;
-    try {
-      const { data } = await apiClient.get(`/properties/${idOrSlug}`);
-      raw = data?.data || data?.property || data;
-    } catch {
-      try {
-        const { data } = await apiClient.get(`/properties/public/${idOrSlug}`);
-        raw = data?.data || data?.property || data;
-      } catch {
-        const { data } = await apiClient.get(`/tenants/properties/${idOrSlug}`);
-        raw = data?.data || data?.property || data;
-      }
-    }
+    const { data } = await apiClient.get(`/tenants/properties/${idOrSlug}`);
+    const raw: any = data?.data || data?.property || data;
 
     if (!raw) return null;
     const listing = raw.publicListingDetails || {};
@@ -265,20 +254,25 @@ export const searchService = {
       raw.coverPhotoUrl,
     ].filter((u: any, idx: number, arr: any[]) => typeof u === 'string' && u.trim().length > 0 && arr.indexOf(u) === idx);
 
+    const mergedNearby =
+      Array.isArray(raw.nearbyPlaces) && raw.nearbyPlaces.length > 0
+        ? raw.nearbyPlaces
+        : Array.isArray(listing.nearbyPlaces) && listing.nearbyPlaces.length > 0
+          ? listing.nearbyPlaces
+          : Array.isArray(listing.nearbyLandmarks) && listing.nearbyLandmarks.length > 0
+            ? listing.nearbyLandmarks
+            : [];
+
     return {
       ...raw,
       amenities: mergedAmenities,
       facilities: mergedAmenities,
       houseRules: mergedRules.length > 0 ? mergedRules : raw.houseRules,
       photos: mergedPhotos,
+      nearbyPlaces: mergedNearby,
       gateClosingTime: raw.gateClosingTime || listing.gateClosingTime || null,
-      description: raw.description || listing.description || '',
-      pricing: raw.pricing || {
-        singleSharing: raw.singleSharingPrice,
-        doubleSharing: raw.doubleSharingPrice,
-        tripleSharing: raw.tripleSharingPrice,
-        fourSharing: raw.fourSharingPrice,
-      },
+      description: raw.description || listing.description || (raw.descriptionI18n?.en) || '',
+      pricing: raw.pricing || listing.pricing || null,
       ownerPhone: raw.ownerPhone || raw.contactNumber || raw.mobileContactNumber || listing.contactNumber,
       whatsappNumber: raw.whatsappNumber || raw.contactNumber || raw.mobileContactNumber || listing.whatsappNumber,
     };

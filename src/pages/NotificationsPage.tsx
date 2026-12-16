@@ -6,7 +6,6 @@ import {
   IndianRupee,
   Trash2,
   CheckCheck,
-  ArrowLeft,
   Loader2,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -177,19 +176,7 @@ export const NotificationsPage: React.FC = () => {
     <div className="space-y-4 pt-1 pb-8 animate-fade-in">
       {/* Header bar */}
       <div className="flex items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => navigate(-1)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 transition-colors cursor-pointer"
-            aria-label="Back"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <div>
-            <h2 className="text-lg font-bold text-[var(--text)]">Notifications</h2>
-            <p className="text-xs text-[var(--muted)]">Rent reminders, notices & stay updates</p>
-          </div>
-        </div>
+        <p className="text-xs text-[var(--muted)]">Rent reminders, notices &amp; stay updates</p>
 
         {notifications.some((n) => !n.read) && (
           <button

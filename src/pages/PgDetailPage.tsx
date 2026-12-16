@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -16,11 +16,15 @@ import {
   Loader2,
   AlertCircle,
   Building,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { searchService } from '../services/searchService';
 import { mapFriendlyError } from '../lib/errorMessages';
 import { useAuth } from '../context/AuthContext';
 import { toast } from '../components/ui/use-toast';
+import { PullToRefresh } from '../components/common/PullToRefresh';
 
 export const PgDetailPage: React.FC = () => {
   const { idOrSlug } = useParams<{ idOrSlug: string }>();
@@ -31,34 +35,70 @@ export const PgDetailPage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const touchStartXRef = useRef<number | null>(null);
   const [isSaved, setIsSaved] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [inquirySending, setInquirySending] = useState<boolean>(false);
   const [inquirySent, setInquirySent] = useState<boolean>(false);
 
-  useEffect(() => {
+  const fetchProperty = useCallback(async (silent = false) => {
     if (!idOrSlug) return;
-    setLoading(true);
-    setError(null);
-
-    searchService
-      .getPropertyDetails(idOrSlug)
-      .then((data) => {
-        setProperty(data);
-        if (data.isBookmarked) setIsSaved(true);
-        try {
-          const sentTs = Number(localStorage.getItem(`pgease_inquiry_sent_${data.id}`) || 0);
-          if (sentTs && Date.now() - sentTs < 24 * 60 * 60 * 1000) {
-            setInquirySent(true);
-          }
-        } catch {}
-      })
-      .catch((err) => {
-        console.error('Failed to load PG details:', err);
+    if (!silent) {
+      setLoading(true);
+      setError(null);
+    }
+    try {
+      const data = await searchService.getPropertyDetails(idOrSlug);
+      setProperty(data);
+      if (data?.isBookmarked) setIsSaved(true);
+      try {
+        const sentTs = Number(localStorage.getItem(`pgease_inquiry_sent_${data.id}`) || 0);
+        if (sentTs && Date.now() - sentTs < 24 * 60 * 60 * 1000) {
+          setInquirySent(true);
+        }
+      } catch {}
+    } catch (err) {
+      console.error('Failed to load PG details:', err);
+      if (!silent) {
         setError('This PG listing could not be found or is not currently active.');
-      })
-      .finally(() => setLoading(false));
+      }
+    } finally {
+      if (!silent) setLoading(false);
+    }
   }, [idOrSlug]);
+
+  useEffect(() => {
+    void fetchProperty(false);
+  }, [fetchProperty]);
+
+  useEffect(() => {
+    const onFocus = () => void fetchProperty(true);
+    const onVis = () => {
+      if (document.visibilityState === 'visible') void fetchProperty(true);
+    };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVis);
+
+    let capHandle: { remove: () => void } | null = null;
+    const AppPlugin = (window as any)?.Capacitor?.Plugins?.App;
+    if (AppPlugin?.addListener) {
+      Promise.resolve(
+        AppPlugin.addListener('appStateChange', ({ isActive }: { isActive: boolean }) => {
+          if (isActive) void fetchProperty(true);
+        }),
+      )
+        .then((h: any) => {
+          capHandle = h;
+        })
+        .catch(() => {});
+    }
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVis);
+      capHandle?.remove?.();
+    };
+  }, [fetchProperty]);
 
   useEffect(() => {
     if (!isAuthenticated || !property?.id || inquirySent || inquirySending) return;
@@ -226,13 +266,22 @@ export const PgDetailPage: React.FC = () => {
   }
 
   // Nearby Places
-  const nearbyPlaces: string[] = Array.isArray((property as any).nearbyPlaces)
-    ? (property as any).nearbyPlaces
-    : Array.isArray(listing.nearbyPlaces)
-      ? listing.nearbyPlaces
-      : [];
+  const nearbyPlaces: any[] =
+    Array.isArray((property as any).nearbyPlaces) && (property as any).nearbyPlaces.length > 0
+      ? (property as any).nearbyPlaces
+      : Array.isArray(listing.nearbyPlaces) && listing.nearbyPlaces.length > 0
+        ? listing.nearbyPlaces
+        : Array.isArray(listing.nearbyLandmarks) && listing.nearbyLandmarks.length > 0
+          ? listing.nearbyLandmarks
+          : [];
+
+  const descriptionText =
+    property.description || listing.description || (property.descriptionI18n as any)?.en || '';
+  const noticePeriodDays = listing.noticePeriodDays ?? property.noticePeriodDays ?? null;
+  const securityDepositVal = listing.securityDeposit ?? property.securityDeposit ?? null;
 
   return (
+    <PullToRefresh onRefresh={() => fetchProperty(true)}>
     <div className="space-y-5 animate-fade-in pb-28">
       {/* 1. Header Navigation Bar */}
       <div className="flex items-center justify-between">
@@ -268,13 +317,35 @@ export const PgDetailPage: React.FC = () => {
       </div>
 
       {/* 2. Photo Gallery Carousel */}
-      <div className="relative overflow-hidden rounded-3xl bg-gray-100 dark:bg-[#1E293B] shadow-md">
-        <div className="h-64 w-full flex items-center justify-center bg-gray-100 dark:bg-[#1E293B]">
+      <div
+        className="relative overflow-hidden rounded-3xl bg-slate-100 dark:bg-[#1E293B] shadow-md"
+        onTouchStart={(e) => {
+          touchStartXRef.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartXRef.current === null || photos.length <= 1) return;
+          const deltaX = (e.changedTouches[0]?.clientX ?? 0) - touchStartXRef.current;
+          touchStartXRef.current = null;
+          if (Math.abs(deltaX) > 40) {
+            if (deltaX < 0) {
+              setActivePhotoIndex((prev) => (prev + 1) % photos.length);
+            } else {
+              setActivePhotoIndex((prev) => (prev - 1 + photos.length) % photos.length);
+            }
+          }
+        }}
+      >
+        <div
+          className="h-64 w-full flex items-center justify-center bg-slate-100 dark:bg-[#1E293B] cursor-pointer"
+          onClick={() => {
+            if (photos.length > 0) setLightboxOpen(true);
+          }}
+        >
           {photos.length > 0 ? (
             <img
               src={photos[activePhotoIndex]}
               alt={property.name}
-              className="h-full w-full object-cover transition-all duration-300"
+              className="h-full w-full object-contain transition-all duration-300"
             />
           ) : (
             <div className="flex flex-col items-center justify-center text-[var(--muted)] p-8 text-center">
@@ -346,6 +417,27 @@ export const PgDetailPage: React.FC = () => {
           <MapPin className="h-4 w-4 flex-shrink-0 text-primary mt-0.5" />
           <span>{property.address || property.locality || property.cityName || property.city || ''}</span>
         </p>
+
+        {descriptionText && (
+          <p className="text-xs text-[var(--text-2)] leading-relaxed pt-1">
+            {descriptionText}
+          </p>
+        )}
+
+        {(noticePeriodDays || securityDepositVal) && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {securityDepositVal ? (
+              <span className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] px-3 py-1 text-[11px] font-semibold text-[var(--text)]">
+                Security Deposit: ₹{Number(securityDepositVal).toLocaleString('en-IN')}
+              </span>
+            ) : null}
+            {noticePeriodDays ? (
+              <span className="rounded-xl bg-[var(--surface-2)] border border-[var(--border)] px-3 py-1 text-[11px] font-semibold text-[var(--text)]">
+                Notice Period: {noticePeriodDays} days
+              </span>
+            ) : null}
+          </div>
+        )}
 
         {/* Embedded Google Map Preview & Directions */}
         <div className="pt-2 space-y-2">
@@ -584,6 +676,50 @@ export const PgDetailPage: React.FC = () => {
           </div>
         )}
       </div>
+
+      {lightboxOpen && photos.length > 0 && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/95 flex flex-col items-center justify-center p-4"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <button
+            type="button"
+            aria-label="Close photo viewer"
+            onClick={() => setLightboxOpen(false)}
+            className="absolute top-4 right-4 h-10 w-10 rounded-full bg-white/15 text-white flex items-center justify-center"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={photos[activePhotoIndex]}
+            alt={property.name}
+            className="max-h-[82vh] max-w-full object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+          {photos.length > 1 && (
+            <div className="mt-4 flex items-center gap-4 text-white" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setActivePhotoIndex((prev) => (prev - 1 + photos.length) % photos.length)}
+                className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <span className="text-xs font-semibold">
+                {activePhotoIndex + 1} / {photos.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActivePhotoIndex((prev) => (prev + 1) % photos.length)}
+                className="h-9 w-9 rounded-full bg-white/15 flex items-center justify-center"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
+    </PullToRefresh>
   );
 };

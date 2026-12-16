@@ -31,7 +31,6 @@ export const DAYS_MAP: DayOption[] = [
   { dayOfWeek: 0, dayName: 'Sunday', shortName: 'Sun' },
 ];
 
-type MealFilter = 'all' | 'breakfast' | 'lunch' | 'dinner';
 
 interface MealSlotInfo {
   menuText: string;
@@ -157,7 +156,6 @@ export const DiningPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [mealFilter, setMealFilter] = useState<MealFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const todayDayOfWeek = useMemo(() => new Date().getDay(), []);
@@ -246,21 +244,19 @@ export const DiningPage: React.FC = () => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const visibleMeals = useMemo(() => {
-    return mealSlots
-      .filter((m) => mealFilter === 'all' || m.id === mealFilter)
-      .map((m) => {
-        const dishes = m.slot.items.length > 0 ? m.slot.items : m.slot.menuText ? [m.slot.menuText] : [];
-        const filteredDishes = normalizedQuery
-          ? dishes.filter((dish) => dish.toLowerCase().includes(normalizedQuery))
-          : dishes;
-        return {
-          ...m,
-          dishes: filteredDishes,
-          isServingNow: selectedDayOfWeek === todayDayOfWeek && checkIsServingNow(m.slot),
-        };
-      })
-      .filter((m) => m.dishes.length > 0 || (mealFilter !== 'all' && m.id === mealFilter));
-  }, [mealSlots, mealFilter, normalizedQuery, selectedDayOfWeek, todayDayOfWeek]);
+    const mapped = mealSlots.map((m) => {
+      const dishes = m.slot.items.length > 0 ? m.slot.items : m.slot.menuText ? [m.slot.menuText] : [];
+      const filteredDishes = normalizedQuery
+        ? dishes.filter((dish) => dish.toLowerCase().includes(normalizedQuery))
+        : dishes;
+      return {
+        ...m,
+        dishes: filteredDishes,
+        isServingNow: selectedDayOfWeek === todayDayOfWeek && checkIsServingNow(m.slot),
+      };
+    });
+    return normalizedQuery ? mapped.filter((m) => m.dishes.length > 0) : mapped;
+  }, [mealSlots, normalizedQuery, selectedDayOfWeek, todayDayOfWeek]);
 
   return (
     <div className="space-y-4 pt-1 pb-8 animate-fade-in">
@@ -382,51 +378,7 @@ export const DiningPage: React.FC = () => {
                 </div>
 
                 {/* Meal Filter Chips */}
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none">
-                  <button
-                    type="button"
-                    onClick={() => setMealFilter('all')}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-semibold border whitespace-nowrap transition-colors shrink-0 ${
-                      mealFilter === 'all'
-                        ? 'bg-[#008080] text-white border-[#008080]'
-                        : 'bg-white dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] border-[#E2E8F0] dark:border-[#273244]'
-                    }`}
-                  >
-                    All Meals
-                  </button>
-
-                  {mealSlots.map((slot) => {
-                    const Icon = slot.icon;
-                    const active = mealFilter === slot.id;
-                    const servingNow =
-                      selectedDayOfWeek === todayDayOfWeek && checkIsServingNow(slot.slot);
-                    return (
-                      <button
-                        key={slot.id}
-                        type="button"
-                        onClick={() => setMealFilter(slot.id)}
-                        className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold border whitespace-nowrap transition-colors shrink-0 ${
-                          active
-                            ? 'bg-[#008080] text-white border-[#008080]'
-                            : slot.badgeTone
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5 shrink-0" />
-                        <span>{slot.type}</span>
-                        {slot.slot.timeRange && (
-                          <span className={`text-[10px] ${active ? 'text-white/85' : 'opacity-80'}`}>
-                            · {slot.slot.timeRange}
-                          </span>
-                        )}
-                        {servingNow && (
-                          <span className="ml-0.5 h-2 w-2 rounded-full bg-emerald-400 shrink-0" title="Serving now" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Clean Dish Sections */}
+                {/* Clean Dish Sections: Breakfast, Lunch, Dinner stacked */}
                 {visibleMeals.length === 0 ? (
                   <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-6 text-center space-y-1.5">
                     <UtensilsCrossed className="h-6 w-6 mx-auto text-[#94A3B8]" />
@@ -483,7 +435,7 @@ export const DiningPage: React.FC = () => {
                             </div>
                           ) : (
                             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-                              No {slot.type.toLowerCase()} items added for {currentDayOption.dayName}.
+                              Not set by PG
                             </p>
                           )}
                         </section>

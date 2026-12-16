@@ -464,7 +464,7 @@ export const AppLayout: React.FC = () => {
 
           <main
             ref={mainRef}
-            className={`flex-1 overflow-x-hidden overflow-y-auto max-w-6xl w-full mx-auto ${
+            className={`flex-1 overflow-x-clip overflow-y-visible max-w-6xl w-full mx-auto ${
               !location.pathname.startsWith('/login') ? 'px-4 py-4 sm:px-6' : ''
             } ${!hideTabBar ? 'pb-tabbar lg:pb-8' : 'pb-safe'}`}
           >

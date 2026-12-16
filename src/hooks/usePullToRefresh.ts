@@ -17,9 +17,10 @@ async function triggerHaptic() {
 
 function findVerticalScroller(el: HTMLElement | null): HTMLElement | null {
   let curr: HTMLElement | null = el;
-  while (curr && curr !== document.body) {
+  while (curr && curr !== document.body && curr !== document.documentElement) {
     const style = window.getComputedStyle(curr);
-    if (style.overflowY === "auto" || style.overflowY === "scroll") {
+    const isScrollableStyle = style.overflowY === "auto" || style.overflowY === "scroll";
+    if (isScrollableStyle && curr.scrollHeight > curr.clientHeight + 1) {
       return curr;
     }
     curr = curr.parentElement;
@@ -97,7 +98,7 @@ export function usePullToRefresh({
     if (!el || disabled) return;
 
     const scroller = findVerticalScroller(el);
-    if (scroller) {
+    if (scroller && scroller.scrollHeight > scroller.clientHeight + 1) {
       scroller.style.overscrollBehaviorY = "contain";
     }
 
@@ -113,7 +114,7 @@ export function usePullToRefresh({
       ) {
         return;
       }
-      const activeScroller = scroller || findVerticalScroller(el);
+      const activeScroller = findVerticalScroller(el);
       if (activeScroller && activeScroller.scrollTop > 1) return;
 
       const t = e.touches[0];

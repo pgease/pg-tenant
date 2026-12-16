@@ -515,6 +515,17 @@ export const PaymentsPage: React.FC = () => {
                         ? formatDueDateLabel(due.dueDate, { isPaid: true }).text
                         : 'Utility charge'}
                   </p>
+                  {((due as any).type === 'ELECTRICITY' || due.dueType === 'ELECTRICITY') &&
+                    ((due as any).metadata?.periodStart || (due as any).metadata?.dueDate || due.dueDate) && (
+                      <p className="text-[10.5px] text-[var(--muted)] truncate mt-0.5">
+                        {(due as any).metadata?.periodStart && (due as any).metadata?.periodEnd
+                          ? `${new Date((due as any).metadata.periodStart).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })} – ${new Date((due as any).metadata.periodEnd).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}`
+                          : null}
+                        {((due as any).metadata?.dueDate || due.dueDate)
+                          ? `${(due as any).metadata?.periodStart ? ' · ' : ''}Due ${new Date((due as any).metadata?.dueDate || due.dueDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}`
+                          : null}
+                      </p>
+                    )}
                 </div>
               </div>
 
