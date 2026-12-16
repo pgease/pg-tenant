@@ -680,7 +680,7 @@ export const MyPgPage: React.FC = () => {
       <TenantInventoryModal
         open={showInventoryModal}
         onClose={() => setShowInventoryModal(false)}
-        tenantId={propertyDetails?.roomTenant?.id || propertyDetails?.tenant?.id || ''}
+        tenantId={propertyDetails?.tenant?.id || ''}
         roomNumber={String(propertyDetails?.room?.roomNumber || '')}
         bedNumber={String(propertyDetails?.roomTenant?.bedNumber || propertyDetails?.tenant?.bedNumber || '')}
       />

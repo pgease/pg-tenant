@@ -45,7 +45,7 @@ export const NoticePage: React.FC = () => {
       // Graceful fallback
     }
 
-    const tenantId = propertyDetails?.roomTenant?.id || propertyDetails?.tenant?.id || '';
+    const tenantId = propertyDetails?.tenant?.id || '';
     if (tenantId) {
       inventoryService
         .getCheckoutSummary(tenantId)
@@ -55,7 +55,7 @@ export const NoticePage: React.FC = () => {
   };
 
   const handleAgree = async () => {
-    const tenantId = propertyDetails?.roomTenant?.id || propertyDetails?.tenant?.id || '';
+    const tenantId = propertyDetails?.tenant?.id || '';
     if (!tenantId) return;
     setAcknowledging(true);
     try {
@@ -78,7 +78,7 @@ export const NoticePage: React.FC = () => {
   const handleDispute = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!disputeText.trim()) return;
-    const tenantId = propertyDetails?.roomTenant?.id || propertyDetails?.tenant?.id || '';
+    const tenantId = propertyDetails?.tenant?.id || '';
     if (!tenantId) return;
     setAcknowledging(true);
     try {
