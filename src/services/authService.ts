@@ -111,12 +111,21 @@ export const authService = {
    * Verify 4-digit OTP and login
    */
   async verifyOtp(payload: OtpVerifyPayload): Promise<AuthResponse> {
-    const { data } = await apiClient.post<AuthResponse>('/tenants/otp/verify', {
-      mobileNumber: payload.mobileNumber,
-      otp: payload.otp,
-      name: payload.name,
-      intent: payload.intent,
-    });
+    const isNative = typeof window !== 'undefined' && Boolean((window as any).Capacitor?.isNativePlatform?.());
+    const { data } = await apiClient.post<AuthResponse>(
+      '/tenants/otp/verify',
+      {
+        mobileNumber: payload.mobileNumber,
+        otp: payload.otp,
+        name: payload.name,
+        intent: payload.intent,
+      },
+      {
+        headers: {
+          'x-client-surface': isNative ? 'tenant_app' : 'tenant_web',
+        },
+      },
+    );
     return data;
   },
 

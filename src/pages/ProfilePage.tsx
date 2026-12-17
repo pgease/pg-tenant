@@ -909,8 +909,8 @@ export const ProfilePage: React.FC = () => {
           Legal &amp; Policies
         </p>
         <div className="rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-[#111827] p-4 shadow-xs flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium">
-          <a href="https://pgease.com/terms-conditions" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
-            Terms of Use
+          <a href="https://pgease.com/terms/tenants" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
+            Terms of Service
           </a>
           <a href="https://pgease.com/privacy-policy/tenants" target="_blank" rel="noreferrer" className="text-[#008080] hover:underline">
             Privacy Policy

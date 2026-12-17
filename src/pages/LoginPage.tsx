@@ -906,7 +906,16 @@ export const LoginPage: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-[var(--muted)] leading-relaxed px-4">
-                By signing in, you agree to our{' '}
+                By continuing, you agree to PG Ease&apos;s{' '}
+                <a
+                  href="https://pgease.com/terms/tenants"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[var(--brand-600)] underline font-medium hover:text-[var(--brand-hover-deep)]"
+                >
+                  Terms of Service
+                </a>
+                ,{' '}
                 <a
                   href="https://pgease.com/privacy-policy/tenants"
                   target="_blank"
@@ -924,6 +933,7 @@ export const LoginPage: React.FC = () => {
                 >
                   Refund Policy
                 </a>
+                .
               </p>
             </div>
           </div>
