@@ -251,6 +251,7 @@ export const PgDetailPage: React.FC = () => {
   const rawRestrictions: any[] = [
     ...(Array.isArray(property.restrictions) ? property.restrictions : []),
     ...(Array.isArray(property.houseRules) ? property.houseRules : typeof property.houseRules === 'string' ? [property.houseRules] : []),
+    ...(Array.isArray(listing.houseRules) ? listing.houseRules : typeof listing.houseRules === 'string' ? [listing.houseRules] : []),
     ...(Array.isArray(listing.restrictions) ? listing.restrictions : []),
   ];
   const uniqueRestrictions: string[] = [];
@@ -278,7 +279,10 @@ export const PgDetailPage: React.FC = () => {
   const descriptionText =
     property.description || listing.description || (property.descriptionI18n as any)?.en || '';
   const noticePeriodDays = listing.noticePeriodDays ?? property.noticePeriodDays ?? null;
-  const securityDepositVal = listing.securityDeposit ?? property.securityDeposit ?? null;
+  const securityDepositVal =
+    listing.securityDeposit ??
+    property.securityDeposit ??
+    (listing.securityDepositMonths ? `${listing.securityDepositMonths} Month(s)` : null);
 
   return (
     <PullToRefresh onRefresh={() => fetchProperty(true)}>
@@ -526,7 +530,7 @@ export const PgDetailPage: React.FC = () => {
       {/* 5. Amenities & Facilities */}
       <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-3">
         <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
-          Amenities & Facilities
+          Facilities
         </h3>
 
         {uniqueAmenities.length > 0 ? (
@@ -549,7 +553,7 @@ export const PgDetailPage: React.FC = () => {
       {(uniqueRestrictions.length > 0 || property.gateClosingTime) && (
         <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-card-soft space-y-2.5">
           <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider">
-            PG Guidelines & Restrictions
+            House Rules
           </h3>
           <div className="space-y-1.5 text-xs text-[var(--muted)]">
             {property.gateClosingTime && (
