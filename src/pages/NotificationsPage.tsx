@@ -67,7 +67,7 @@ export const NotificationsPage: React.FC = () => {
           if (Array.isArray(notices) && notices.length > 0) {
             setNotifications(
               notices.map((n: any, idx: number) => {
-                const rawType = String(n.type || '').toLowerCase();
+                const rawType = String(n.type || n.category || '').toLowerCase();
                 let type: NotificationItem['type'] = 'general';
                 if (rawType.includes('rent') || rawType.includes('pay') || rawType.includes('due')) {
                   type = 'payment';
