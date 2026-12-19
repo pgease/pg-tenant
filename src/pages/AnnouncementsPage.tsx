@@ -120,18 +120,16 @@ export const AnnouncementsPage: React.FC = () => {
       {/* Compact PG Ease Teal Intro Card */}
       <div className="rounded-2xl border border-[#008080]/20 bg-gradient-to-br from-[#008080] to-[#005F5F] p-4 text-white shadow-sm space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Megaphone className="h-4.5 w-4.5 text-white/90" />
-            <h2 className="text-sm font-bold tracking-tight">Notice Board</h2>
+          <div className="flex items-center gap-2 min-w-0">
+            <Megaphone className="h-4.5 w-4.5 shrink-0 text-white/90" />
+            <p className="text-xs text-white/90 leading-snug truncate">
+              Official updates from {propertyDetails?.property?.name || 'your PG management'}
+            </p>
           </div>
-          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
+          <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
             {notices.length} {notices.length === 1 ? 'notice' : 'notices'}
           </span>
         </div>
-        <p className="text-xs text-white/85 leading-relaxed">
-          Official updates, maintenance schedules, and alerts from{' '}
-          {propertyDetails?.property?.name || 'your PG management'}.
-        </p>
       </div>
 
       {/* R5: SwipeTabs */}

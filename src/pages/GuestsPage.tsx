@@ -537,7 +537,7 @@ export const GuestsPage: React.FC = () => {
               : { label: st, badgeClass: 'bg-gray-100 dark:bg-[#1E293B] text-[var(--text-2)] border-[var(--border)] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700' };
 
             const guestItems = Array.isArray(req.guests) && req.guests.length > 0 ? req.guests : [];
-            const primaryName = req.guestName || (guestItems[0]?.name) || 'Guest Visitor';
+            const primaryName = req.guestName || (guestItems[0]?.name) || 'Guest';
             const primaryPhone = req.guestPhone || guestItems[0]?.phone;
 
             return (

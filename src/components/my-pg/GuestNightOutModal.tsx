@@ -379,7 +379,7 @@ export const GuestNightOutModal: React.FC<GuestNightOutModalProps> = ({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-[var(--text)]">
-                            {req.guestName || 'Guest Visitor'}
+                            {req.guestName || 'Guest'}
                           </span>
                           {guestCount > 1 && (
                             <span className="rounded-md bg-teal-50 dark:bg-teal-950/50 px-1.5 py-0.5 text-[10px] font-bold text-teal-700 border border-teal-100">
