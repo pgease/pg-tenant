@@ -133,6 +133,7 @@ export const GuidedTour: React.FC = () => {
     const stored = readTenantTourState(userId);
     if (stored.completed) return;
 
+    let attempts = 0;
     const tryStart = () => {
       if (document.querySelector('[role="status"][aria-label*="Loading PG Ease"]')) return false;
       if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return false;
@@ -144,8 +145,12 @@ export const GuidedTour: React.FC = () => {
       } catch {
         // ignore storage errors
       }
+      attempts += 1;
       const visible = TENANT_TOUR_STEPS.filter((s) => findVisibleTarget(s.selector) !== null);
+      const hasHomeCard = findVisibleTarget('[data-tour="tenant-dues-card"]') !== null;
+      // Wait for HomePage data to finish loading so we don't lock onto only the bottom-nav tab ("1 OF 1").
       if (visible.length === 0) return false;
+      if (!hasHomeCard && visible.length < 3 && attempts < 14) return false;
       const clampedStep = Math.min(stored.step, visible.length - 1);
       setAvailableSteps(visible);
       setStepIdx(clampedStep);

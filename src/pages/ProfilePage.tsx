@@ -8,7 +8,6 @@ import { SUPPORT_PHONE_DISPLAY, supportWhatsAppUrl } from '../config/links';
 import { mapFriendlyError } from '../lib/errorMessages';
 import {
   LogOut,
-  ChevronRight,
   Bell,
   Star,
   Gift,
@@ -43,6 +42,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { replayTenantTour } from '../components/common/GuidedTour';
+import { ListRow, MobileCard, SectionHeader } from '../mobile/components/Primitives';
 import { StaffModal } from '../components/my-pg/StaffModal';
 import { AmenitiesModal } from '../components/my-pg/AmenitiesModal';
 import { toast, toastError } from '../components/ui/use-toast';
@@ -205,7 +205,7 @@ export const ProfilePage: React.FC = () => {
   const pgName = isLinkedTenant ? propertyDetails?.property?.name || 'PG Ease Stay' : 'Explore verified PGs';
 
   return (
-    <div className="space-y-5 pt-1 pb-8 animate-fade-in">
+    <div className="space-y-5 pt-1 pb-tabbar animate-fade-in">
       {/* Hidden file input for photo upload */}
       <input
         id="tenant-profile-photo-hidden"
@@ -329,549 +329,235 @@ export const ProfilePage: React.FC = () => {
 
       {isAuthenticated ? (
         <>
-          {/* T8: Group 1: My Stay */}
-      <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-gray-400 dark:text-[#94A3B8] uppercase tracking-wider">
-          My Stay
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-gray-100 dark:border-[#273244] bg-white dark:bg-[#111827] shadow-sm divide-y divide-gray-100 dark:divide-[#1E293B]">
-          {/* Room Details */}
-          <button
-            type="button"
-            onClick={() => navigate('/room-details')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 dark:hover:bg-[#1E293B] active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
-                <Home className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText dark:text-[#F1F5F9]">Room Details</span>
-                <span className="block text-xs text-gray-500 dark:text-[#94A3B8] truncate">
-                  {isLinkedTenant && propertyDetails?.room?.roomNumber
+          {/* Group 1: My Stay */}
+          <div className="space-y-2">
+            <SectionHeader title="My Stay" />
+            <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+              <ListRow
+                icon={<Home className="h-5 w-5" />}
+                tone="teal"
+                title="Room Details"
+                subtitle={
+                  isLinkedTenant && propertyDetails?.room?.roomNumber
                     ? `Room ${propertyDetails.room.roomNumber}, floor & bed info`
-                    : 'View room specifications & allocated bed'}
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
+                    : 'View room specifications & allocated bed'
+                }
+                onClick={() => navigate('/room-details')}
+              />
+              <ListRow
+                icon={<Users className="h-5 w-5" />}
+                tone="blue"
+                title="Roommates"
+                subtitle="View your co-residents & bedmates"
+                onClick={() => navigate('/roommates')}
+              />
+              <ListRow
+                icon={<Wifi className="h-5 w-5" />}
+                tone="sky"
+                title="Wi-Fi Details"
+                subtitle="Network SSID name & Wi-Fi password"
+                onClick={() => navigate('/wifi')}
+              />
+              <ListRow
+                icon={<UtensilsCrossed className="h-5 w-5" />}
+                tone="amber"
+                title="Food Menu"
+                subtitle="Today's meals & weekly mess schedule"
+                onClick={() => navigate('/food')}
+              />
+            </MobileCard>
+          </div>
 
-          {/* Roommates */}
-          <button
-            type="button"
-            onClick={() => navigate('/roommates')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 dark:hover:bg-[#1E293B] active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080] dark:text-teal-300">
-                <Users className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-brandText dark:text-[#F1F5F9]">Roommates</span>
-                <span className="block text-xs text-gray-500 dark:text-[#94A3B8] truncate">
-                  View your co-residents &amp; bedmates
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
+          {/* Group 2: Payments & Dues */}
+          <div className="space-y-2">
+            <SectionHeader title="Payments & Dues" />
+            <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+              <ListRow
+                icon={<Receipt className="h-5 w-5" />}
+                tone="emerald"
+                title="Rent Receipts"
+                subtitle="Download past rent receipts & tax invoices"
+                onClick={() => navigate('/payments/history')}
+              />
+              <ListRow
+                icon={<CreditCard className="h-5 w-5" />}
+                tone="indigo"
+                title="Payment Methods"
+                subtitle="UPI, debit card & net banking payment gateways"
+                onClick={() => navigate('/payments')}
+              />
+              <ListRow
+                icon={<ShieldCheck className="h-5 w-5" />}
+                tone="green"
+                title="Security Deposit"
+                subtitle="Deposit balance & refund tracking"
+                onClick={() => navigate('/payments')}
+              />
+            </MobileCard>
+          </div>
 
-          {/* Wi-Fi Details */}
-          <button
-            type="button"
-            onClick={() => navigate('/wifi')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Wifi className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Wi-Fi Details</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Network SSID name & Wi-Fi password
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
+          {/* Group 3: Services */}
+          <div className="space-y-2">
+            <SectionHeader title="Services" />
+            <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+              <ListRow
+                icon={<Wrench className="h-5 w-5" />}
+                tone="red"
+                title="Maintenance Requests"
+                subtitle="Raise repair tickets & track resolution status"
+                onClick={() => navigate('/complaints')}
+              />
+              <ListRow
+                icon={<Clock className="h-5 w-5" />}
+                tone="orange"
+                title="Notice Period"
+                subtitle="Vacate intimation & checkout schedule"
+                onClick={() => navigate('/notice-period')}
+              />
+              <ListRow
+                icon={<DoorOpen className="h-5 w-5" />}
+                tone="violet"
+                title="Gate Pass"
+                subtitle="Guest entry approval & night-out passes"
+                onClick={() => navigate('/guests')}
+              />
+            </MobileCard>
+          </div>
 
-          {/* Food Menu */}
-          <button
-            type="button"
-            onClick={() => navigate('/food')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <UtensilsCrossed className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Food Menu</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Today's meals & weekly mess schedule
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
+          {/* Group 4: Documents */}
+          <div className="space-y-2">
+            <SectionHeader title="Documents" />
+            <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+              <ListRow
+                icon={<BadgeCheck className="h-5 w-5" />}
+                tone="teal"
+                title="Aadhaar KYC"
+                subtitle="Verify your identity with DigiLocker"
+                onClick={() => navigate('/documents')}
+              />
+              <ListRow
+                icon={<FileSignature className="h-5 w-5" />}
+                tone="rose"
+                title="Rental Agreement"
+                subtitle="Digital stay agreement & e-sign status"
+                onClick={() => navigate('/documents')}
+              />
+            </MobileCard>
+          </div>
+        </>
+      ) : (
+        /* GUEST DISCOVERY & INFORMATION */
+        <div className="space-y-2">
+          <SectionHeader title="Explore & Save" />
+          <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+            <ListRow
+              icon={<Search className="h-5 w-5" />}
+              tone="teal"
+              title="Explore PGs"
+              subtitle="Search verified stays with zero brokerage"
+              onClick={() => navigate('/search')}
+            />
+            <ListRow
+              icon={<Bookmark className="h-5 w-5" />}
+              tone="amber"
+              title="Saved Properties"
+              subtitle="View bookmarked properties"
+              onClick={() => navigate('/saved')}
+            />
+          </MobileCard>
         </div>
-      </div>
+      )}
 
-      {/* T8: Group 2: Payments & Dues */}
+      {/* Group 5: App Settings */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          Payments & Dues
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          {/* Rent Receipts */}
-          <button
-            type="button"
-            onClick={() => navigate('/payments/history')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Receipt className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Rent Receipts</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Download past rent receipts & tax invoices
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Payment Methods */}
-          <button
-            type="button"
-            onClick={() => navigate('/payments')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <CreditCard className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Payment Methods</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  UPI, debit card & net banking payment gateways
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Security Deposit */}
-          <button
-            type="button"
-            onClick={() => navigate('/payments')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Security Deposit</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Deposit balance & refund tracking
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-        </div>
-      </div>
-
-      {/* T8: Group 3: Services */}
-      <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          Services
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          {/* Maintenance Requests */}
-          <button
-            type="button"
-            onClick={() => navigate('/complaints')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Wrench className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Maintenance Requests</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Raise repair tickets & track resolution status
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Notice Period */}
-          <button
-            type="button"
-            onClick={() => navigate('/notice-period')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Clock className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Notice Period</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Vacate intimation & checkout schedule
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Gate Pass */}
-          <button
-            type="button"
-            onClick={() => navigate('/guests')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <DoorOpen className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Gate Pass</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Guest entry approval & night-out passes
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-        </div>
-      </div>
-
-      {/* T8: Group 4: Documents */}
-      <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          Documents
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          {/* Aadhaar KYC */}
-          <button
-            type="button"
-            onClick={() => navigate('/documents')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <BadgeCheck className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Aadhaar KYC</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Verify your identity with DigiLocker
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Rental Agreement */}
-          <button
-            type="button"
-            onClick={() => navigate('/documents')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <FileSignature className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Rental Agreement</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Digital stay agreement & e-sign status
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-        </div>
-      </div>
-    </>
-  ) : (
-    /* GUEST DISCOVERY & INFORMATION */
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          Explore & Save
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          <button
-            type="button"
-            onClick={() => navigate('/search')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Search className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Explore PGs</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Search verified stays with zero brokerage
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/saved')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Bookmark className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Saved Properties</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  View bookmarked properties
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-        </div>
-      </div>
-    </div>
-  )}
-
-      {/* T8: Group 5: App Settings */}
-      <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          App Settings
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          {/* Notifications */}
-          <button
-            type="button"
+        <SectionHeader title="App Settings" />
+        <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+          <ListRow
+            icon={<Bell className="h-5 w-5" />}
+            tone="rose"
+            title="Notifications"
+            subtitle="Due alerts, gate passes & notice board reminders"
             onClick={() => navigate('/notifications')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Bell className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Notifications</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Due alerts, gate passes & notice board reminders
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Language */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Globe className="h-5 w-5" />}
+            tone="sky"
+            title="Language"
+            subtitle="English (India)"
             onClick={() => setShowSettingsModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Globe className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Language</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  English (India)
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* App Version */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Info className="h-5 w-5" />}
+            tone="indigo"
+            title="App Version"
+            subtitle="PG Ease Tenant App • v1.0.28"
+            badge={
+              <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 text-[10px] font-bold text-[#008080]">
+                v1.0.28
+              </span>
+            }
             onClick={() => setShowSettingsModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Info className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">App Version</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  PG Ease Tenant App • v1.0.11
-                </span>
-              </div>
-            </div>
-            <span className="rounded-full bg-teal-50 dark:bg-teal-950/50 px-2.5 py-0.5 text-[10px] font-bold text-[#008080]">
-              v1.0.11
-            </span>
-          </button>
-        </div>
+          />
+        </MobileCard>
       </div>
 
-      {/* T8: Group 6: Help & Support */}
+      {/* Group 6: Help & Support */}
       <div className="space-y-2">
-        <h3 className="px-1 text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
-          Help & Support
-        </h3>
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm divide-y divide-gray-50">
-          {/* Contact Warden / Manager */}
-          <button
-            type="button"
+        <SectionHeader title="Help & Support" />
+        <MobileCard className="p-0 overflow-hidden divide-y divide-[var(--ms-divider)]">
+          <ListRow
+            icon={<Phone className="h-5 w-5" />}
+            tone="blue"
+            title="Contact Warden / Manager"
+            subtitle="Hostel manager, supervisor & caretaker contacts"
             onClick={() => setShowStaffModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Phone className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Contact Warden / Manager</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Hostel manager, supervisor & caretaker contacts
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Support WhatsApp */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<MessageSquare className="h-5 w-5" />}
+            tone="green"
+            title="Support WhatsApp"
+            subtitle={`Chat directly with the PG Ease team (${SUPPORT_PHONE_DISPLAY})`}
             onClick={() => window.open(supportWhatsAppUrl(), '_blank')}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <MessageSquare className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Support WhatsApp</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Chat directly with the PG Ease team ({SUPPORT_PHONE_DISPLAY})
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* FAQs */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<HelpCircle className="h-5 w-5" />}
+            tone="violet"
+            title="FAQs"
+            subtitle="Payment questions, notice policy & app guide"
             onClick={() => setShowFaqModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <HelpCircle className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">FAQs</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Payment questions, notice policy & app guide
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Replay App Tour */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Sparkles className="h-5 w-5" />}
+            tone="amber"
+            title="Replay app tour"
+            subtitle="Walk through home shortcuts and features again"
             onClick={() => {
               replayTenantTour(tenant?.id || tenant?.phone);
               navigate('/');
             }}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Replay app tour</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Walk through home shortcuts and features again
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Rate Your PG */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Star className="h-5 w-5" />}
+            tone="orange"
+            title="Rate Your PG"
+            subtitle="Share reviews and feedback about your stay"
             onClick={() => setShowRateModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Star className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Rate Your PG</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Share reviews and feedback about your stay
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* Refer & Earn */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Gift className="h-5 w-5" />}
+            tone="emerald"
+            title="Refer & Earn"
+            subtitle="Invite friends to PG Ease and earn rewards"
             onClick={() => setShowReferModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Gift className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">Refer & Earn</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Invite friends to PG Ease and earn rewards
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-
-          {/* House Rules & Amenities */}
-          <button
-            type="button"
+          />
+          <ListRow
+            icon={<Shield className="h-5 w-5" />}
+            tone="teal"
+            title="House Rules & Facilities"
+            subtitle="Curfew hours, visitor policies & verified amenities"
             onClick={() => setShowSecurityModal(true)}
-            className="flex w-full items-center justify-between p-3.5 text-left hover:bg-gray-50/80 active:bg-gray-100 transition-colors"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#008080]">
-                <Shield className="h-5 w-5" />
-              </div>
-              <div className="min-w-0">
-                <span className="block text-sm font-semibold text-[var(--text)]">House Rules & Facilities</span>
-                <span className="block text-xs text-[var(--muted)] truncate">
-                  Curfew hours, visitor policies & verified amenities
-                </span>
-              </div>
-            </div>
-            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--muted)]" />
-          </button>
-        </div>
+          />
+        </MobileCard>
       </div>
 
       {/* App Settings -> Appearance */}

@@ -33,6 +33,7 @@ import { TenantInventoryModal } from '../components/inventory/TenantInventoryMod
 import { AgreementsKycModal } from '../components/my-pg/AgreementsKycModal';
 import { RentPaymentModal } from '../components/my-pg/RentPaymentModal';
 import { tenantService, type RentCollectionDetails } from '../services/tenantService';
+import { IconTile, type TenantIconTone } from '../mobile/components/Primitives';
 
 export const MyPgPage: React.FC = () => {
   const navigate = useNavigate();
@@ -404,16 +405,14 @@ export const MyPgPage: React.FC = () => {
           {/* Agreements & KYC Legal Card */}
           <div
             onClick={() => setShowAgreementsKycModal(true)}
-            className="rounded-3xl border border-indigo-100 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/70 via-white dark:via-[#111827] to-purple-50/40 dark:from-indigo-950/40 dark:via-[#111827] dark:to-purple-950/30 p-4 flex items-center justify-between cursor-pointer hover:border-indigo-300 shadow-xs active:scale-[0.99] transition-all"
+            className="rounded-3xl border border-teal-200/90 dark:border-teal-800/50 bg-gradient-to-r from-teal-50/70 via-white dark:via-[#111827] to-[#E6F3F3]/60 dark:from-[#0F766E]/20 dark:via-[#111827] dark:to-[#111827] p-4 flex items-center justify-between cursor-pointer hover:border-teal-300 shadow-xs active:scale-[0.99] transition-all"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 shadow-xs">
-                <ShieldCheck className="h-5 w-5" />
-              </div>
+              <IconTile tone="teal" size="lg" icon={<ShieldCheck className="h-5 w-5" />} />
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs text-[var(--text)]">Agreements & Aadhaar KYC</span>
-                  <span className="rounded-full bg-indigo-100 dark:bg-indigo-950/60 px-2 py-0.5 text-[10px] font-bold text-indigo-800">
+                  <span className="rounded-full bg-teal-100 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200">
                     Compliance
                   </span>
                 </div>
@@ -422,7 +421,7 @@ export const MyPgPage: React.FC = () => {
                 </p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-indigo-700 shrink-0" />
+            <ChevronRight className="h-4 w-4 text-[#008080] shrink-0" />
           </div>
 
           {/* Move-In Inventory Handover Banner Card */}
@@ -438,7 +437,7 @@ export const MyPgPage: React.FC = () => {
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-xs text-[var(--text)]">Items Given to Me</span>
                   <span className="rounded-full bg-teal-100 dark:bg-teal-950/60 px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200">
-                    Annexure A
+                    Move-in list
                   </span>
                 </div>
                 <p className="text-[11px] text-[var(--text-2)] mt-0.5">
@@ -449,122 +448,43 @@ export const MyPgPage: React.FC = () => {
             <ChevronRight className="h-4 w-4 text-teal-700 shrink-0" />
           </div>
 
-          {/* Quick Actions 4x2 Grid */}
+          {/* PG Features & Services Grid */}
           <div className="space-y-2.5">
             <h3 className="text-xs font-bold text-[var(--text)] uppercase tracking-wider px-1">
               PG Features & Services
             </h3>
 
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-              <button
-                onClick={() => navigate('/wifi')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
-                  <Wifi className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">WiFi</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/food')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
-                  <Utensils className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Meals</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/payments')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
-                  <CreditCard className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Rent</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/complaints')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-red-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-500 mb-1.5">
-                  <MessageSquareWarning className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Complaints</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/guests')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-blue-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 dark:bg-blue-950/40 text-blue-600 mb-1.5">
-                  <Users className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Guests</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/night-out')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-1.5">
-                  <Moon className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Night Out</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/announcements')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
-                  <BellRing className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center leading-tight">Notice Board</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/notice')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-[#008080]/30 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E6F3F3] dark:bg-teal-950/60 text-[#005F5F] mb-1.5">
-                  <Calendar className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Notice</span>
-              </button>
-
-              <button
-                onClick={() => setShowStaffModal(true)}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-teal-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-50 dark:bg-teal-950/50 text-[#008080] mb-1.5">
-                  <UserCheck className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Staff</span>
-              </button>
-
-              <button
-                onClick={() => setShowSecurityModal(true)}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-emerald-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 mb-1.5">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Facilities</span>
-              </button>
-
-              <button
-                onClick={() => navigate('/documents')}
-                className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-sm hover:border-indigo-200 active:scale-95 transition-all"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 mb-1.5">
-                  <FileText className="h-5 w-5" />
-                </div>
-                <span className="text-[11px] font-bold text-[var(--text)] text-center">Docs</span>
-              </button>
+              {(
+                [
+                  { label: 'WiFi', subtitle: 'Password', icon: <Wifi className="h-5 w-5" />, tone: 'sky' as TenantIconTone, onClick: () => navigate('/wifi') },
+                  { label: 'Meals', subtitle: 'Food menu', icon: <Utensils className="h-5 w-5" />, tone: 'amber' as TenantIconTone, onClick: () => navigate('/food') },
+                  { label: 'Rent', subtitle: 'Dues & pay', icon: <CreditCard className="h-5 w-5" />, tone: 'teal' as TenantIconTone, onClick: () => navigate('/payments') },
+                  { label: 'Complaints', subtitle: 'Tickets', icon: <MessageSquareWarning className="h-5 w-5" />, tone: 'red' as TenantIconTone, onClick: () => navigate('/complaints') },
+                  { label: 'Guests', subtitle: 'Passes', icon: <Users className="h-5 w-5" />, tone: 'blue' as TenantIconTone, onClick: () => navigate('/guests') },
+                  { label: 'Night Out', subtitle: 'Late entry', icon: <Moon className="h-5 w-5" />, tone: 'indigo' as TenantIconTone, onClick: () => navigate('/night-out') },
+                  { label: 'Notice Board', subtitle: 'Updates', icon: <BellRing className="h-5 w-5" />, tone: 'orange' as TenantIconTone, onClick: () => navigate('/announcements') },
+                  { label: 'Notice Period', subtitle: 'Move-out', icon: <Calendar className="h-5 w-5" />, tone: 'violet' as TenantIconTone, onClick: () => navigate('/notice') },
+                  { label: 'Staff', subtitle: 'Contacts', icon: <UserCheck className="h-5 w-5" />, tone: 'green' as TenantIconTone, onClick: () => setShowStaffModal(true) },
+                  { label: 'Facilities', subtitle: 'Amenities', icon: <ShieldCheck className="h-5 w-5" />, tone: 'emerald' as TenantIconTone, onClick: () => setShowSecurityModal(true) },
+                  { label: 'Docs', subtitle: 'KYC & legal', icon: <FileText className="h-5 w-5" />, tone: 'rose' as TenantIconTone, onClick: () => navigate('/documents') },
+                ] as Array<{ label: string; subtitle: string; icon: React.ReactNode; tone: TenantIconTone; onClick: () => void }>
+              ).map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  className="ms-card flex min-h-[100px] flex-col items-center justify-center rounded-2xl p-3 text-center transition-all hover:border-[#008080]/30 active:scale-95 cursor-pointer"
+                >
+                  <IconTile icon={item.icon} tone={item.tone} size="md" className="mb-2" />
+                  <span className="text-[11.5px] font-bold text-[var(--text)] leading-tight">
+                    {item.label}
+                  </span>
+                  <span className="text-[10px] text-[var(--muted)] mt-0.5 leading-tight">
+                    {item.subtitle}
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>

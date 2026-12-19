@@ -8,7 +8,8 @@ import {
   Upload,
   Image as ImageIcon,
   Loader2,
-  RefreshCw,
+  SlidersHorizontal,
+  ChevronDown,
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { tenantService, type Complaint } from '../services/tenantService';
@@ -17,7 +18,7 @@ import { InlineError } from '../components/ui/InlineError';
 import { useAuth } from '../context/AuthContext';
 import { PullToRefresh } from '../components/common/PullToRefresh';
 import { toast, toastError } from '../components/ui/use-toast';
-import { BottomSheet, Chip, ChipGroup } from '../components/shared/UiKit';
+import { BottomSheet, Chip, FilterSheet } from '../components/shared/UiKit';
 
 const CATEGORIES = [
   'All',
@@ -38,6 +39,44 @@ function normalizeComplaintStatus(status?: string | null): string {
   return 'open';
 }
 
+function formatCategoryLabel(raw?: string | null): string {
+  const v = String(raw ?? '').trim();
+  if (!v) return 'General';
+  const low = v.toLowerCase();
+  if (low.includes('wifi') || low.includes('network') || low.includes('internet')) return 'WiFi / Network';
+  if (low.includes('food') || low.includes('mess') || low.includes('meal')) return 'Food & Mess';
+  if (low.includes('plumb')) return 'Plumbing';
+  if (low.includes('electr')) return 'Electrical';
+  if (low.includes('house') || low.includes('clean')) return 'Housekeeping';
+  if (low.includes('ac') || low.includes('air')) return 'Air Conditioning';
+  if (low.includes('secur') || low.includes('gate')) return 'Security & Gate';
+  if (low.includes('maint')) return 'Maintenance';
+  return v.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function getCategoryToneClass(raw?: string | null): string {
+  const low = String(raw ?? '').toLowerCase();
+  if (low.includes('food') || low.includes('mess') || low.includes('meal')) {
+    return 'bg-[#FEF3C7] text-[#92400E] dark:bg-[rgba(245,158,11,0.18)] dark:text-[#FBBF24]';
+  }
+  if (low.includes('wifi') || low.includes('network') || low.includes('internet')) {
+    return 'bg-[#E0F2FE] text-[#0369A1] dark:bg-[rgba(14,165,233,0.18)] dark:text-[#38BDF8]';
+  }
+  if (low.includes('plumb')) {
+    return 'bg-[#DBEAFE] text-[#1D4ED8] dark:bg-[rgba(59,130,246,0.18)] dark:text-[#60A5FA]';
+  }
+  if (low.includes('electr')) {
+    return 'bg-[#FFEDD5] text-[#C2410C] dark:bg-[rgba(249,115,22,0.18)] dark:text-[#FB923C]';
+  }
+  if (low.includes('house') || low.includes('clean')) {
+    return 'bg-[#D1FAE5] text-[#047857] dark:bg-[rgba(16,185,129,0.18)] dark:text-[#34D399]';
+  }
+  if (low.includes('secur') || low.includes('gate')) {
+    return 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[rgba(139,92,246,0.18)] dark:text-[#A78BFA]';
+  }
+  return 'bg-[#E6F3F3] text-[#008080] dark:bg-[rgba(20,163,163,0.18)] dark:text-[#2DD4D4]';
+}
+
 export const ComplaintsPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const { isAuthenticated, isLinkedTenant } = useAuth();
@@ -45,6 +84,7 @@ export const ComplaintsPage: React.FC = () => {
   const [complaints, setComplaints] = useState<Complaint[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [showRaiseForm, setShowRaiseForm] = useState(false);
   const [selectedComplaint, setSelectedComplaint] = useState<Complaint | null>(null);
 
@@ -183,32 +223,20 @@ export const ComplaintsPage: React.FC = () => {
   }).length;
 
   return (
-    <div className="space-y-4 pt-1 pb-6 animate-fade-in">
+    <div className="space-y-4 pt-1 pb-tabbar animate-fade-in">
       {/* Top Navigation Bar */}
       <PageToolbar
-        title="My complaints"
+        title="My Complaints"
         subtitle={`${openCount} open · ${complaints.length} total`}
         actions={
-          <>
-            <button
-              type="button"
-              onClick={loadComplaints}
-              aria-label="Refresh"
-              title="Refresh Complaints"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-gray-50 active:scale-95 transition-all"
-            >
-              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowRaiseForm(!showRaiseForm)}
-              className="flex h-11 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-bold text-white shadow-sm hover:bg-primary-dark active:scale-95 transition-all whitespace-nowrap"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>{showRaiseForm ? 'View Complaints' : 'New Complaint'}</span>
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={() => setShowRaiseForm(!showRaiseForm)}
+            className="flex h-10 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-bold text-white shadow-sm hover:bg-primary-dark active:scale-95 transition-all whitespace-nowrap cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>{showRaiseForm ? 'View Complaints' : 'New Complaint'}</span>
+          </button>
         }
       />
 
@@ -342,12 +370,56 @@ export const ComplaintsPage: React.FC = () => {
       ) : (
         /* Complaints Feed */
         <div className="space-y-3">
-          {/* Category Filter Chips */}
-          <ChipGroup
-            items={CATEGORIES.map((cat) => ({ id: cat, label: cat }))}
-            value={selectedCategory}
-            onChange={(cat) => setSelectedCategory(cat)}
-          />
+          {/* Compact Category Filter Button opening FilterSheet */}
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterSheetOpen(true)}
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 text-xs font-semibold text-[var(--text)] shadow-xs active:scale-95 transition-all cursor-pointer"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-[#008080]" />
+              <span>Category: {selectedCategory}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-[var(--muted)]" />
+            </button>
+            {selectedCategory !== 'All' && (
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('All')}
+                className="text-xs font-semibold text-[#008080] cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          <FilterSheet
+            open={filterSheetOpen}
+            onClose={() => setFilterSheetOpen(false)}
+            title="Filter by Category"
+          >
+            <div className="grid grid-cols-2 gap-2 py-2">
+              {CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat);
+                      setFilterSheetOpen(false);
+                    }}
+                    className={`h-10 rounded-xl border px-3 text-xs font-semibold text-left transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#008080] bg-[#008080] text-white'
+                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[#008080]/40'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </FilterSheet>
 
           {loading ? (
             <div className="space-y-2">
@@ -378,35 +450,31 @@ export const ComplaintsPage: React.FC = () => {
             <div className="space-y-2.5">
               {filtered.map((item) => {
                 const normStatus = normalizeComplaintStatus(item.status);
-                const borderAccent =
-                  normStatus === 'resolved'
-                    ? 'border-l-4 border-l-emerald-500'
-                    : normStatus === 'in_progress'
-                    ? 'border-l-4 border-l-sky-500'
-                    : 'border-l-4 border-l-amber-500';
                 const isHighlighted = searchParams.get('complaintId') === item.id;
+                const categoryLabel = formatCategoryLabel(item.category);
+                const categoryTone = getCategoryToneClass(item.category);
                 return (
                 <div
                   id={`complaint-card-${item.id}`}
                   key={item.id}
                   onClick={() => setSelectedComplaint(item)}
-                  className={`rounded-2xl border border-gray-100 dark:border-[#273244] ${borderAccent} ${
+                  className={`rounded-2xl border border-[var(--border)] ${
                     isHighlighted ? 'ring-2 ring-[#008080]' : ''
-                  } bg-white dark:bg-[#111827] p-4 shadow-sm space-y-2.5 cursor-pointer active:scale-[0.99] transition-transform`}
+                  } bg-[var(--surface)] p-4 shadow-sm space-y-2.5 cursor-pointer active:scale-[0.99] transition-transform`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="rounded-md bg-gray-100 dark:bg-[#1E293B] px-2 py-0.5 text-[10px] font-bold text-gray-600 dark:text-[#CBD5E1]">
-                          {item.category || 'General'}
+                        <span className={`rounded-md px-2 py-0.5 text-[10.5px] font-semibold ${categoryTone}`}>
+                          {categoryLabel}
                         </span>
                         {item.ticketNumber && (
-                          <span className="text-[10px] font-semibold text-gray-400 dark:text-[#94A3B8]">
+                          <span className="text-[10px] font-semibold text-[var(--muted)]">
                             #{item.ticketNumber}
                           </span>
                         )}
                       </div>
-                      <h4 className="text-xs font-bold text-brandText dark:text-[#F1F5F9] mt-1">{item.subject}</h4>
+                      <h4 className="text-xs font-bold text-[var(--text)] mt-1">{item.subject}</h4>
                     </div>
 
                     <Chip
@@ -455,23 +523,33 @@ export const ComplaintsPage: React.FC = () => {
                       : null;
                     const progTs = findTs(['in_progress']);
                     const resTs = findTs(['resolved']);
+                    const stepReached = normStatus === 'resolved' ? 2 : normStatus === 'in_progress' ? 1 : 0;
                     return (
-                      <div className="grid grid-cols-3 gap-1 pt-1 text-[10px] text-gray-500 dark:text-[#94A3B8]">
-                        <div>
-                          <span className="font-semibold text-teal-700 dark:text-teal-300 block">Raised</span>
-                          {raisedTs && <span className="text-[9px] opacity-80">{raisedTs}</span>}
+                      <div className="pt-2 space-y-1.5">
+                        <div className="flex items-center px-2">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#008080] shrink-0" />
+                          <span className={`h-0.5 flex-1 ${stepReached >= 1 ? 'bg-[#008080]' : 'bg-[var(--border)]'}`} />
+                          <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${stepReached >= 1 ? 'bg-[#008080]' : 'bg-[var(--border)]'}`} />
+                          <span className={`h-0.5 flex-1 ${stepReached >= 2 ? 'bg-[#008080]' : 'bg-[var(--border)]'}`} />
+                          <span className={`h-2.5 w-2.5 rounded-full shrink-0 ${stepReached >= 2 ? 'bg-emerald-500' : 'bg-[var(--border)]'}`} />
                         </div>
-                        <div className="text-center">
-                          <span className={normStatus === 'in_progress' || normStatus === 'resolved' ? 'font-semibold text-sky-700 dark:text-sky-300 block' : 'opacity-50 block'}>
-                            In Progress
-                          </span>
-                          {progTs && <span className="text-[9px] opacity-80">{progTs}</span>}
-                        </div>
-                        <div className="text-right">
-                          <span className={normStatus === 'resolved' ? 'font-semibold text-emerald-700 dark:text-emerald-300 block' : 'opacity-50 block'}>
-                            Resolved
-                          </span>
-                          {resTs && <span className="text-[9px] opacity-80">{resTs}</span>}
+                        <div className="grid grid-cols-3 gap-1 text-[10px] text-[var(--muted)]">
+                          <div>
+                            <span className="font-semibold text-[#008080] block">Raised</span>
+                            {raisedTs && <span className="text-[9.5px] opacity-85">{raisedTs}</span>}
+                          </div>
+                          <div className="text-center">
+                            <span className={stepReached >= 1 ? 'font-semibold text-[#008080] block' : 'opacity-60 block'}>
+                              In Progress
+                            </span>
+                            {progTs && <span className="text-[9.5px] opacity-85">{progTs}</span>}
+                          </div>
+                          <div className="text-right">
+                            <span className={stepReached >= 2 ? 'font-semibold text-emerald-600 dark:text-emerald-400 block' : 'opacity-60 block'}>
+                              Resolved
+                            </span>
+                            {resTs && <span className="text-[9.5px] opacity-85">{resTs}</span>}
+                          </div>
                         </div>
                       </div>
                     );

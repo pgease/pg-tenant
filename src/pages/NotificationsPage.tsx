@@ -232,7 +232,7 @@ export const NotificationsPage: React.FC = () => {
                         } else if (item.type === 'payment') {
                           navigate('/payments');
                         } else if (item.type === 'notice') {
-                          navigate('/notice-period');
+                          navigate(`/notices/${item.id}`);
                         }
                       }}
                       className={`flex items-start justify-between p-3.5 sm:p-4 gap-3 transition-colors cursor-pointer ${

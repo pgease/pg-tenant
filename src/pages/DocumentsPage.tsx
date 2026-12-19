@@ -148,7 +148,7 @@ export const DocumentsPage: React.FC = () => {
 
   return (
     <div
-      className="space-y-4 pt-1 pb-6 animate-fade-in"
+      className="space-y-4 pt-1 pb-tabbar animate-fade-in"
       onTouchStart={(e) => {
         const scrollContainer = e.currentTarget.closest('main');
         const scrollTop = scrollContainer ? scrollContainer.scrollTop : window.scrollY;
@@ -184,7 +184,7 @@ export const DocumentsPage: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="space-y-4 pb-24">
+        <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <SoftBlock
               tone={isKycVerified ? 'green' : 'teal'}
@@ -335,29 +335,22 @@ export const DocumentsPage: React.FC = () => {
                 </a>
                 .
               </p>
+              <button
+                type="button"
+                disabled={refreshing}
+                onClick={() =>
+                  kycData?.directLink
+                    ? void openDigioUrl(kycData.directLink)
+                    : void handleGenerateAndOpenLink()
+                }
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#006666] disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {refreshing ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink className="h-4 w-4" />}
+                <span>{refreshing ? 'Opening DigiLocker...' : 'Continue to DigiLocker'}</span>
+              </button>
             </div>
           )}
           </div>
-
-          {!isKycVerified && (
-            <div className="fixed bottom-16 left-0 right-0 z-20 px-4 pb-2 pointer-events-none">
-              <div className="max-w-md mx-auto pointer-events-auto">
-                <button
-                  type="button"
-                  disabled={refreshing}
-                  onClick={() =>
-                    kycData?.directLink
-                      ? void openDigioUrl(kycData.directLink)
-                      : void handleGenerateAndOpenLink()
-                  }
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#008080] py-3.5 text-sm font-bold text-white shadow-lg hover:bg-[#006666] disabled:opacity-60 transition-colors cursor-pointer"
-                >
-                  {refreshing ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink className="h-4 w-4" />}
-                  <span>{refreshing ? 'Opening DigiLocker...' : 'Continue to DigiLocker'}</span>
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       )}
 

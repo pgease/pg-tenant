@@ -3,7 +3,36 @@ import { Building2, CheckCircle2, ChevronRight, Clock, Lock, XCircle } from 'luc
 import { cn } from '../../utils/cn';
 import { sanitizeDisplayName } from '../../utils/formatters';
 
-export type TenantIconTone = 'teal' | 'success' | 'danger';
+export type TenantIconTone =
+  | 'teal'
+  | 'blue'
+  | 'green'
+  | 'emerald'
+  | 'amber'
+  | 'orange'
+  | 'rose'
+  | 'red'
+  | 'indigo'
+  | 'violet'
+  | 'sky'
+  | 'success'
+  | 'danger';
+
+const TENANT_TONE_CLASSES: Record<TenantIconTone, string> = {
+  teal: 'bg-[#E6F3F3] text-[#008080] dark:bg-[rgba(20,163,163,0.18)] dark:text-[#2DD4D4]',
+  blue: 'bg-[#DBEAFE] text-[#2563EB] dark:bg-[rgba(59,130,246,0.18)] dark:text-[#60A5FA]',
+  green: 'bg-[#DCFCE7] text-[#16A34A] dark:bg-[rgba(34,197,94,0.18)] dark:text-[#4ADE80]',
+  emerald: 'bg-[#D1FAE5] text-[#059669] dark:bg-[rgba(16,185,129,0.18)] dark:text-[#34D399]',
+  amber: 'bg-[#FEF3C7] text-[#D97706] dark:bg-[rgba(245,158,11,0.18)] dark:text-[#FBBF24]',
+  orange: 'bg-[#FFEDD5] text-[#EA580C] dark:bg-[rgba(249,115,22,0.18)] dark:text-[#FB923C]',
+  rose: 'bg-[#FFE4E6] text-[#E11D48] dark:bg-[rgba(244,63,94,0.18)] dark:text-[#FB7185]',
+  red: 'bg-[#FEE2E2] text-[#DC2626] dark:bg-[rgba(239,68,68,0.18)] dark:text-[#F87171]',
+  indigo: 'bg-[#E0E7FF] text-[#4F46E5] dark:bg-[rgba(99,102,241,0.18)] dark:text-[#818CF8]',
+  violet: 'bg-[#EDE9FE] text-[#7C3AED] dark:bg-[rgba(139,92,246,0.18)] dark:text-[#A78BFA]',
+  sky: 'bg-[#E0F2FE] text-[#0284C7] dark:bg-[rgba(14,165,233,0.18)] dark:text-[#38BDF8]',
+  success: 'bg-[var(--ms-success-bg)] text-[var(--ms-success)]',
+  danger: 'bg-[var(--ms-error-bg)] text-[var(--ms-error)]',
+};
 
 export function MobileCard({
   children,
@@ -44,12 +73,7 @@ export function IconTile({
 }) {
   const sizeCls =
     size === 'sm' ? 'h-9 w-9 rounded-xl' : size === 'lg' ? 'h-12 w-12 rounded-2xl' : 'h-10 w-10 rounded-xl';
-  const toneCls =
-    tone === 'danger'
-      ? 'bg-[var(--ms-error-bg)] text-[var(--ms-error)]'
-      : tone === 'success'
-        ? 'bg-[var(--ms-success-bg)] text-[var(--ms-success)]'
-        : 'bg-[var(--ms-brand-50)] text-[var(--ms-brand-text)]';
+  const toneCls = TENANT_TONE_CLASSES[tone] || TENANT_TONE_CLASSES.teal;
 
   return (
     <div className={cn('flex items-center justify-center shrink-0', sizeCls, toneCls, className)}>

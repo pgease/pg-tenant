@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { PageToolbar } from '../components/shared/PageToolbar';
 import {
   BellRing,
   Calendar,
@@ -24,6 +23,42 @@ export interface NoticeItem {
   priority?: 'normal' | 'high' | 'urgent';
   createdAt?: string;
   targetType?: string;
+}
+
+function formatNoticeDisplayTitle(title?: string | null, message?: string | null): string {
+  const rawTitle = String(title || '').trim();
+  const hexMatch = rawTitle.match(/^Complaint\s+#[a-f0-9]{6,}\s*(.*)$/i);
+  if (hexMatch) {
+    const statusPart = hexMatch[1]?.trim() || 'Update';
+    const subjMatch = String(message || '').match(/Your complaint regarding\s+"([^"]+)"/i);
+    if (subjMatch?.[1]) {
+      return `Complaint ${statusPart}: ${subjMatch[1]}`;
+    }
+    return `Complaint ${statusPart}`;
+  }
+  return rawTitle || 'Notice';
+}
+
+function getPriorityChipClass(priority?: string | null): string {
+  const p = String(priority || 'normal').toLowerCase();
+  if (p === 'urgent') {
+    return 'bg-[#FEE2E2] text-[#B91C1C] dark:bg-[rgba(239,68,68,0.18)] dark:text-[#F87171]';
+  }
+  if (p === 'high') {
+    return 'bg-[#FEF3C7] text-[#92400E] dark:bg-[rgba(245,158,11,0.18)] dark:text-[#FBBF24]';
+  }
+  return 'bg-[#E6F3F3] text-[#008080] dark:bg-[rgba(20,163,163,0.18)] dark:text-[#2DD4D4]';
+}
+
+function getNoticeCategoryChipClass(category?: string | null): string {
+  const c = String(category || '').toLowerCase();
+  if (c.includes('event')) {
+    return 'bg-[#E0F2FE] text-[#0369A1] dark:bg-[rgba(14,165,233,0.18)] dark:text-[#38BDF8]';
+  }
+  if (c.includes('complaint')) {
+    return 'bg-[#FFE4E6] text-[#BE123C] dark:bg-[rgba(244,63,94,0.18)] dark:text-[#FB7185]';
+  }
+  return 'bg-[#E6F3F3] text-[#008080] dark:bg-[rgba(20,163,163,0.18)] dark:text-[#2DD4D4]';
 }
 
 export const AnnouncementsPage: React.FC = () => {
@@ -71,18 +106,7 @@ export const AnnouncementsPage: React.FC = () => {
   });
 
   return (
-    <div className="space-y-4 pt-1 pb-6 animate-fade-in">
-      {/* Header */}
-      <PageToolbar
-        title="Announcements"
-        subtitle={`${notices.length} notices`}
-        actions={
-          <span className="rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 px-3 py-1 text-xs font-bold text-[#005F5F]">
-            PG Notice Board
-          </span>
-        }
-      />
-
+    <div className="space-y-4 pt-1 pb-tabbar animate-fade-in">
       <PullToRefresh
         onRefresh={async () => {
           if (!isAuthenticated) return;
@@ -93,14 +117,19 @@ export const AnnouncementsPage: React.FC = () => {
         className="space-y-4"
       >
 
-      {/* Main Title Banner */}
-      <div className="rounded-3xl bg-gradient-to-br from-purple-700 via-indigo-800 to-indigo-950 p-5 text-white shadow-lg space-y-1.5">
-        <div className="flex items-center gap-2">
-          <Megaphone className="h-5 w-5 text-purple-300" />
-          <h2 className="text-base font-bold tracking-tight">Property Announcements</h2>
+      {/* Compact PG Ease Teal Intro Card */}
+      <div className="rounded-2xl border border-[#008080]/20 bg-gradient-to-br from-[#008080] to-[#005F5F] p-4 text-white shadow-sm space-y-1">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Megaphone className="h-4.5 w-4.5 text-white/90" />
+            <h2 className="text-sm font-bold tracking-tight">Notice Board</h2>
+          </div>
+          <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
+            {notices.length} {notices.length === 1 ? 'notice' : 'notices'}
+          </span>
         </div>
         <p className="text-xs text-white/85 leading-relaxed">
-          Official announcements, maintenance schedules, and security alerts from{' '}
+          Official updates, maintenance schedules, and alerts from{' '}
           {propertyDetails?.property?.name || 'your PG management'}.
         </p>
       </div>
@@ -170,22 +199,18 @@ export const AnnouncementsPage: React.FC = () => {
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-start gap-2 min-w-0">
                     {isUrgent ? (
-                      <AlertTriangle className="h-4 w-4 text-[#005F5F] shrink-0" />
+                      <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                     ) : (
-                      <Info className="h-4 w-4 text-[#005F5F] shrink-0" />
+                      <Info className="h-4 w-4 text-[#008080] dark:text-teal-300 shrink-0 mt-0.5" />
                     )}
-                    <h4 className="text-sm font-bold text-[var(--text)] leading-snug">{item.title}</h4>
+                    <h4 className="text-sm font-bold text-[var(--text)] leading-snug">
+                      {formatNoticeDisplayTitle(item.title, item.message || item.description)}
+                    </h4>
                   </div>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 ${
-                      item.priority === 'urgent'
-                        ? 'bg-red-100 dark:bg-red-950/60 text-red-700'
-                        : item.priority === 'high'
-                        ? 'bg-[#CCE6E6] text-[#005F5F]'
-                        : 'bg-[#CCE6E6] text-[#005F5F]'
-                    }`}
+                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0 ${getPriorityChipClass(item.priority)}`}
                   >
                     {item.priority || 'Normal'}
                   </span>
@@ -195,12 +220,12 @@ export const AnnouncementsPage: React.FC = () => {
                   {item.message || item.description || ''}
                 </p>
 
-                <div className="flex items-center justify-between pt-1 border-t border-[var(--border)] text-[10px] text-[var(--muted)]">
-                  <span className="flex items-center gap-1 font-medium">
-                    <Calendar className="h-3 w-3" /> {formattedDate}
+                <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-2)]">
+                    <Calendar className="h-3 w-3 text-[#008080]" /> {formattedDate}
                   </span>
                   {item.category && (
-                    <span className="font-semibold capitalize text-[#005F5F] bg-[#E6F3F3] dark:bg-teal-950/60 px-2 py-0.5 rounded-md">
+                    <span className={`text-[10.5px] font-semibold capitalize px-2.5 py-0.5 rounded-full ${getNoticeCategoryChipClass(item.category)}`}>
                       {item.category}
                     </span>
                   )}

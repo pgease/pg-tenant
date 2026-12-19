@@ -1,13 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Clock,
-  RefreshCw,
   Coffee,
   Sun,
   Moon,
-  Search,
-  UtensilsCrossed,
-  X,
 } from 'lucide-react';
 import { tenantService } from '../services/tenantService';
 import { useAuth } from '../context/AuthContext';
@@ -154,16 +150,13 @@ export const DiningPage: React.FC = () => {
 
   const [scheduleData, setScheduleData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>('');
 
   const todayDayOfWeek = useMemo(() => new Date().getDay(), []);
   const [selectedDayOfWeek, setSelectedDayOfWeek] = useState<number>(todayDayOfWeek);
 
   const loadDining = async (silent = false) => {
     if (!silent) setIsLoading(true);
-    else setIsRefreshing(true);
     setError(null);
     try {
       const res = await tenantService.getDiningSchedule();
@@ -172,7 +165,6 @@ export const DiningPage: React.FC = () => {
       setError('Could not load the food menu right now.');
     } finally {
       setIsLoading(false);
-      setIsRefreshing(false);
     }
   };
 
@@ -241,25 +233,19 @@ export const DiningPage: React.FC = () => {
     [mealSlots],
   );
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-
   const visibleMeals = useMemo(() => {
-    const mapped = mealSlots.map((m) => {
+    return mealSlots.map((m) => {
       const dishes = m.slot.items.length > 0 ? m.slot.items : m.slot.menuText ? [m.slot.menuText] : [];
-      const filteredDishes = normalizedQuery
-        ? dishes.filter((dish) => dish.toLowerCase().includes(normalizedQuery))
-        : dishes;
       return {
         ...m,
-        dishes: filteredDishes,
+        dishes,
         isServingNow: selectedDayOfWeek === todayDayOfWeek && checkIsServingNow(m.slot),
       };
     });
-    return normalizedQuery ? mapped.filter((m) => m.dishes.length > 0) : mapped;
-  }, [mealSlots, normalizedQuery, selectedDayOfWeek, todayDayOfWeek]);
+  }, [mealSlots, selectedDayOfWeek, todayDayOfWeek]);
 
   return (
-    <div className="space-y-4 pt-1 pb-8 animate-fade-in">
+    <div className="space-y-4 pt-1 pb-tabbar animate-fade-in">
       {/* Compact Header Row */}
       <div className="flex items-center justify-between gap-2 px-1">
         <div className="min-w-0">
@@ -272,16 +258,6 @@ export const DiningPage: React.FC = () => {
             </p>
           )}
         </div>
-
-        <button
-          type="button"
-          onClick={() => loadDining(true)}
-          disabled={isLoading || isRefreshing}
-          className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] text-[#64748B] dark:text-[#94A3B8] hover:text-[#008080] transition-colors shrink-0"
-          aria-label="Refresh food menu"
-        >
-          <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-        </button>
       </div>
 
       <PullToRefresh onRefresh={() => loadDining(true)} className="space-y-3.5">
@@ -310,8 +286,8 @@ export const DiningPage: React.FC = () => {
           </div>
         ) : !error ? (
           <>
-            {/* Weekday Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            {/* Equal-width 7-day selector — no horizontal scroll at 360px */}
+            <div className="grid grid-cols-7 gap-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1 shadow-xs">
               {DAYS_MAP.map((day) => {
                 const isSelected = selectedDayOfWeek === day.dayOfWeek;
                 const isToday = todayDayOfWeek === day.dayOfWeek;
@@ -319,27 +295,21 @@ export const DiningPage: React.FC = () => {
                   <button
                     key={day.dayOfWeek}
                     type="button"
-                    onClick={() => {
-                      setSelectedDayOfWeek(day.dayOfWeek);
-                      setSearchQuery('');
-                    }}
-                    className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all shrink-0 ${
+                    onClick={() => setSelectedDayOfWeek(day.dayOfWeek)}
+                    className={`relative flex flex-col items-center justify-center rounded-xl py-2 text-[11.5px] font-semibold transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-[#008080] text-white shadow-xs'
-                        : 'bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#273244] text-[#0F172A] dark:text-[#F1F5F9] hover:bg-slate-50 dark:hover:bg-[#1F2937]'
+                        : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
                     }`}
                   >
                     <span>{day.shortName}</span>
                     {isToday && (
                       <span
-                        className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
-                          isSelected
-                            ? 'bg-white/25 text-white'
-                            : 'bg-teal-100 dark:bg-teal-950/60 text-teal-800 dark:text-teal-200'
+                        className={`mt-1 h-1 w-1 rounded-full ${
+                          isSelected ? 'bg-white' : 'bg-[#008080] dark:bg-teal-400'
                         }`}
-                      >
-                        Today
-                      </span>
+                        aria-label="Today"
+                      />
                     )}
                   </button>
                 );
@@ -354,96 +324,61 @@ export const DiningPage: React.FC = () => {
                 />
               </div>
             ) : (
-              <>
-                {/* Search Field (only shown when the day has dishes) */}
-                <div className="relative">
-                  <Search className="h-4 w-4 text-[#64748B] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={`Search ${currentDayOption.dayName}'s dishes...`}
-                    className="w-full h-11 pl-10 pr-9 rounded-xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] text-sm text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#008080]/25"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      aria-label="Clear search"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A] dark:hover:text-white"
+              <div className="space-y-3">
+                {visibleMeals.map((slot) => {
+                  const Icon = slot.icon;
+                  return (
+                    <section
+                      key={slot.id}
+                      className={`rounded-2xl border p-4 space-y-2.5 transition-all ${
+                        slot.isServingNow
+                          ? 'border-[#008080] dark:border-[#2DD4BF] bg-[#F0FDFA]/70 dark:bg-[#0F766E]/15'
+                          : 'border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827]'
+                      }`}
                     >
-                      <X className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Meal Filter Chips */}
-                {/* Clean Dish Sections: Breakfast, Lunch, Dinner stacked */}
-                {visibleMeals.length === 0 ? (
-                  <div className="rounded-2xl border border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827] p-6 text-center space-y-1.5">
-                    <UtensilsCrossed className="h-6 w-6 mx-auto text-[#94A3B8]" />
-                    <p className="text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-                      No dishes match &ldquo;{searchQuery}&rdquo;
-                    </p>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {visibleMeals.map((slot) => {
-                      const Icon = slot.icon;
-                      return (
-                        <section
-                          key={slot.id}
-                          className={`rounded-2xl border p-4 space-y-2.5 transition-all ${
-                            slot.isServingNow
-                              ? 'border-[#008080] dark:border-[#2DD4BF] bg-[#F0FDFA]/70 dark:bg-[#0F766E]/15'
-                              : 'border-[#E2E8F0] dark:border-[#273244] bg-white dark:bg-[#111827]'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2 min-w-0">
-                              <span
-                                className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold ${slot.badgeTone}`}
-                              >
-                                <Icon className="h-3.5 w-3.5" />
-                                <span>{slot.type}</span>
-                              </span>
-                              {slot.isServingNow && (
-                                <span className="rounded-full bg-[#008080] dark:bg-[#2DD4BF] px-2 py-0.5 text-[10px] font-bold text-white dark:text-[#0B1220]">
-                                  Serving now
-                                </span>
-                              )}
-                            </div>
-
-                            {slot.slot.timeRange && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] shrink-0">
-                                <Clock className="h-3 w-3" />
-                                <span>{slot.slot.timeRange}</span>
-                              </span>
-                            )}
-                          </div>
-
-                          {slot.dishes.length > 0 ? (
-                            <div className="flex flex-wrap gap-1.5">
-                              {slot.dishes.map((dish, idx) => (
-                                <span
-                                  key={`${slot.id}-${idx}`}
-                                  className="rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] px-3 py-1.5 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9]"
-                                >
-                                  {dish}
-                                </span>
-                              ))}
-                            </div>
-                          ) : (
-                            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-                              Not set by PG
-                            </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold ${slot.badgeTone}`}
+                          >
+                            <Icon className="h-3.5 w-3.5" />
+                            <span>{slot.type}</span>
+                          </span>
+                          {slot.isServingNow && (
+                            <span className="rounded-full bg-[#008080] dark:bg-[#2DD4BF] px-2 py-0.5 text-[10px] font-bold text-white dark:text-[#0B1220]">
+                              Serving now
+                            </span>
                           )}
-                        </section>
-                      );
-                    })}
-                  </div>
-                )}
-              </>
+                        </div>
+
+                        {slot.slot.timeRange && (
+                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] shrink-0">
+                            <Clock className="h-3 w-3" />
+                            <span>{slot.slot.timeRange}</span>
+                          </span>
+                        )}
+                      </div>
+
+                      {slot.dishes.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {slot.dishes.map((dish, idx) => (
+                            <span
+                              key={`${slot.id}-${idx}`}
+                              className="rounded-xl bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] px-3 py-1.5 text-xs font-medium text-[#0F172A] dark:text-[#F1F5F9]"
+                            >
+                              {dish}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                          Not set by PG
+                        </p>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
             )}
           </>
         ) : null}

@@ -21,8 +21,10 @@ import {
   Home,
   Zap,
   Phone,
+  X,
 } from 'lucide-react';
 import { type RentCollectionDetails, tenantService } from '../../services/tenantService';
+import { formatPeriod } from '../../utils/formatters';
 import { handoverRecipientLabel, type PgStaffOption } from '../../lib/pgStaff';
 import {
   computePayableSelection,
@@ -554,11 +556,21 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
     (dues?.owner as any)?.phone ||
     '';
 
+  const formattedPeriodLabel = formatPeriod(dues?.period?.label) || 'Current Stay';
+  const formatDueTitlePeriod = (raw?: string | null): string => {
+    const text = String(raw || '');
+    return text.replace(/\((\d{1,2}\/\d{4}|\d{4}-\d{1,2})\)/g, (_, p) => {
+      const full = formatPeriod(p);
+      const short = full.replace(/^([A-Za-z]{3})[a-z]+\s+/, '$1 ');
+      return `(${short})`;
+    });
+  };
+
   return (
     <BottomSheet
       open={isOpen}
       onClose={onClose}
-      title={`Pay Rent & Dues (${dues?.period?.label || 'Current Stay'})`}
+      title={`Pay Rent & Dues (${formattedPeriodLabel})`}
       subtitle="Secure payment & rent receipt desk"
       icon={
         <div className="h-9 w-9 rounded-2xl bg-teal-50 dark:bg-teal-950/50 flex items-center justify-center text-primary border border-teal-100/80 dark:border-teal-800/50 shrink-0">
@@ -648,10 +660,10 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         <Home className="h-3.5 w-3.5 text-primary shrink-0" />
                         <span className="font-bold text-[var(--text)] truncate">{dues?.lineItems?.rent?.title || 'Monthly Room Rent'}</span>
                       </div>
-                      <span className="text-[10px] text-[var(--muted)] block truncate">{dues?.period?.label || 'Current Month'} cycle</span>
+                      <span className="text-[11px] text-[var(--muted)] block truncate">{formattedPeriodLabel} cycle</span>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveRent.toLocaleString('en-IN')}</span>
+                      <span className="text-[15px] font-bold text-[var(--text)] tabular-nums block">₹{effectiveRent.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${rentPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {rentPaid ? 'Paid ✓' : 'Due'}
                       </span>
@@ -694,7 +706,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                       <span className="text-[10px] text-[var(--muted)] block truncate">Refundable caution deposit</span>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-black text-[var(--text)] tabular-nums block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
+                      <span className="text-[15px] font-bold text-[var(--text)] tabular-nums block">₹{effectiveSecurity.toLocaleString('en-IN')}</span>
                       <span className={`text-[10px] font-bold ${securityPaid ? 'text-emerald-600' : 'text-amber-600'}`}>
                         {securityPaid ? 'Secured ✓' : 'Deposit Due'}
                       </span>
@@ -750,7 +762,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                         </div>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="font-black text-[var(--text)] block tabular-nums">
+                        <span className="text-[15px] font-bold text-[var(--text)] block tabular-nums">
                           ₹{miscDisplayAmount.toLocaleString('en-IN')}
                         </span>
                         <span className={`text-[10px] font-bold ${miscGroupSettled ? 'text-emerald-600' : 'text-amber-600'}`}>
@@ -803,13 +815,13 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                                   {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
                                 </div>
                                 <div className="min-w-0">
-                                  <span className="font-bold text-[var(--text)] block truncate">{d.title}</span>
-                                  <span className="text-[10px] text-[var(--muted)] block truncate">
+                                  <span className="font-bold text-[12.5px] text-[var(--text)] block truncate">{formatDueTitlePeriod(d.title)}</span>
+                                  <span className="text-[10.5px] text-[var(--muted)] block truncate">
                                     {linePaid ? 'Paid ✓' : d.type}
                                   </span>
                                 </div>
                               </div>
-                              <span className="font-black text-[var(--text)] tabular-nums shrink-0">₹{shownAmount.toLocaleString('en-IN')}</span>
+                              <span className="text-[15px] font-bold text-[var(--text)] tabular-nums shrink-0">₹{shownAmount.toLocaleString('en-IN')}</span>
                             </div>
                           );
                         })}
@@ -1194,20 +1206,20 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                   <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3.5 shadow-xs">
                     {/* Amount Paid */}
                     <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-semibold text-[var(--muted)]">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <label className="text-[11.5px] font-semibold text-[var(--muted)]">
                           Cash Amount Paid (₹) <span className="text-red-500">*</span>
                         </label>
                         <button
                           type="button"
                           onClick={() => setCashAmount(dues?.totalPayable ?? payableAmount)}
-                          className="text-[10px] font-bold text-primary hover:underline"
+                          className="rounded-full bg-[#E6F3F3] dark:bg-teal-950/60 border border-[#008080]/25 px-2.5 py-1 text-[10.5px] font-bold text-[#008080] dark:text-teal-300 hover:bg-[#CCE6E6] transition-colors cursor-pointer whitespace-nowrap"
                         >
                           Fill Full Due (₹{(dues?.totalPayable ?? payableAmount).toLocaleString('en-IN')})
                         </button>
                       </div>
                       <div className="relative">
-                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[var(--muted)] text-xs">₹</span>
+                        <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-[var(--muted)] text-base">₹</span>
                         <input
                           type="number"
                           min="1"
@@ -1215,15 +1227,15 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                           value={cashAmount}
                           onChange={(e) => setCashAmount(e.target.value)}
                           required
-                          className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] pl-8 pr-3.5 py-2.5 text-xs font-bold text-[var(--text)] focus:border-emerald-600 focus:bg-white focus:outline-none"
+                          className="w-full h-12 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] pl-8 pr-3.5 text-lg font-bold tabular-nums text-[var(--text)] focus:border-[#008080] focus:bg-[var(--surface)] focus:outline-none"
                         />
                       </div>
                     </div>
 
-                    {/* Handed Over To */}
+                    {/* Handed Over To — compact dropdown */}
                     <div>
-                      <label className="text-[11px] font-semibold text-[var(--muted)] mb-1 flex items-center gap-1.5">
-                        <UserCheck className="h-3.5 w-3.5 text-emerald-600" />
+                      <label className="text-[11.5px] font-semibold text-[var(--muted)] mb-1.5 flex items-center gap-1.5">
+                        <UserCheck className="h-3.5 w-3.5 text-[#008080]" />
                         <span>Handed Over To (Person / Desk)</span>
                         <span className="text-red-500">*</span>
                       </label>
@@ -1232,58 +1244,39 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                           Loading PG staff…
                         </p>
                       ) : handoverStaff.length > 0 ? (
-                        <div className="space-y-1.5" role="radiogroup" aria-label="Handed Over To">
-                          {handoverStaff.map((person) => {
-                            const value = handoverRecipientLabel(person);
-                            const selected = !cashRecipientOther && cashRecipient === value;
-                            return (
-                              <button
-                                key={value}
-                                type="button"
-                                role="radio"
-                                aria-checked={selected}
-                                onClick={() => {
-                                  setCashRecipientOther(false);
-                                  setCashRecipient(value);
-                                }}
-                                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left min-h-[44px] transition-all ${
-                                  selected
-                                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40'
-                                    : 'border-[var(--border)] bg-[var(--surface-2)] hover:border-emerald-300'
-                                }`}
-                              >
-                                <span className="min-w-0 text-xs font-semibold text-[var(--text)] truncate">
-                                  <span>{person.name}</span>
-                                  <span className="text-[var(--muted)] font-medium"> · {person.role}</span>
-                                </span>
-                                {selected && <Check className="h-4 w-4 text-emerald-600 shrink-0" />}
-                              </button>
-                            );
-                          })}
-                          <button
-                            type="button"
-                            role="radio"
-                            aria-checked={cashRecipientOther}
-                            onClick={() => {
-                              setCashRecipientOther(true);
-                              setCashRecipient('');
+                        <div className="space-y-2">
+                          <select
+                            aria-label="Handed Over To"
+                            value={cashRecipientOther ? '__OTHER__' : cashRecipient}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (val === '__OTHER__') {
+                                setCashRecipientOther(true);
+                                setCashRecipient('');
+                              } else {
+                                setCashRecipientOther(false);
+                                setCashRecipient(val);
+                              }
                             }}
-                            className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left min-h-[44px] transition-all ${
-                              cashRecipientOther
-                                ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40'
-                                : 'border-[var(--border)] bg-[var(--surface-2)] hover:border-emerald-300'
-                            }`}
+                            className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-medium text-[var(--text)] focus:border-[#008080] focus:bg-[var(--surface)] focus:outline-none"
                           >
-                            <span className="text-xs font-semibold text-[var(--text)]">Other person…</span>
-                            {cashRecipientOther && <Check className="h-4 w-4 text-emerald-600 shrink-0" />}
-                          </button>
+                            {handoverStaff.map((person) => {
+                              const value = handoverRecipientLabel(person);
+                              return (
+                                <option key={value} value={value}>
+                                  {person.name} · {person.role}
+                                </option>
+                              );
+                            })}
+                            <option value="__OTHER__">Other person…</option>
+                          </select>
                           {cashRecipientOther && (
                             <input
                               type="text"
                               placeholder="Name of the person"
                               value={cashRecipient}
                               onChange={(e) => setCashRecipient(e.target.value)}
-                              className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-[var(--surface)] focus:outline-none"
+                              className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-medium text-[var(--text)] focus:border-[#008080] focus:bg-[var(--surface)] focus:outline-none"
                             />
                           )}
                         </div>
@@ -1297,7 +1290,7 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                             placeholder="Name of the person"
                             value={cashRecipient}
                             onChange={(e) => setCashRecipient(e.target.value)}
-                            className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-xs font-medium text-[var(--text)] focus:border-emerald-600 focus:bg-[var(--surface)] focus:outline-none"
+                            className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-medium text-[var(--text)] focus:border-[#008080] focus:bg-[var(--surface)] focus:outline-none"
                           />
                         </div>
                       )}
@@ -1318,28 +1311,51 @@ export const RentPaymentModal: React.FC<RentPaymentModalProps> = ({
                       />
                     </div>
 
-                    {/* Optional Paper Receipt Slip */}
+                    {/* Optional Paper Receipt Slip — compact row */}
                     <div>
-                      <label className="block text-[11px] font-semibold text-[var(--muted)] mb-1">
+                      <label className="block text-[11.5px] font-semibold text-[var(--muted)] mb-1.5">
                         Physical Cash Slip / Receipt Memo <span className="font-normal">(Optional)</span>
                       </label>
-                      <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4 cursor-pointer hover:border-emerald-600 hover:bg-emerald-50/30 transition-all">
-                        <FileText className="h-5 w-5 text-emerald-600 mb-1" />
-                        <span className="text-xs font-semibold text-[var(--text)] text-center truncate max-w-[280px]">
-                          {cashReceiptFile ? cashReceiptFile.name : 'Upload paper receipt or signed voucher'}
-                        </span>
-                        <span className="text-[10px] text-[var(--muted)] mt-0.5">PNG, JPG up to 10MB</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="sr-only"
-                          onChange={(e) => {
-                            if (e.target.files?.[0]) {
-                              setCashReceiptFile(e.target.files[0]);
-                            }
-                          }}
-                        />
-                      </label>
+                      {cashReceiptFile ? (
+                        <div className="flex items-center justify-between gap-2 rounded-xl border border-[#008080]/30 bg-[#E6F3F3]/60 dark:bg-teal-950/30 px-3 py-2.5">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <FileText className="h-4 w-4 text-[#008080] shrink-0" />
+                            <span className="text-xs font-semibold text-[var(--text)] truncate">
+                              {cashReceiptFile.name}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setCashReceiptFile(null)}
+                            aria-label="Remove receipt"
+                            className="flex h-7 w-7 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-white/60 dark:hover:bg-slate-800 hover:text-red-600 shrink-0 cursor-pointer"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <label className="flex items-center gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-3 cursor-pointer hover:border-[#008080] transition-all">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F3F3] dark:bg-teal-950/50 text-[#008080]">
+                            <FileText className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <span className="block text-xs font-semibold text-[var(--text)] truncate">
+                              Upload paper receipt or signed voucher
+                            </span>
+                            <span className="block text-[10.5px] text-[var(--muted)]">PNG, JPG up to 10MB</span>
+                          </div>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="sr-only"
+                            onChange={(e) => {
+                              if (e.target.files?.[0]) {
+                                setCashReceiptFile(e.target.files[0]);
+                              }
+                            }}
+                          />
+                        </label>
+                      )}
                     </div>
 
                     {/* Additional Notes */}
